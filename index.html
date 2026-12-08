@@ -210,6 +210,13 @@ input[type=tel].in-f,input[type=time].in-f,input[type=date].in-f{direction:ltr;t
 .notif:last-child{border-bottom:0}
 .notif.new{background:linear-gradient(90deg,transparent,var(--green-ll))}
 .steps{margin:0 0 12px;padding-inline-start:20px;font-size:14px}.steps li{margin-bottom:4px}
+.qbtn{display:inline-flex;align-items:center;gap:5px;margin:-6px 0 12px;padding:6px 10px;font-size:14px;border:1px dashed #b9d8c5;border-radius:10px;background:var(--green-ll);color:var(--green-d);font-weight:700;cursor:pointer}
+.qbtn svg{width:16px;height:16px}
+.qpanel{background:var(--green-ll);border:1px solid var(--line);border-radius:14px;padding:12px;margin:-4px 0 14px}
+.qpanel .seg{margin-bottom:10px;background:#fff}
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.qrow label{font-size:13px;font-weight:700;color:var(--muted)}
+.qrow .in-f{min-height:42px;padding:8px 10px}
 #toast{position:fixed;bottom:calc(86px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(20px);background:#1c2a21;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
 .loader{min-height:100vh;display:grid;place-items:center;color:var(--muted)}
@@ -251,6 +258,43 @@ const ATT = {present:'حضر', absent:'غاب', excused:'اعتذر'};
 const RIWAYAT = ['ورش عن نافع','قالون عن نافع','حفص عن عاصم','أخرى'];
 const DEFAULT_SETTINGS = {academy:'أكاديمية الإمام مالك', teacher:'', riwaya:'ورش عن نافع', link:''};
 const MAX_SESSIONS = 300;
+
+/* ---------------- المصحف: السور والأحزاب ---------------- */
+const SURAHS = ['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
+function qpick(target){ return `<button type="button" class="qbtn" data-act="qpick" data-target="${target}">${IC.book}اختيار من المصحف</button><div class="qpanel hide" data-qfor="${target}"></div>`; }
+function qpanelHTML(target){
+  const opts = (n, pre) => Array.from({length: n}, (_, i) => `<option value="${i+1}">${pre}${i+1}</option>`).join('');
+  const sOpts = SURAHS.map((n, i) => `<option value="${i}">${i+1}. ${n}</option>`).join('');
+  return `<div class="seg">
+      <label><input type="radio" name="qm_${target}" value="surah" checked><span>سورة</span></label>
+      <label><input type="radio" name="qm_${target}" value="hizb"><span>حزب</span></label>
+      <label><input type="radio" name="qm_${target}" value="juz"><span>جزء</span></label>
+    </div>
+    <div data-qm="surah">
+      <div class="qrow"><div><label>من سورة</label><select class="in-f" data-q="s1">${sOpts}</select></div><div><label>إلى سورة <span class="muted">(اختياري)</span></label><select class="in-f" data-q="s2"><option value="">— نفس السورة —</option>${sOpts}</select></div></div>
+      <div class="qrow"><div><label>من آية <span class="muted">(اختياري)</span></label><input class="in-f" data-q="a1" type="text" inputmode="numeric"></div><div><label>إلى آية <span class="muted">(اختياري)</span></label><input class="in-f" data-q="a2" type="text" inputmode="numeric"></div></div>
+    </div>
+    <div data-qm="hizb" class="hide"><div class="qrow"><div><label>من الحزب</label><select class="in-f" data-q="h1">${opts(60, 'الحزب ')}</select></div><div><label>إلى الحزب</label><select class="in-f" data-q="h2"><option value="">— حزب واحد —</option>${opts(60, 'الحزب ')}</select></div></div></div>
+    <div data-qm="juz" class="hide"><div class="qrow"><div><label>من الجزء</label><select class="in-f" data-q="j1">${opts(30, 'الجزء ')}</select></div><div><label>إلى الجزء</label><select class="in-f" data-q="j2"><option value="">— جزء واحد —</option>${opts(30, 'الجزء ')}</select></div></div></div>
+    <button type="button" class="btn pri block sm" data-act="qinsert" data-target="${target}">إدراج</button>`;
+}
+function qtext(panel, target){
+  const m = (panel.querySelector(`input[name=qm_${target}]:checked`) || {}).value || 'surah';
+  const g = k => { const e = panel.querySelector(`[data-q=${k}]`); return e ? toEn(e.value).trim() : ''; };
+  if(m === 'hizb'){ const a = +g('h1'), b = +g('h2'); return (!b || b === a) ? 'الحزب ' + a : 'من الحزب ' + Math.min(a,b) + ' إلى الحزب ' + Math.max(a,b); }
+  if(m === 'juz'){ const a = +g('j1'), b = +g('j2'); return (!b || b === a) ? 'الجزء ' + a : 'من الجزء ' + Math.min(a,b) + ' إلى الجزء ' + Math.max(a,b); }
+  const s1 = +g('s1'), s2raw = g('s2'), a1 = g('a1'), a2 = g('a2');
+  const s2 = s2raw === '' ? s1 : +s2raw;
+  if(s2 !== s1){
+    const lo = Math.min(s1, s2), hi = Math.max(s1, s2);
+    return 'من سورة ' + SURAHS[lo] + (a1 ? ' آية ' + a1 : '') + ' إلى سورة ' + SURAHS[hi] + (a2 ? ' آية ' + a2 : '');
+  }
+  const name = 'سورة ' + SURAHS[s1];
+  if(a1 && a2) return name + ': من آية ' + a1 + ' إلى آية ' + a2;
+  if(a1) return name + ': من آية ' + a1;
+  if(a2) return name + ': إلى آية ' + a2;
+  return name + ' كاملة';
+}
 
 /* ---------------- أيقونات ---------------- */
 const IC = {
@@ -1088,8 +1132,8 @@ function studentForm(s){
         <div id="schedRows">${(s.schedule||[]).length ? sortSched(s.schedule).map(schedRow).join('') : schedRow()}</div>
         <button type="button" class="btn soft sm" data-act="addSched">${IC.plus}إضافة يوم</button>
       </div>
-      <label class="f"><span>المطلوب تسميعه الآن (الحفظ)</span><textarea class="in-f" name="hifzNow" placeholder="مثال: سورة الكهف من آية 1 إلى 20">${esc(s.hifzNow)}</textarea></label>
-      <label class="f"><span>المراجعة الحالية</span><textarea class="in-f" name="murajaa" placeholder="مثال: الجزء 15">${esc(s.murajaa)}</textarea></label>
+      <label class="f"><span>المطلوب تسميعه الآن (الحفظ)</span><textarea class="in-f" name="hifzNow" placeholder="مثال: سورة الكهف من آية 1 إلى 20">${esc(s.hifzNow)}</textarea></label>${qpick('hifzNow')}
+      <label class="f"><span>المراجعة الحالية</span><textarea class="in-f" name="murajaa" placeholder="مثال: الجزء 15">${esc(s.murajaa)}</textarea></label>${qpick('murajaa')}
       <label class="f"><span>ملاحظة تظهر لولي الأمر <span class="muted">(اختياري)</span></span><textarea class="in-f" name="publicNote">${esc(s.publicNote)}</textarea></label>
       <label class="f"><span>ملاحظة خاصة بك <span class="muted">(لا تظهر لأحد)</span></span><textarea class="in-f" name="privateNote">${esc(s.privateNote)}</textarea></label>`,
     onSubmit: (f) => {
@@ -1119,14 +1163,14 @@ function sessionForm(s, se, dateISO){
       <label class="f"><span>التاريخ</span><input class="in-f" type="date" name="date" value="${esc(se.date)}"></label>
       <div class="f" style="margin-bottom:14px"><div class="seg">${att('present','حضر')}${att('absent','غاب')}${att('excused','اعتذر')}</div></div>
       <div id="presentFields">
-        <label class="f"><span>الحفظ الذي سمّعه</span><textarea class="in-f" name="hifz" rows="2">${esc(se.hifz)}</textarea></label>
+        <label class="f"><span>الحفظ الذي سمّعه</span><textarea class="in-f" name="hifz" rows="2">${esc(se.hifz)}</textarea></label>${qpick('hifz')}
         <label class="f"><span>تقدير الحفظ</span>${gradeSelect('hifzGrade', se.hifzGrade)}</label>
-        <label class="f"><span>المراجعة التي سمّعها</span><textarea class="in-f" name="mur" rows="2">${esc(se.mur)}</textarea></label>
+        <label class="f"><span>المراجعة التي سمّعها</span><textarea class="in-f" name="mur" rows="2">${esc(se.mur)}</textarea></label>${qpick('mur')}
         <label class="f"><span>تقدير المراجعة</span>${gradeSelect('murGrade', se.murGrade)}</label>
         ${isNew ? `<div class="card" style="background:var(--green-ll);box-shadow:none">
           <h3 style="color:var(--green-d)">المقرر للحصة القادمة (اختياري)</h3>
-          <label class="f"><span>الحفظ الجديد المطلوب</span><textarea class="in-f" name="nextHifz" rows="2" placeholder="اتركه فارغاً إذا لم يتغير"></textarea><small>الحالي: ${esc(s.hifzNow || '—')}</small></label>
-          <label class="f" style="margin:0"><span>المراجعة الجديدة</span><textarea class="in-f" name="nextMur" rows="2" placeholder="اتركه فارغاً إذا لم يتغير"></textarea><small>الحالية: ${esc(s.murajaa || '—')}</small></label>
+          <label class="f"><span>الحفظ الجديد المطلوب</span><textarea class="in-f" name="nextHifz" rows="2" placeholder="اتركه فارغاً إذا لم يتغير"></textarea><small>الحالي: ${esc(s.hifzNow || '—')}</small></label>${qpick('nextHifz')}
+          <label class="f" style="margin:0"><span>المراجعة الجديدة</span><textarea class="in-f" name="nextMur" rows="2" placeholder="اتركه فارغاً إذا لم يتغير"></textarea><small>الحالية: ${esc(s.murajaa || '—')}</small></label>${qpick('nextMur')}
         </div>` : ''}
       </div>
       <label class="f"><span>ملاحظة <span class="muted">(تظهر لولي الأمر)</span></span><textarea class="in-f" name="note" rows="2">${esc(se.note)}</textarea></label>`,
@@ -1156,7 +1200,7 @@ function examForm(s, ex){
     title: (isNew ? 'تسجيل امتحان — ' : 'تعديل امتحان — ') + firstNameDisplay(s.name),
     body: `
       <label class="f"><span>عنوان الامتحان</span><input class="in-f" name="title" value="${esc(ex.title)}" placeholder="مثال: امتحان خمسة أجزاء" required></label>
-      <label class="f"><span>المقرر / الأجزاء</span><input class="in-f" name="range" value="${esc(ex.range)}" placeholder="مثال: من الجزء 1 إلى 5"></label>
+      <label class="f"><span>المقرر / الأجزاء</span><input class="in-f" name="range" value="${esc(ex.range)}" placeholder="مثال: من الجزء 1 إلى 5"></label>${qpick('range')}
       <div class="grid2">
         <label class="f"><span>التاريخ</span><input class="in-f" type="date" name="date" value="${esc(ex.date)}"></label>
         <label class="f"><span>الدرجة <span class="muted">(اختياري)</span></span><input class="in-f" name="score" value="${esc(ex.score)}" placeholder="مثال: 95 / 100"></label>
@@ -1330,6 +1374,23 @@ document.addEventListener('click', async (e) => {
     case 'delExam': { const s = student(id); if(!s || !confirm('حذف هذا الامتحان؟')) break; save({...s, exams:(s.exams||[]).filter(x => x.id !== el.dataset.eid)}); toast('تم الحذف'); break; }
     case 'pickExtra': pickStudentForm(); break;
     case 'bulkAdd': bulkForm(); break;
+    case 'qpick': {
+      const t = el.dataset.target, panel = el.nextElementSibling;
+      if(!panel) break;
+      if(panel.classList.contains('hide')){
+        panel.innerHTML = qpanelHTML(t); panel.classList.remove('hide');
+        panel.querySelectorAll(`input[name=qm_${t}]`).forEach(r => r.addEventListener('change', () => {
+          panel.querySelectorAll('[data-qm]').forEach(d => d.classList.toggle('hide', d.dataset.qm !== r.value));
+        }));
+      } else { panel.classList.add('hide'); }
+      break; }
+    case 'qinsert': {
+      const t = el.dataset.target, panel = el.closest('.qpanel'), f = el.closest('form');
+      const field = f && f.elements[t]; if(!field || !panel) break;
+      field.value = qtext(panel, t); panel.classList.add('hide');
+      field.dispatchEvent(new Event('input', {bubbles: true}));
+      toast('تم الإدراج ✓');
+      break; }
     case 'openAcks': acksModal(); break;
     case 'askNotif': try{ const r = await Notification.requestPermission(); toast(r === 'granted' ? 'تم تفعيل التنبيهات ✓' : 'لم يتم السماح بالتنبيهات'); }catch(err){ toast('المتصفح لا يدعم التنبيهات'); } break;
     case 'ackOpen': closeModal(); S.tab = 'students'; S.openId = id; render(); window.scrollTo(0,0); break;
