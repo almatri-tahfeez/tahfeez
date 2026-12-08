@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6b45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="التحفيظ">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<title>أكاديمية الإمام مالك — متابعة التحفيظ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1f6b45; --green-d:#14502f; --green-l:#e7f2eb; --green-ll:#f3f8f4;
+  --gold:#b8913a; --gold-l:#f6efdd;
+  --bg:#f5f7f5; --card:#fff; --line:#e3e9e4;
+  --text:#1c2a21; --muted:#67776c;
+  --red:#b3362b; --red-l:#fbeae8; --amber:#a86a0c; --amber-l:#fbf1dc;
+  --r:16px; --shadow:0 1px 2px rgba(20,60,35,.06),0 4px 14px rgba(20,60,35,.06);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--green)}
+.naskh{font-family:"Noto Naskh Arabic",Tajawal,serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px calc(96px + var(--safe-b))}
+.wrap.nobar{padding-bottom:40px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:860px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;color:var(--muted);font-size:13px;margin-top:-2px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--green);display:grid;place-items:center;flex:none}
+.logo svg{width:24px;height:24px}
+.badge-demo{background:var(--gold-l);color:#7a5c17;border:1px solid #ead9ab;font-size:12px;padding:3px 9px;border-radius:99px;white-space:nowrap}
+
+/* bottom tabs */
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:var(--safe-b)}
+.tabs .in{display:flex;width:100%;max-width:520px}
+.tabs button{flex:1;border:0;background:none;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:13px;cursor:pointer}
+.tabs button svg{width:24px;height:24px}
+.tabs button.on{color:var(--green);font-weight:700}
+
+/* cards & basics */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:6px}
+.h1{font-size:22px;font-weight:800;margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.wraprow{flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}
+.sec-title h2{margin:0;font-size:17px}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}
+.empty svg{width:44px;height:44px;opacity:.5;margin-bottom:6px}
+.big-text{font-size:17px;font-weight:700;white-space:pre-wrap}
+
+.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;text-decoration:none;color:var(--text);min-height:44px}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn.pri:active{background:var(--green-d)}
+.btn.soft{background:var(--green-l);border-color:transparent;color:var(--green-d)}
+.btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+.btn.danger{color:var(--red);border-color:#f0cfcb;background:#fff}
+.btn.block{width:100%}
+.btn.sm{min-height:36px;padding:6px 11px;font-size:14px;border-radius:10px}
+.btn.icon{padding:8px;min-width:40px}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* forms */
+label.f{display:block;margin-bottom:12px}
+label.f>span{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+label.f>small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.in-f{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;font-size:16px;outline:none;min-height:46px}
+.in-f:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(31,107,69,.12)}
+textarea.in-f{min-height:70px;resize:vertical}
+input[type=tel].in-f,input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:right}
+.seg{display:flex;background:var(--green-ll);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg label{flex:1;text-align:center;cursor:pointer}
+.seg input{display:none}
+.seg span{display:block;padding:8px 4px;border-radius:9px;font-weight:700;font-size:15px}
+.seg input:checked+span{background:#fff;color:var(--green-d);box-shadow:var(--shadow)}
+.seg input[value=absent]:checked+span{color:var(--red)}
+.seg input[value=excused]:checked+span{color:var(--amber)}
+.sched-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}
+.hide{display:none!important}
+
+/* login */
+.login{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;background:radial-gradient(1200px 500px at 50% -10%,#dcefe3 0%,var(--bg) 60%)}
+.login .box{width:100%;max-width:400px}
+.login .head{text-align:center;margin-bottom:22px}
+.login .head .logo{width:74px;height:74px;border-radius:22px;margin:0 auto 12px;box-shadow:0 8px 24px rgba(31,107,69,.28)}
+.login .head .logo svg{width:44px;height:44px}
+.login .head h1{font-size:26px;margin:0;color:var(--green-d)}
+.login .head p{margin:4px 0 0;color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--green);font-weight:700;cursor:pointer;padding:10px;font-size:15px}
+.profile-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-weight:700}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--green-l);color:var(--green-d);display:grid;place-items:center;font-weight:800;flex:none}
+.hint{background:var(--gold-l);border:1px solid #ead9ab;color:#6b5114;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.err{background:var(--red-l);color:var(--red);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+
+/* day view */
+.daybar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.daybar .lbl{flex:1;text-align:center}
+.daybar .lbl b{display:block;font-size:20px}
+.daybar .lbl small{color:var(--muted)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:14px}
+.week button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 0 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--muted)}
+.week button b{font-size:16px;color:var(--text)}
+.week button.on{background:var(--green);border-color:var(--green);color:#dfeee5}
+.week button.on b{color:#fff}
+.week button.today:not(.on){border-color:var(--green)}
+.slot{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.slot:last-child{border-bottom:0}
+.slot .time{width:64px;flex:none;text-align:center;font-weight:800;color:var(--green-d);font-size:15px;direction:rtl}
+.slot .time small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.slot .info{flex:1;min-width:0}
+.slot .info a{font-weight:800;font-size:16px;text-decoration:none;color:var(--text);cursor:pointer}
+.slot .info small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap;border:0;cursor:pointer}
+.pill.ok{background:var(--green-l);color:var(--green-d)}
+.pill.no{background:var(--red-l);color:var(--red)}
+.pill.ex{background:var(--amber-l);color:var(--amber)}
+.pill.gold{background:var(--gold-l);color:#7a5c17}
+.pill.gray{background:#eef1ef;color:var(--muted);cursor:default}
+
+/* students list */
+.search{position:relative;margin-bottom:12px}
+.search svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
+.search input{padding-right:40px}
+.stu{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer;box-shadow:var(--shadow)}
+.stu .avatar{width:44px;height:44px;font-size:18px}
+.stu .mid{flex:1;min-width:0}
+.stu .mid b{display:block;font-size:16px}
+.stu .mid small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* progress */
+.prog{height:10px;background:#e8eee9;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#3a9a68);border-radius:99px}
+
+/* student file */
+.hero{background:linear-gradient(135deg,var(--green) 0%,var(--green-d) 100%);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:-40px;top:-40px;width:170px;height:170px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='3'%3E%3Crect x='20' y='20' width='60' height='60'/%3E%3Crect x='20' y='20' width='60' height='60' transform='rotate(45 50 50)'/%3E%3Ccircle cx='50' cy='50' r='14'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+.hero>*{position:relative;z-index:1}
+.hero::after{z-index:0}
+.hero h1{margin:0;font-size:24px;font-weight:800}
+.hero .sub{opacity:.85;font-size:14px}
+.hero .prog{background:rgba(255,255,255,.2);margin-top:12px}
+.hero .prog i{background:#e9d08f}
+.hero .juz{display:flex;justify-content:space-between;font-size:13.5px;margin-top:6px;opacity:.95}
+.actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.kv{display:flex;flex-direction:column;gap:2px}
+.kv .k{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--green-ll);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:14px;font-weight:700}
+.log{border-top:1px solid var(--line)}
+.log-item{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.log-item:last-child{border-bottom:0}
+.log-item .d{width:62px;flex:none;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.3}
+.log-item .d b{display:block;color:var(--text);font-size:15px}
+.log-item .body{flex:1;min-width:0;font-size:14.5px}
+.log-item .body .ln{margin-bottom:2px}
+.log-item .tools{display:flex;gap:4px}
+.icbtn{border:0;background:none;padding:6px;border-radius:8px;cursor:pointer;color:var(--muted)}
+.icbtn svg{width:18px;height:18px}
+.icbtn:hover{background:var(--green-ll)}
+.next{display:flex;align-items:center;gap:10px;background:var(--gold-l);border:1px solid #ead9ab;border-radius:14px;padding:12px 14px;margin-bottom:12px;color:#5f4810}
+.next svg{width:26px;height:26px;flex:none}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(15,30,20,.45);z-index:100;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+@media(min-width:640px){.modal-bg{align-items:center}}
+.modal{background:#fff;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:up .2s ease-out}
+@media(min-width:640px){.modal{border-radius:22px}}
+.modal .mh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.modal .mh b{font-size:18px}
+.modal .mb{padding:16px;overflow:auto;-webkit-overflow-scrolling:touch}
+.modal .mf{padding:12px 16px calc(12px + var(--safe-b));border-top:1px solid var(--line);display:flex;gap:8px}
+.modal .mf .btn{flex:1}
+@keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.bell{position:relative}
+.bell .dot{position:absolute;top:-5px;left:-5px;background:var(--red);color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:99px;display:grid;place-items:center;padding:0 5px;border:2px solid #fff}
+.ackbox{background:#fff;border:2px dashed #b9d8c5;border-radius:18px;padding:14px;margin-bottom:12px;text-align:center}
+.ackbox .btn{width:100%;min-height:54px;font-size:18px}
+.ackbox p{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.ackdone{display:flex;align-items:center;gap:10px;background:var(--green-l);color:var(--green-d);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-weight:700}
+.ackdone svg{width:24px;height:24px;flex:none}
+.seen{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--green-d);background:var(--green-l);border-radius:99px;padding:3px 10px}
+.seen.old{color:var(--amber);background:var(--amber-l)}
+.seen svg{width:15px;height:15px}
+.daychecks{display:flex;flex-wrap:wrap;gap:6px}
+.daychecks label{cursor:pointer}.daychecks input{display:none}
+.daychecks span{display:block;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px}
+.daychecks input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.notif{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.notif:last-child{border-bottom:0}
+.notif.new{background:linear-gradient(90deg,transparent,var(--green-ll))}
+.steps{margin:0 0 12px;padding-inline-start:20px;font-size:14px}.steps li{margin-bottom:4px}
+#toast{position:fixed;bottom:calc(86px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(20px);background:#1c2a21;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.loader{min-height:100vh;display:grid;place-items:center;color:var(--muted)}
+.spin{width:34px;height:34px;border:3px solid var(--green-l);border-top-color:var(--green);border-radius:50%;animation:sp 0.8s linear infinite;margin:0 auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(min-width:900px){ .wrap{padding-top:22px} }
+</style>
+</head>
+<body>
+<div id="app"><div class="loader"><div><div class="spin"></div>جاري التحميل…</div></div></div>
+<div id="modal"></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   ضع إعدادات Firebase هنا (من: Project settings ← Your apps ← SDK setup)
+   إذا خليتها null يشتغل التطبيق في "وضع تجريبي" على هذا الجهاز فقط.
+   ===================================================================== */
+const FIREBASE_CONFIG = null;
+/* مثال:
+const FIREBASE_CONFIG = {
+  apiKey: "AIza...",
+  authDomain: "imam-malik-xxxx.firebaseapp.com",
+  projectId: "imam-malik-xxxx",
+  storageBucket: "imam-malik-xxxx.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abc123"
+};
+*/
+const FB_VER = '10.12.2';
+
+/* ---------------- ثوابت ---------------- */
+const DAYS = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const DAYS_SHORT = ['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const WEEK_ORDER = [6,0,1,2,3,4,5]; // السبت أول الأسبوع
+const GRADES = ['ممتاز','جيد جداً','جيد','مقبول','يُعاد'];
+const ATT = {present:'حضر', absent:'غاب', excused:'اعتذر'};
+const RIWAYAT = ['ورش عن نافع','قالون عن نافع','حفص عن عاصم','أخرى'];
+const DEFAULT_SETTINGS = {academy:'أكاديمية الإمام مالك', teacher:'', riwaya:'ورش عن نافع', link:''};
+const MAX_SESSIONS = 300;
+
+/* ---------------- أيقونات ---------------- */
+const IC = {
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.6" fill="#e9d08f" stroke="none"/></svg>',
+  today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.5 3.3-5.5 6.5-5.5s5.8 2 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  exam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 13l2 2 4-4"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/></svg>',
+  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>'
+};
+
+/* ---------------- أدوات ---------------- */
+const $ = (s, r=document) => r.querySelector(s);
+function esc(v){ return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toEn(s){ return String(s ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); }
+function normPhone(p){ const d = toEn(p).replace(/\D/g,''); return d.length >= 9 ? d.slice(-9) : ''; }
+function normAr(s){
+  return String(s ?? '').replace(/[ً-ٰٟـ]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/\s+/g,' ').trim();
+}
+function firstNameKey(name){
+  const t = normAr(name).split(' ').filter(Boolean);
+  if(!t.length) return '';
+  if(['عبد','ابو','ابي','ام','ابن'].includes(t[0]) && t[1]) return t[0] + t[1];
+  return t[0];
+}
+function firstNameDisplay(name){
+  const t = String(name||'').trim().split(/\s+/);
+  if(t.length > 1 && ['عبد','أبو','ابو','أبي','أم','ابن'].includes(t[0])) return t[0]+' '+t[1];
+  return t[0] || '';
+}
+async function sha256(str){
+  if(window.crypto && crypto.subtle){
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+  }
+  // بديل بسيط (للوضع التجريبي فقط)
+  let h1 = 0x811c9dc5, h2 = 0x1234567;
+  for(const ch of str){ const c = ch.codePointAt(0); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = Math.imul(h2 + c, 2654435761) >>> 0; }
+  return 'x' + h1.toString(16) + h2.toString(16);
+}
+async function portalKey(phone, name){
+  const p = normPhone(phone), n = firstNameKey(name);
+  if(!p || !n) return null;
+  return sha256('imam-v1|' + p + '|' + n);
+}
+function fmtDateTime(ts){ if(!ts) return ''; const d = new Date(ts); return DAYS[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth()+1) + ' — ' + fmtTime(String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0')); }
+function agoTs(ts){ const m = Math.round((Date.now() - ts) / 60000); if(m < 1) return 'الآن'; if(m < 60) return 'قبل ' + m + ' دقيقة'; const h = Math.round(m / 60); if(h < 24) return 'قبل ' + h + ' ساعة'; return fmtDateTime(ts); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function isoLocal(d = new Date()){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function parseISO(s){ const [y,m,d] = String(s).split('-').map(Number); return new Date(y, (m||1)-1, d||1); }
+function addDays(s, n){ const d = parseISO(s); d.setDate(d.getDate()+n); return isoLocal(d); }
+function fmtDate(s, withDay = true){ if(!s) return '—'; const d = parseISO(s); return (withDay ? DAYS[d.getDay()]+' ' : '') + d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear(); }
+function fmtShort(s){ const d = parseISO(s); return d.getDate()+'/'+(d.getMonth()+1); }
+function fmtTime(t){ if(!t) return ''; let [h,m] = t.split(':').map(Number); const ap = h < 12 ? 'ص' : 'م'; h = h % 12 || 12; return h+':'+String(m||0).padStart(2,'0')+' '+ap; }
+function ago(s){
+  if(!s) return '';
+  const diff = Math.round((parseISO(isoLocal()) - parseISO(s)) / 86400000);
+  if(diff === 0) return 'اليوم'; if(diff === 1) return 'أمس'; if(diff === 2) return 'قبل يومين';
+  if(diff < 0) return fmtDate(s,false);
+  if(diff <= 10) return 'قبل ' + diff + ' أيام';
+  return 'قبل ' + diff + ' يوم';
+}
+function juzLabel(n){ n = Number(n)||0; if(n === 0) return 'لم يحدد بعد'; if(n === 1) return 'جزء واحد'; if(n === 2) return 'جزءان'; if(n <= 10 && Number.isInteger(n)) return n+' أجزاء'; return n+' جزءاً'; }
+function sortSched(arr){ return (arr||[]).slice().sort((a,b) => WEEK_ORDER.indexOf(a.day) - WEEK_ORDER.indexOf(b.day) || String(a.time).localeCompare(String(b.time))); }
+function schedSummary(arr){
+  const s = sortSched(arr); if(!s.length) return 'بدون مواعيد';
+  const times = [...new Set(s.map(x => x.time))];
+  if(times.length === 1) return s.map(x => DAYS[x.day]).join('، ') + ' · ' + fmtTime(times[0]);
+  return s.map(x => DAYS[x.day] + ' ' + fmtTime(x.time)).join('، ');
+}
+function sortedSessions(s){ return (s.sessions||[]).slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || (b.ts||0) - (a.ts||0)); }
+function sortedExams(s){ return (s.exams||[]).slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || (b.ts||0) - (a.ts||0)); }
+function lastRecited(s){ return sortedSessions(s).find(x => x.att === 'present') || null; }
+function gradeClass(g){ return g === 'يُعاد' ? 'no' : (g === 'مقبول' ? 'ex' : 'ok'); }
+function nextAppointment(schedule){
+  const now = new Date(); const hm = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  for(let i = 0; i < 8; i++){
+    const day = (now.getDay() + i) % 7;
+    const items = (schedule||[]).filter(x => x.day === day).sort((a,b) => String(a.time).localeCompare(String(b.time)));
+    const it = items.find(x => i > 0 || x.time > hm);
+    if(it) return {day, time:it.time, when: i === 0 ? 'اليوم' : (i === 1 ? 'غداً' : DAYS[day])};
+  }
+  return null;
+}
+function waNum(phone){
+  let d = toEn(phone).replace(/\D/g,'');
+  if(d.startsWith('00')) d = d.slice(2);
+  if(d.length === 10 && d.startsWith('0')) d = '218' + d.slice(1);
+  else if(d.length === 9) d = '218' + d;
+  return d;
+}
+function appLink(){
+  if(S.settings.link) return S.settings.link;
+  if(/^https?:/.test(location.protocol)) return location.origin + location.pathname.replace(/index\.html$/,'') + (!FIREBASE_CONFIG && CFG_CODE ? '?c=' + CFG_CODE : '');
+  return '';
+}
+
+const LS = {
+  mem:{},
+  get(k, def){ try{ const v = localStorage.getItem('imm_' + k); return v ? JSON.parse(v) : (k in LS.mem ? LS.mem[k] : def); }catch(e){ return k in LS.mem ? LS.mem[k] : def; } },
+  set(k, v){ LS.mem[k] = v; try{ localStorage.setItem('imm_' + k, JSON.stringify(v)); }catch(e){} },
+  del(k){ delete LS.mem[k]; try{ localStorage.removeItem('imm_' + k); }catch(e){} }
+};
+
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600); }
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); toast('تم النسخ ✓'); return; }catch(e){}
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast('تم النسخ ✓'); }catch(e){ toast('تعذّر النسخ'); }
+  ta.remove();
+}
+async function shareText(text){
+  if(navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if(e && e.name === 'AbortError') return; } }
+  copyText(text);
+}
+function openWa(text, phone){ const n = phone ? waNum(phone) : ''; window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(text), '_blank'); }
+function loadScript(src){ return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('load ' + src)); document.head.appendChild(s); }); }
+function clean(o){ return JSON.parse(JSON.stringify(o)); }
+
+/* ---------------- ملف ولي الأمر (نسخة عامة من ملف الطالب) ---------------- */
+async function computeKeys(s){
+  const out = [];
+  for(const [ph, role] of [[s.parentPhone, 'parent'], [s.studentPhone, 'student']]){
+    const k = await portalKey(ph, s.name);
+    if(k && !out.some(x => x.key === k)) out.push({key: k, role});
+  }
+  return out;
+}
+function buildPortal(s, st, role){
+  return clean({
+    sid: s.id, tid: s.tid || '', role: role || 'parent',
+    name: s.name || '', riwaya: s.riwaya || '', group: s.group || '',
+    schedule: sortSched(s.schedule), hifzNow: s.hifzNow || '', murajaa: s.murajaa || '',
+    juz: Number(s.juz) || 0, publicNote: s.publicNote || '',
+    sessions: sortedSessions(s).slice(0, 15), exams: sortedExams(s).slice(0, 20),
+    academy: st.academy || DEFAULT_SETTINGS.academy, teacher: st.teacher || '', updatedAt: Date.now()
+  });
+}
+
+/* ---------------- التخزين: وضع تجريبي ---------------- */
+const DemoStore = {
+  mode:'demo',
+  async init(){
+    if(!LS.get('demo2_seeded', false)){ LS.set('demo2_seeded', true); await seedDemo(this); }
+  },
+  _all(){ return LS.get('demo2_teachers', []); },
+  async listTeachers(){ return this._all().map(t => ({id: t.id, name: t.name, admin: !!t.admin, createdAt: t.createdAt})); },
+  async getTeacher(id){ const x = this._all().find(y => y.id === id); return x ? {id: x.id, name: x.name, admin: !!x.admin} : null; },
+  current(){ const id = LS.get('demo2_auth', null); return id ? {uid: id} : null; },
+  onAuth(cb){ this._cb = cb; cb(this.current()); },
+  async signIn(t, pass){
+    const x = this._all().find(y => y.id === t.id);
+    if(!x || x.ph !== await sha256('p|' + pass)){ const e = new Error('bad'); e.code = 'auth/wrong-password'; throw e; }
+    LS.set('demo2_auth', x.id); this._cb && this._cb({uid: x.id});
+  },
+  async addTeacher(name, pass){
+    const l = this._all(); const t = {id: uid(), name, ph: await sha256('p|' + pass), admin: !l.length, createdAt: Date.now()};
+    l.push(t); LS.set('demo2_teachers', l); LS.set('demo2_auth', t.id); this._cb && this._cb({uid: t.id});
+  },
+  async removeTeacher(id){ LS.set('demo2_teachers', this._all().filter(y => y.id !== id)); },
+  async signOut(){ LS.set('demo2_auth', null); this._cb && this._cb(null); },
+  _mine(){ return LS.get('demo2_students', []).filter(x => x.tid === this._tid); },
+  watchStudents(tid, cb){ this._tid = tid; this._w = cb; cb(this._mine()); return () => { this._w = null; }; },
+  async saveStudent(s, st){
+    const kr = await computeKeys(s), keys = kr.map(x => x.key);
+    const list = LS.get('demo2_students', []), portal = LS.get('demo2_portal', {});
+    (s.portalKeys||[]).forEach(k => { if(!keys.includes(k)) delete portal[k]; });
+    const saved = clean({...s, portalKeys: keys, updatedAt: Date.now()});
+    kr.forEach(x => portal[x.key] = buildPortal(saved, st, x.role));
+    const i = list.findIndex(x => x.id === s.id); if(i >= 0) list[i] = saved; else list.push(saved);
+    LS.set('demo2_students', list); LS.set('demo2_portal', portal);
+    this._w && this._w(this._mine());
+    return saved;
+  },
+  async deleteStudent(s){
+    const list = LS.get('demo2_students', []).filter(x => x.id !== s.id), portal = LS.get('demo2_portal', {});
+    (s.portalKeys||[]).forEach(k => delete portal[k]);
+    LS.set('demo2_students', list); LS.set('demo2_portal', portal); this._w && this._w(this._mine());
+  },
+  async getSettings(tid){ return {...DEFAULT_SETTINGS, ...LS.get('demo2_settings_' + tid, {})}; },
+  async saveSettings(tid, st){ LS.set('demo2_settings_' + tid, st); },
+  async getPortal(k){ return LS.get('demo2_portal', {})[k] || null; },
+  _myAcks(){ return LS.get('demo2_acks', []).filter(a => a.tid === this._atid); },
+  async ack(rec){ const l = LS.get('demo2_acks', []); l.unshift({id: uid(), ...rec}); LS.set('demo2_acks', l.slice(0, 300)); this._aw && this._aw(this._myAcks()); },
+  watchAcks(tid, cb){ this._atid = tid; this._aw = cb; cb(this._myAcks()); return () => { this._aw = null; }; },
+  async reset(){ Object.keys(localStorage).filter(k => k.startsWith('imm_')).forEach(k => localStorage.removeItem(k)); }
+};
+async function seedDemo(store){
+  const t = isoLocal(); const st = DEFAULT_SETTINGS;
+  LS.set('demo2_teachers', [{id: 'demo-t', name: 'محفّظ تجريبي', ph: await sha256('p|123456'), admin: true, createdAt: Date.now()}]);
+  const demo = [
+    {name:'محمد أحمد الفيتوري', studentPhone:'0912345678', parentPhone:'0921111111', juz:4, hifzNow:'سورة الأنعام: من آية 1 إلى 20', murajaa:'سورة المائدة كاملة', schedule:[{day:6,time:'16:00'},{day:1,time:'16:00'},{day:3,time:'16:00'}],
+      sessions:[{date:addDays(t,-2),att:'present',hifz:'سورة المائدة: 100 – 120',hifzGrade:'ممتاز',mur:'سورة النساء: الربع الأخير',murGrade:'جيد جداً',note:''},{date:addDays(t,-4),att:'absent'}],
+      exams:[{date:addDays(t,-20),title:'امتحان الجزء الرابع',range:'الجزء 4',grade:'ممتاز',score:'95',note:''}]},
+    {name:'عبد الرحمن علي سالم', studentPhone:'0913334444', parentPhone:'', juz:12, hifzNow:'سورة يوسف: من آية 50', murajaa:'الجزء 11', schedule:[{day:0,time:'17:30'},{day:2,time:'17:30'},{day:4,time:'17:30'}],
+      sessions:[{date:addDays(t,-1),att:'present',hifz:'سورة يوسف: 30 – 49',hifzGrade:'جيد جداً',mur:'الجزء 10',murGrade:'جيد',note:'يركز على أحكام المد'}], exams:[]},
+    {name:'يوسف سالم عمر', studentPhone:'', parentPhone:'0945556666', juz:1, hifzNow:'سورة النبأ', murajaa:'سورة الملك', schedule:[{day:6,time:'15:00'},{day:0,time:'15:00'},{day:1,time:'15:00'},{day:2,time:'15:00'},{day:3,time:'15:00'},{day:4,time:'15:00'}],
+      sessions:[], exams:[]}
+  ];
+  for(const d of demo){
+    const s = {id: uid(), tid: 'demo-t', riwaya:'ورش عن نافع', group:'', publicNote:'', privateNote:'', ...d};
+    s.sessions = (s.sessions||[]).map(x => ({id: uid(), ts: Date.now(), hifz:'', hifzGrade:'', mur:'', murGrade:'', note:'', ...x}));
+    s.exams = (s.exams||[]).map(x => ({id: uid(), ts: Date.now(), ...x}));
+    await store.saveStudent(s, st);
+  }
+}
+
+/* ---------------- التخزين: Firebase ---------------- */
+const FbStore = {
+  mode:'fb',
+  async init(){
+    const base = 'https://www.gstatic.com/firebasejs/' + FB_VER + '/';
+    await loadScript(base + 'firebase-app-compat.js');
+    await Promise.all([loadScript(base + 'firebase-auth-compat.js'), loadScript(base + 'firebase-firestore-compat.js')]);
+    firebase.initializeApp(ACTIVE_CFG);
+    this.auth = firebase.auth(); this.db = firebase.firestore();
+    try{ await this.db.enablePersistence({synchronizeTabs:true}); }catch(e){}
+  },
+  async listTeachers(){ const q = await this.db.collection('teachers').get(); return q.docs.map(d => ({...d.data(), id: d.id})).sort((a,b) => (a.createdAt||0) - (b.createdAt||0)); },
+  async getTeacher(id){ const d = await this.db.collection('teachers').doc(id).get(); return d.exists ? {...d.data(), id} : null; },
+  current(){ return this.auth.currentUser; },
+  onAuth(cb){ this.auth.onAuthStateChanged(u => cb(u)); },
+  signIn(t, pass){ return this.auth.signInWithEmailAndPassword(t.email, pass); },
+  async addTeacher(name, pass){
+    const email = 't' + uid() + '@tahfeez.app';
+    const cred = await this.auth.createUserWithEmailAndPassword(email, pass);
+    const id = cred.user.uid;
+    let admin = false;
+    try{ admin = !(await this.db.collection('meta').doc('admin').get({source: 'server'})).exists; }catch(e){}
+    const b = this.db.batch();
+    if(admin) b.set(this.db.collection('meta').doc('admin'), {uid: id});
+    b.set(this.db.collection('teachers').doc(id), {name, email, admin, createdAt: Date.now()});
+    try{ await b.commit(); }
+    catch(e){ try{ await cred.user.delete(); }catch(_){} throw e; }
+  },
+  async removeTeacher(id){ await this.db.collection('teachers').doc(id).delete(); },
+  signOut(){ return this.auth.signOut(); },
+  watchStudents(tid, cb, errCb){
+    return this.db.collection('students').where('tid', '==', tid).onSnapshot(
+      snap => cb(snap.docs.map(d => ({...d.data(), id: d.id}))),
+      err => errCb && errCb(err));
+  },
+  async saveStudent(s, st){
+    const kr = await computeKeys(s), keys = kr.map(x => x.key);
+    const saved = clean({...s, portalKeys: keys, updatedAt: Date.now()});
+    const b = this.db.batch();
+    b.set(this.db.collection('students').doc(s.id), saved);
+    kr.forEach(x => b.set(this.db.collection('portal').doc(x.key), buildPortal(saved, st, x.role)));
+    (s.portalKeys||[]).filter(k => !keys.includes(k)).forEach(k => b.delete(this.db.collection('portal').doc(k)));
+    await b.commit();
+    return saved;
+  },
+  async deleteStudent(s){
+    const b = this.db.batch();
+    b.delete(this.db.collection('students').doc(s.id));
+    (s.portalKeys||[]).forEach(k => b.delete(this.db.collection('portal').doc(k)));
+    await b.commit();
+  },
+  async getSettings(tid){ const d = await this.db.collection('settings').doc(tid).get(); return {...DEFAULT_SETTINGS, ...(d.exists ? d.data() : {})}; },
+  async saveSettings(tid, st){ await this.db.collection('settings').doc(tid).set(clean(st)); },
+  async getPortal(k){ const d = await this.db.collection('portal').doc(k).get(); return d.exists ? d.data() : null; },
+  async ack(rec){ await this.db.collection('acks').add(clean(rec)); },
+  watchAcks(tid, cb){ return this.db.collection('acks').where('tid', '==', tid).onSnapshot(snap => cb(snap.docs.map(d => ({...d.data(), id: d.id}))), err => console.error(err)); }
+};
+
+function b64e(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function b64d(t){ try{ t = String(t).replace(/-/g,'+').replace(/_/g,'/'); while(t.length % 4) t += '='; return JSON.parse(decodeURIComponent(escape(atob(t)))); }catch(e){ return null; } }
+function cfgFromCode(c){ const o = b64d(c || ''); if(!o || !o.a || !o.p) return null; const r = {apiKey: o.a, projectId: o.p, authDomain: o.d || (o.p + '.firebaseapp.com')}; if(o.i) r.appId = o.i; return r; }
+function codeFromCfg(c){ const o = {a: c.apiKey, p: c.projectId}; if(c.authDomain && c.authDomain !== c.projectId + '.firebaseapp.com') o.d = c.authDomain; if(c.appId) o.i = c.appId; return b64e(o); }
+function parseFirebaseConfig(text){
+  const o = {}; const re = /["']?(apiKey|authDomain|projectId|appId)["']?\s*:\s*["']([^"']+)["']/g; let m;
+  while((m = re.exec(String(text||'')))) o[m[1]] = m[2].trim();
+  return (o.apiKey && o.projectId) ? o : null;
+}
+function rulesText(){
+  return `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isTeacher() { return signedIn() && exists(/databases/$(database)/documents/teachers/$(request.auth.uid)); }
+    function isAdmin() { return isTeacher() && get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.admin == true; }
+    function mine(d) { return d.tid == request.auth.uid; }
+
+    match /meta/{doc} {
+      allow get: if true;
+      allow create: if signedIn() && doc == 'admin' && request.resource.data.uid == request.auth.uid;
+    }
+    match /teachers/{uid} {
+      allow read: if true;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','email','admin','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 1
+        && (request.resource.data.admin == false
+            || getAfter(/databases/$(database)/documents/meta/admin).data.uid == uid);
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.admin == resource.data.admin
+        && request.resource.data.email == resource.data.email;
+      allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+    match /settings/{uid} { allow read, write: if signedIn() && request.auth.uid == uid; }
+    match /students/{id} {
+      allow read, delete: if isTeacher() && mine(resource.data);
+      allow create: if isTeacher() && mine(request.resource.data);
+      allow update: if isTeacher() && mine(resource.data) && mine(request.resource.data);
+    }
+    match /portal/{key} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isTeacher() && mine(request.resource.data);
+      allow update: if isTeacher() && mine(resource.data) && mine(request.resource.data);
+      allow delete: if isTeacher() && mine(resource.data);
+    }
+    match /acks/{id} {
+      allow read, delete: if isTeacher() && mine(resource.data);
+      allow update: if false;
+      allow create: if request.resource.data.keys().hasOnly(['key','sid','tid','name','role','seen','at'])
+        && request.resource.data.key is string
+        && request.resource.data.at is number
+        && get(/databases/$(database)/documents/portal/$(request.resource.data.key)).data.sid == request.resource.data.sid
+        && get(/databases/$(database)/documents/portal/$(request.resource.data.key)).data.tid == request.resource.data.tid;
+    }
+  }
+}`;
+}
+const URL_CODE = new URLSearchParams(location.search).get('c');
+let CFG_CODE = URL_CODE || LS.get('cfg_code', null);
+const ACTIVE_CFG = FIREBASE_CONFIG || cfgFromCode(CFG_CODE);
+if(!FIREBASE_CONFIG && ACTIVE_CFG){
+  LS.set('cfg_code', CFG_CODE);
+  if(!URL_CODE){ try{ history.replaceState(null, '', location.pathname + '?c=' + CFG_CODE + location.hash); }catch(e){} }
+}
+if(!ACTIVE_CFG) CFG_CODE = null;
+const Store = ACTIVE_CFG ? FbStore : DemoStore;
+
+/* ---------------- الحالة ---------------- */
+const S = {
+  view:'boot', user:null, students:[], loaded:false, settings:{...DEFAULT_SETTINGS},
+  tab:'today', date: isoLocal(), search:'', openId:null,
+  portal:null, portalKey:null, portalErr:'', loginErr:'', busy:false, unsub:null, unsubAcks:null, acks:[], acksInit:false, modal:null, me:null, teachers:null, pickedT:null, adding:false
+};
+function student(id){ return S.students.find(x => x.id === id); }
+
+function save(s){
+  // حفظ بدون ما نعطلوا الواجهة (يشتغل حتى بدون إنترنت ويتزامن بعدين)
+  if(S.me) s = {...s, tid: S.me.id};
+  return Store.saveStudent(s, S.settings).catch(err => { console.error(err); toast('تعذّر الحفظ: ' + (err.code || err.message || '')); });
+}
+
+/* ---------------- الإقلاع ---------------- */
+async function boot(){
+  try{ await Store.init(); }
+  catch(e){
+    console.error(e);
+    $('#app').innerHTML = '<div class="loader"><div style="text-align:center;padding:20px"><b>تعذّر الاتصال</b><p class="muted">تأكد من اتصالك بالإنترنت ثم أعد المحاولة</p><button class="btn pri" onclick="location.reload()">إعادة المحاولة</button></div></div>';
+    return;
+  }
+  Store.onAuth(u => { if(S.adding) return; onAuthed(u); });
+}
+async function onAuthed(u){
+  S.user = u;
+  if(u){
+    let me = null;
+    for(let i = 0; i < 3 && !me; i++){ try{ me = await Store.getTeacher(u.uid); }catch(e){} if(!me) await new Promise(r => setTimeout(r, 800)); }
+    if(!me){ toast('هذا الحساب غير مسجّل كمحفّظ'); S.view = 'teacherLogin'; await Store.signOut(); return; }
+    S.me = me;
+    try{ S.settings = await Store.getSettings(me.id); }catch(e){}
+    if(!S.settings.teacher) S.settings.teacher = me.name;
+    if(S.unsub) S.unsub();
+    S.loaded = false;
+    S.unsub = Store.watchStudents(me.id, list => { S.students = list; S.loaded = true; if(S.view === 'teacher') rerender(); }, err => {
+      console.error(err);
+      if(err && err.code === 'permission-denied'){ toast('هذا الحساب لا يملك صلاحية المحفّظ'); Store.signOut(); }
+      else toast('حدثت مشكلة في الاتصال');
+    });
+    if(S.unsubAcks) S.unsubAcks();
+    S.acksInit = false;
+    S.unsubAcks = Store.watchAcks(me.id, list => {
+      list = list.slice().sort((a,b) => (b.at||0) - (a.at||0));
+      if(S.acksInit){ list.filter(a => !S.acks.some(p => p.id === a.id) && (a.at||0) > Date.now() - 3600000).forEach(notifyAck); }
+      S.acks = list; S.acksInit = true; updateBadge();
+      if(S.view === 'teacher' && !S.modal) rerender();
+    });
+    if(['boot','teacherLogin','portalLogin','portal'].includes(S.view)){ S.view = 'teacher'; S.tab = 'today'; S.openId = null; }
+    render();
+  } else {
+    if(S.unsub){ S.unsub(); S.unsub = null; }
+    if(S.unsubAcks){ S.unsubAcks(); S.unsubAcks = null; }
+    S.students = []; S.loaded = false; S.acks = []; S.me = null; S.settings = {...DEFAULT_SETTINGS};
+    if(S.view === 'teacher' || S.view === 'boot'){
+      const last = LS.get('portal_last', null);
+      if(last){ openPortal(last); return; }
+      S.view = 'portalLogin';
+    }
+    render();
+  }
+}
+function goTeacherLogin(){
+  S.view = 'teacherLogin'; S.loginErr = ''; S.pickedT = null; S.teachers = null; render();
+  Store.listTeachers().then(l => { S.teachers = l; if(S.view === 'teacherLogin') render(); })
+    .catch(e => { console.error(e); S.teachers = []; S.loginErr = 'تعذّر تحميل قائمة المحفّظين، تأكد من الاتصال.'; render(); });
+}
+
+/* ---------------- إشعارات الاطلاع ---------------- */
+function unreadAcks(){ const seen = LS.get('acks_seen', 0); return S.acks.filter(a => (a.at||0) > seen); }
+function roleLabel(r){ return r === 'student' ? 'الطالب' : 'ولي الأمر'; }
+function updateBadge(){ const n = unreadAcks().length; try{ if(navigator.setAppBadge){ n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } }catch(e){} }
+function notifyAck(a){
+  const msg = 'شاهد ' + roleLabel(a.role) + ' آخر تحديث لحالة الطالب ' + a.name;
+  toast('👁 ' + msg);
+  try{ if('Notification' in window && Notification.permission === 'granted') new Notification(S.settings.academy, {body: msg, icon: 'icon-192.png', tag: a.id}); }catch(e){}
+}
+function lastAckFor(sid){ return S.acks.find(a => a.sid === sid) || null; }
+function seenBadge(s){
+  const a = lastAckFor(s.id); if(!a) return '';
+  const old = (a.seen||0) < (s.updatedAt||0) - 1000;
+  return `<span class="seen ${old ? 'old' : ''}">${IC.eye}${old ? 'شوهد تحديث سابق' : 'شاهده ' + roleLabel(a.role)} · ${esc(agoTs(a.at))}</span>`;
+}
+
+/* ---------------- الرسم ---------------- */
+function render(){
+  const app = $('#app');
+  let html = '';
+  if(S.view === 'boot') html = '<div class="loader"><div><div class="spin"></div>جاري التحميل…</div></div>';
+  else if(S.view === 'portalLogin') html = viewPortalLogin();
+  else if(S.view === 'portal') html = viewPortal();
+  else if(S.view === 'teacherLogin') html = viewTeacherLogin();
+  else if(S.view === 'teacher') html = viewTeacher();
+  const y = window.scrollY;
+  app.innerHTML = html;
+  if(S._keepScroll) window.scrollTo(0, y);
+  S._keepScroll = false;
+}
+function rerender(){ S._keepScroll = true; render(); }
+
+function topbar(sub, right = ''){
+  return `<div class="topbar"><div class="in">
+    <div class="brand"><div class="logo">${IC.star}</div><div><b class="naskh">${esc(S.settings.academy || DEFAULT_SETTINGS.academy)}</b><small>${esc(sub)}</small></div></div>
+    ${Store.mode === 'demo' ? '<span class="badge-demo">وضع تجريبي</span>' : ''}${right}
+  </div></div>`;
+}
+
+/* ---- دخول الطالب / ولي الأمر ---- */
+function viewPortalLogin(){
+  const profiles = LS.get('portal_profiles', []);
+  const academy = LS.get('portal_academy', DEFAULT_SETTINGS.academy);
+  return `<div class="login"><div class="box">
+    <div class="head"><div class="logo">${IC.star}</div><h1 class="naskh">${esc(academy)}</h1><p>ملف الطالب — متابعة الحفظ والمراجعة</p></div>
+    ${profiles.length ? `<div class="card"><h3>الملفات المحفوظة على هذا الجهاز</h3>
+      ${profiles.map(p => `<button class="profile-btn" data-act="openProfile" data-key="${esc(p.key)}"><span class="avatar">${esc((p.name||'؟').trim()[0])}</span><span style="flex:1">${esc(p.name)}</span><span class="muted">${IC.left.replace('<svg','<svg width="18" height="18"')}</span></button>`).join('')}
+    </div>` : ''}
+    <form class="card" data-form="portalLogin" autocomplete="on">
+      <h3>${profiles.length ? 'الدخول لملف آخر' : 'الدخول لملف الطالب'}</h3>
+      ${Store.mode === 'demo' ? '<div class="hint">تجربة: الرقم <b dir="ltr">0912345678</b> والاسم <b>محمد</b></div>' : ''}
+      ${S.portalErr ? `<div class="err">${esc(S.portalErr)}</div>` : ''}
+      <label class="f"><span>رقم الهاتف</span><input class="in-f" name="phone" type="tel" inputmode="tel" placeholder="09XXXXXXXX" required><small>رقم الطالب أو رقم ولي الأمر المسجّل عند المحفّظ</small></label>
+      <label class="f"><span>اسم الطالب</span><input class="in-f" name="name" type="text" placeholder="مثال: محمد" required><small>يكفي كتابة الاسم الأول</small></label>
+      <button class="btn pri block" ${S.busy ? 'disabled' : ''}>${S.busy ? 'جارٍ البحث…' : 'دخول'}</button>
+    </form>
+    <div style="text-align:center"><button class="linkbtn" data-act="goTeacherLogin">دخول المحفّظ</button></div>
+  </div></div>`;
+}
+
+/* ---- ملف الطالب لولي الأمر ---- */
+function viewPortal(){
+  const p = S.portal;
+  if(!p) return '<div class="loader"><div><div class="spin"></div>جاري فتح الملف…</div></div>';
+  const last = (p.sessions||[]).find(x => x.att === 'present');
+  const exam = (p.exams||[])[0];
+  const nx = nextAppointment(p.schedule);
+  const right = `<button class="btn icon sm" data-act="portalRefresh" title="تحديث">${IC.refresh}</button><button class="btn icon sm" data-act="portalOut" title="خروج">${IC.out}</button>`;
+  return `<div class="topbar"><div class="in">
+      <div class="brand"><div class="logo">${IC.star}</div><div><b class="naskh">${esc(p.academy)}</b><small>ملف الطالب</small></div></div>${right}
+    </div></div>
+    <div class="wrap nobar">
+      <div class="hero">
+        <div class="sub">${esc([p.riwaya, p.group].filter(Boolean).join(' · ') || 'طالب تحفيظ')}</div>
+        <h1>${esc(p.name)}</h1>
+        <div class="prog"><i style="width:${Math.min(100, (Number(p.juz)||0) / 30 * 100)}%"></i></div>
+        <div class="juz"><span>المحفوظ: ${esc(juzLabel(p.juz))}</span><span>من 30 جزءاً</span></div>
+      </div>
+      ${ackBlock(p)}
+      ${nx ? `<div class="next">${IC.clock}<div><b>موعد التسميع القادم: ${esc(nx.when)}</b><div class="small">${esc(DAYS[nx.day])} — الساعة ${esc(fmtTime(nx.time))}</div></div></div>` : ''}
+      <div class="grid2">
+        <div class="card"><h3>${IC.book.replace('<svg','<svg width="18" height="18"')} المطلوب تسميعه (الحفظ)</h3><div class="big-text">${esc(p.hifzNow || '—')}</div></div>
+        <div class="card"><h3>${IC.refresh.replace('<svg','<svg width="18" height="18"')} المراجعة</h3><div class="big-text">${esc(p.murajaa || '—')}</div></div>
+        <div class="card"><h3>${IC.mic.replace('<svg','<svg width="18" height="18"')} آخر تسميع</h3>
+          ${last ? `<div class="big-text">${esc(last.hifz || last.mur || '—')}</div>
+            <div class="row wraprow small" style="margin-top:6px">${last.hifzGrade ? `<span class="pill ${gradeClass(last.hifzGrade)}">الحفظ: ${esc(last.hifzGrade)}</span>` : ''}${last.murGrade ? `<span class="pill ${gradeClass(last.murGrade)}">المراجعة: ${esc(last.murGrade)}</span>` : ''}</div>
+            <div class="muted small" style="margin-top:6px">${esc(fmtDate(last.date))} · ${esc(ago(last.date))}</div>` : '<div class="muted">لا يوجد تسميع مسجّل بعد</div>'}
+        </div>
+        <div class="card"><h3>${IC.exam.replace('<svg','<svg width="18" height="18"')} آخر امتحان</h3>
+          ${exam ? `<div class="big-text">${esc(exam.title)}</div>${exam.range ? `<div class="muted small">${esc(exam.range)}</div>` : ''}
+            <div class="row wraprow" style="margin-top:6px">${exam.grade ? `<span class="pill ${gradeClass(exam.grade)}">${esc(exam.grade)}</span>` : ''}${exam.score ? `<span class="pill gold">الدرجة: ${esc(exam.score)}</span>` : ''}</div>
+            <div class="muted small" style="margin-top:6px">${esc(fmtDate(exam.date))}</div>` : '<div class="muted">لا يوجد امتحان مسجّل بعد</div>'}
+        </div>
+      </div>
+      <div class="card"><h3>${IC.today.replace('<svg','<svg width="18" height="18"')} مواعيد التسميع</h3>
+        ${(p.schedule||[]).length ? `<div class="chips">${p.schedule.map(x => `<span class="chip">${esc(DAYS[x.day])} · ${esc(fmtTime(x.time))}</span>`).join('')}</div>` : '<div class="muted">لا توجد مواعيد محددة</div>'}
+      </div>
+      ${p.publicNote ? `<div class="card"><h3>ملاحظة المحفّظ</h3><div style="white-space:pre-wrap">${esc(p.publicNote)}</div></div>` : ''}
+      <div class="sec-title"><h2>سجل التسميع</h2><span class="muted small">آخر ${(p.sessions||[]).length} حصة</span></div>
+      <div class="card">${sessionsList(p.sessions||[], false)}</div>
+      ${(p.exams||[]).length ? `<div class="sec-title"><h2>الامتحانات</h2></div><div class="card">${examsList(p.exams, false)}</div>` : ''}
+      <p class="muted small" style="text-align:center">${p.teacher ? 'المحفّظ: ' + esc(p.teacher) + ' · ' : ''}آخر تحديث ${esc(fmtDate(isoLocal(new Date(p.updatedAt||Date.now())), false))}</p>
+      <div style="text-align:center"><button class="linkbtn" data-act="portalOther">فتح ملف طالب آخر</button></div>
+    </div>`;
+}
+
+function ackBlock(p){
+  const a = (LS.get('acked', {}) || {})[S.portalKey];
+  if(a && a.seen >= (p.updatedAt||0)) return `<div class="ackdone">${IC.check}<div>تم تأكيد الاطلاع على آخر تحديث<div class="small" style="font-weight:500">${esc(fmtDateTime(a.at))}</div></div></div>`;
+  return `<div class="ackbox"><button class="btn pri" data-act="ackPortal">${IC.eye}شاهده ولي الأمر</button><p>اضغط للتأكيد على اطلاعك على آخر تحديث لحالة ابنك، وسيصل إشعار إلى المحفّظ.</p></div>`;
+}
+
+function sessionsList(list, tools, sid){
+  if(!list.length) return '<div class="empty">لا توجد حصص مسجّلة</div>';
+  return '<div>' + list.map(x => {
+    const d = parseISO(x.date);
+    let body;
+    if(x.att === 'absent') body = '<span class="pill no">غاب</span>';
+    else if(x.att === 'excused') body = '<span class="pill ex">اعتذر</span>';
+    else body = `${x.hifz ? `<div class="ln"><b>الحفظ:</b> ${esc(x.hifz)} ${x.hifzGrade ? `<span class="pill ${gradeClass(x.hifzGrade)}">${esc(x.hifzGrade)}</span>` : ''}</div>` : ''}
+      ${x.mur ? `<div class="ln"><b>المراجعة:</b> ${esc(x.mur)} ${x.murGrade ? `<span class="pill ${gradeClass(x.murGrade)}">${esc(x.murGrade)}</span>` : ''}</div>` : ''}
+      ${!x.hifz && !x.mur ? '<span class="pill ok">حضر</span>' : ''}`;
+    if(x.note) body += `<div class="muted small">${esc(x.note)}</div>`;
+    return `<div class="log-item"><div class="d"><b>${d.getDate()}/${d.getMonth()+1}</b>${DAYS[d.getDay()]}</div><div class="body">${body}</div>
+      ${tools ? `<div class="tools"><button class="icbtn" data-act="editSession" data-id="${esc(sid)}" data-sid="${esc(x.id)}" title="تعديل">${IC.edit}</button><button class="icbtn" data-act="delSession" data-id="${esc(sid)}" data-sid="${esc(x.id)}" title="حذف">${IC.trash}</button></div>` : ''}</div>`;
+  }).join('') + '</div>';
+}
+function examsList(list, tools, sid){
+  if(!list.length) return '<div class="empty">لا توجد امتحانات مسجّلة</div>';
+  return '<div>' + list.map(x => {
+    const d = parseISO(x.date);
+    return `<div class="log-item"><div class="d"><b>${d.getDate()}/${d.getMonth()+1}</b>${d.getFullYear()}</div><div class="body">
+      <div class="ln"><b>${esc(x.title)}</b>${x.range ? ` <span class="muted">— ${esc(x.range)}</span>` : ''}</div>
+      <div class="row wraprow">${x.grade ? `<span class="pill ${gradeClass(x.grade)}">${esc(x.grade)}</span>` : ''}${x.score ? `<span class="pill gold">الدرجة: ${esc(x.score)}</span>` : ''}</div>
+      ${x.note ? `<div class="muted small">${esc(x.note)}</div>` : ''}</div>
+      ${tools ? `<div class="tools"><button class="icbtn" data-act="editExam" data-id="${esc(sid)}" data-eid="${esc(x.id)}">${IC.edit}</button><button class="icbtn" data-act="delExam" data-id="${esc(sid)}" data-eid="${esc(x.id)}">${IC.trash}</button></div>` : ''}</div>`;
+  }).join('') + '</div>';
+}
+
+/* ---- دخول المحفّظ ---- */
+function viewTeacherLogin(){
+  const T = S.teachers;
+  let list;
+  if(T === null) list = '<div class="empty"><div class="spin"></div>جارٍ تحميل المحفّظين…</div>';
+  else if(!T.length) list = '<div class="empty" style="padding:14px 6px">لا يوجد محفّظون مسجّلون بعد.<br>اضغط «إضافة محفّظ» لتسجيل نفسك.</div>';
+  else list = T.map(t => {
+    const on = S.pickedT === t.id;
+    return `<button class="profile-btn" style="${on ? 'border-color:var(--green);background:var(--green-ll)' : ''}" data-act="pickTeacher" data-id="${esc(t.id)}"><span class="avatar">${esc((t.name||'؟').trim()[0])}</span><span style="flex:1">${esc(t.name)}${t.admin ? ' <span class="muted small">(المسؤول)</span>' : ''}</span></button>
+      ${on ? `<form data-form="teacherLogin" style="margin:-2px 0 12px">
+        <label class="f"><span>كلمة المرور</span><input class="in-f" name="pass" type="password" dir="ltr" autocomplete="current-password" required></label>
+        <button class="btn pri block" ${S.busy ? 'disabled' : ''}>${S.busy ? 'جارٍ الدخول…' : 'دخول'}</button></form>` : ''}`;
+  }).join('');
+  return `<div class="login"><div class="box">
+    <div class="head"><div class="logo">${IC.star}</div><h1 class="naskh">دخول المحفّظين</h1><p>${esc(LS.get('portal_academy', DEFAULT_SETTINGS.academy))}</p></div>
+    <div class="card">
+      <h3>اختر اسمك</h3>
+      ${Store.mode === 'demo' ? '<div class="hint">وضع تجريبي: كلمة مرور «محفّظ تجريبي» هي <b dir="ltr">123456</b></div>' : ''}
+      ${S.loginErr ? `<div class="err">${esc(S.loginErr)}</div>` : ''}
+      ${list}
+      <button class="btn soft block" style="margin-top:4px" data-act="addTeacher">${IC.plus}إضافة محفّظ</button>
+    </div>
+    ${Store.mode === 'demo' ? `<button class="btn block" style="margin-bottom:8px" data-act="setupDb">${IC.link}ربط التطبيق بقاعدة البيانات</button>` : ''}
+    <div style="text-align:center"><button class="linkbtn" data-act="goPortalLogin">العودة إلى دخول الطلبة وأولياء الأمور</button></div>
+  </div></div>`;
+}
+function addTeacherForm(){
+  openModal({
+    title: 'إضافة محفّظ', submit: 'إضافة ودخول',
+    body: `<label class="f"><span>اسم المحفّظ</span><input class="in-f" name="tname" required placeholder="مثال: الشيخ أحمد محمد"></label>
+      <label class="f"><span>كلمة المرور</span><input class="in-f" name="tpass" type="password" dir="ltr" autocomplete="new-password" required><small>6 أحرف أو أرقام على الأقل</small></label>
+      <label class="f"><span>تأكيد كلمة المرور</span><input class="in-f" name="tpass2" type="password" dir="ltr" autocomplete="new-password" required></label>
+      <p class="muted small">لكل محفّظ طلبته وجدوله الخاص، ولا يرى بيانات غيره.</p>`,
+    onSubmit: async (f) => {
+      const name = val(f, 'tname'), pass = f.elements.tpass.value, pass2 = f.elements.tpass2.value;
+      if(name.length < 2){ toast('اكتب اسم المحفّظ'); return false; }
+      if(pass.length < 6){ toast('كلمة المرور يجب أن تكون 6 أحرف على الأقل'); return false; }
+      if(pass !== pass2){ toast('كلمتا المرور غير متطابقتين'); return false; }
+      if((S.teachers||[]).some(t => normAr(t.name) === normAr(name))){ toast('يوجد محفّظ مسجّل بهذا الاسم'); return false; }
+      S.adding = true;
+      try{ await Store.addTeacher(name, pass); }
+      catch(err){
+        S.adding = false; console.error(err);
+        const c = err && err.code || '';
+        toast(c === 'auth/operation-not-allowed' ? 'فعّل Email/Password في Firebase أولاً' : (c === 'auth/weak-password' ? 'كلمة المرور ضعيفة' : (c === 'permission-denied' ? 'قواعد الحماية غير محدّثة في Firebase' : 'تعذّرت الإضافة، تأكد من الاتصال')));
+        return false;
+      }
+      S.adding = false; closeModal();
+      await onAuthed(Store.current());
+      toast('أهلاً ' + name + ' ✓');
+      return false;
+    }
+  });
+}
+
+/* ---- واجهة المحفّظ ---- */
+function viewTeacher(){
+  let body;
+  if(!S.loaded) body = '<div class="empty"><div class="spin"></div>جاري تحميل الطلبة…</div>';
+  else if(S.openId && student(S.openId)) body = viewStudentFile(student(S.openId));
+  else if(S.tab === 'today') body = viewToday();
+  else if(S.tab === 'students') body = viewStudents();
+  else body = viewSettings();
+  const tab = (id, label, ic) => `<button class="${S.tab === id && !S.openId ? 'on' : ''}" data-act="tab" data-tab="${id}">${ic}${label}</button>`;
+  const un = unreadAcks().length;
+  const bell = `<button class="btn icon sm bell" data-act="openAcks" title="الإشعارات">${IC.bell}${un ? `<span class="dot">${un}</span>` : ''}</button>`;
+  return topbar(S.settings.teacher ? 'المحفّظ: ' + S.settings.teacher : 'لوحة المحفّظ', bell) +
+    `<main class="wrap">${body}</main>
+    <nav class="tabs"><div class="in">${tab('today','جدول اليوم',IC.today)}${tab('students','الطلبة',IC.users)}${tab('settings','الإعدادات',IC.gear)}</div></nav>`;
+}
+
+function studentsOn(dateISO){
+  const day = parseISO(dateISO).getDay();
+  const rows = [];
+  S.students.forEach(s => (s.schedule||[]).forEach(x => { if(x.day === day) rows.push({s, time:x.time}); }));
+  rows.sort((a,b) => String(a.time).localeCompare(String(b.time)) || a.s.name.localeCompare(b.s.name, 'ar'));
+  return rows;
+}
+function sessionOn(s, dateISO){ return sortedSessions(s).find(x => x.date === dateISO) || null; }
+
+function viewToday(){
+  const date = S.date, today = isoLocal();
+  const d = parseISO(date);
+  // أسبوع التاريخ المختار (من السبت)
+  const offset = (d.getDay() + 1) % 7; const sat = addDays(date, -offset);
+  const week = Array.from({length:7}, (_, i) => addDays(sat, i));
+  const rows = studentsOn(date);
+  const scheduledIds = new Set(rows.map(r => r.s.id));
+  const extra = S.students.filter(s => !scheduledIds.has(s.id) && sessionOn(s, date));
+  const done = rows.filter(r => sessionOn(r.s, date)).length;
+
+  const slot = (s, time) => {
+    const se = sessionOn(s, date);
+    let st;
+    if(!se) st = `<button class="btn soft sm" data-act="addSession" data-id="${esc(s.id)}">${IC.plus}تسجيل</button>`;
+    else if(se.att === 'absent') st = `<button class="pill no" data-act="editSession" data-id="${esc(s.id)}" data-sid="${esc(se.id)}">غاب</button>`;
+    else if(se.att === 'excused') st = `<button class="pill ex" data-act="editSession" data-id="${esc(s.id)}" data-sid="${esc(se.id)}">اعتذر</button>`;
+    else st = `<button class="pill ${gradeClass(se.hifzGrade)}" data-act="editSession" data-id="${esc(s.id)}" data-sid="${esc(se.id)}">✓ ${esc(se.hifzGrade || 'حضر')}</button>`;
+    const [hh, mm] = String(time||'').split(':');
+    return `<div class="slot">
+      <div class="time">${time ? esc(fmtTime(time).replace(/ [صم]$/, '')) + `<small>${Number(hh) < 12 ? 'صباحاً' : 'مساءً'}</small>` : '—'}</div>
+      <div class="info"><a data-act="openStudent" data-id="${esc(s.id)}">${esc(s.name)}</a><small>${esc(s.hifzNow ? 'الحفظ: ' + s.hifzNow : (s.murajaa ? 'المراجعة: ' + s.murajaa : 'لم يحدد المقرر'))}</small></div>
+      ${st}</div>`;
+  };
+
+  return `
+    <div class="daybar">
+      <button class="btn icon" data-act="day" data-d="-1" title="اليوم السابق">${IC.right}</button>
+      <div class="lbl"><b>${esc(DAYS[d.getDay()])}${date === today ? ' <span class="pill ok" style="font-size:12px;vertical-align:middle">اليوم</span>' : ''}</b><small>${esc(fmtDate(date, false))}</small></div>
+      <button class="btn icon" data-act="day" data-d="1" title="اليوم التالي">${IC.left}</button>
+    </div>
+    <div class="week">${week.map(w => { const wd = parseISO(w); const n = studentsOn(w).length;
+      return `<button class="${w === date ? 'on' : ''} ${w === today ? 'today' : ''}" data-act="setDate" data-date="${w}">${DAYS_SHORT[wd.getDay()]}<b>${wd.getDate()}</b>${n ? n + ' طالب' : '—'}</button>`; }).join('')}</div>
+    ${date !== today ? `<div style="text-align:center;margin:-6px 0 10px"><button class="linkbtn" data-act="setDate" data-date="${today}">الرجوع لليوم</button></div>` : ''}
+    <div class="row" style="margin-bottom:12px">
+      <button class="btn pri" style="flex:1" data-act="shareDay" ${rows.length ? '' : 'disabled'}>${IC.share}مشاركة الجدول</button>
+      <button class="btn wa" style="flex:1" data-act="waDay" ${rows.length ? '' : 'disabled'}>${IC.wa}واتساب</button>
+    </div>
+    <div class="card">
+      <div class="row between" style="margin-bottom:4px"><h3 style="margin:0">التسميع في هذا اليوم</h3><span class="muted small">${rows.length ? `${done} من ${rows.length} مسجّل` : ''}</span></div>
+      ${rows.length ? rows.map(r => slot(r.s, r.time)).join('') :
+        `<div class="empty">${IC.today}<div>لا يوجد طلبة لديهم تسميع يوم ${esc(DAYS[d.getDay()])}</div>${S.students.length ? '' : '<div style="margin-top:10px"><button class="btn pri" data-act="newStudent">' + IC.plus + 'أضف أول طالب</button></div>'}</div>`}
+    </div>
+    ${extra.length ? `<div class="card"><h3>تسميع خارج الجدول</h3>${extra.map(s => slot(s, '')).join('')}</div>` : ''}
+    ${S.students.length ? `<div style="text-align:center"><button class="linkbtn" data-act="pickExtra">+ تسجيل تسميع لطالب خارج الجدول</button></div>` : ''}`;
+}
+
+function dayText(){
+  const rows = studentsOn(S.date);
+  const lines = rows.map(r => `⏰ ${fmtTime(r.time)} — ${r.s.name}`);
+  return `🕌 ${S.settings.academy}\n📖 جدول التسميع — يوم ${fmtDate(S.date)}\n\n${lines.join('\n')}\n\n${S.settings.teacher ? 'المحفّظ: ' + S.settings.teacher + '\n' : ''}نسأل الله لكم التوفيق والسداد 🤲`;
+}
+
+function filteredStudents(){
+  const q = normAr(S.search);
+  const list = S.students.slice().sort((a,b) => a.name.localeCompare(b.name, 'ar'));
+  if(!q) return list;
+  const qd = toEn(S.search).replace(/\D/g,'');
+  return list.filter(s => normAr(s.name).includes(q) || (qd.length >= 3 && (toEn(s.studentPhone) + ' ' + toEn(s.parentPhone)).replace(/[^\d ]/g,'').includes(qd)));
+}
+function studentCards(){
+  const list = filteredStudents();
+  if(!list.length) return `<div class="empty">${IC.users}<div>${S.students.length ? 'لا توجد نتائج' : 'لا يوجد طلبة بعد'}</div></div>`;
+  return list.map(s => { const l = lastRecited(s);
+    return `<div class="stu" data-act="openStudent" data-id="${esc(s.id)}">
+      <div class="avatar">${esc((s.name||'؟').trim()[0])}</div>
+      <div class="mid"><b>${esc(s.name)}</b><small>${esc(schedSummary(s.schedule))}</small><small>${l ? 'آخر تسميع: ' + esc(ago(l.date)) : 'لم يسمّع بعد'}</small>${lastAckFor(s.id) ? `<div style="margin-top:3px">${seenBadge(s)}</div>` : ''}</div>
+      <span class="pill gold">${esc(Number(s.juz) ? s.juz + ' ج' : '—')}</span></div>`; }).join('');
+}
+function viewStudents(){
+  return `<div class="sec-title" style="margin-top:4px"><h2>الطلبة <span class="muted small">(${S.students.length})</span></h2><span class="row"><button class="btn soft sm" data-act="bulkAdd">${IC.users}إضافة مجموعة</button><button class="btn pri sm" data-act="newStudent">${IC.plus}طالب جديد</button></span></div>
+    <div class="search">${IC.search}<input class="in-f" id="searchBox" placeholder="ابحث بالاسم أو الرقم" value="${esc(S.search)}"></div>
+    <div id="stuList">${studentCards()}</div>`;
+}
+
+function viewStudentFile(s){
+  const last = lastRecited(s), exam = sortedExams(s)[0];
+  const phones = [s.studentPhone && ['هاتف الطالب', s.studentPhone], s.parentPhone && ['هاتف ولي الأمر', s.parentPhone]].filter(Boolean);
+  return `
+    <button class="linkbtn" style="padding:4px 0 10px" data-act="closeStudent">→ رجوع</button>
+    <div class="hero">
+      <div class="sub">${esc([s.riwaya, s.group].filter(Boolean).join(' · ') || 'طالب')}</div>
+      <h1>${esc(s.name)}</h1>
+      <div class="prog"><i style="width:${Math.min(100, (Number(s.juz)||0)/30*100)}%"></i></div>
+      <div class="juz"><span>المحفوظ: ${esc(juzLabel(s.juz))}</span><span>${esc(schedSummary(s.schedule))}</span></div>
+    </div>
+    ${lastAckFor(s.id) ? `<div style="margin:-2px 0 12px">${seenBadge(s)}</div>` : ''}
+    <div class="actions">
+      <button class="btn pri" data-act="addSession" data-id="${esc(s.id)}" data-today="1">${IC.mic}تسجيل تسميع</button>
+      <button class="btn soft" data-act="addExam" data-id="${esc(s.id)}">${IC.exam}تسجيل امتحان</button>
+      <button class="btn wa" data-act="waReport" data-id="${esc(s.id)}">${IC.wa}تقرير لولي الأمر</button>
+      <button class="btn" data-act="loginInfo" data-id="${esc(s.id)}">${IC.key}بيانات الدخول</button>
+      <button class="btn" data-act="editStudent" data-id="${esc(s.id)}">${IC.edit}تعديل البيانات</button>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>المطلوب تسميعه (الحفظ)</h3><div class="big-text">${esc(s.hifzNow || '—')}</div></div>
+      <div class="card"><h3>المراجعة الحالية</h3><div class="big-text">${esc(s.murajaa || '—')}</div></div>
+      <div class="card"><h3>آخر تسميع</h3>${last ? `<div class="big-text">${esc(last.hifz || last.mur || '—')}</div>
+        <div class="row wraprow" style="margin-top:6px">${last.hifzGrade ? `<span class="pill ${gradeClass(last.hifzGrade)}">${esc(last.hifzGrade)}</span>` : ''}${last.murGrade ? `<span class="pill ${gradeClass(last.murGrade)}">مراجعة: ${esc(last.murGrade)}</span>` : ''}</div>
+        <div class="muted small" style="margin-top:4px">${esc(fmtDate(last.date))} · ${esc(ago(last.date))}</div>` : '<div class="muted">لم يسمّع بعد</div>'}</div>
+      <div class="card"><h3>آخر امتحان</h3>${exam ? `<div class="big-text">${esc(exam.title)}</div>
+        <div class="row wraprow" style="margin-top:6px">${exam.grade ? `<span class="pill ${gradeClass(exam.grade)}">${esc(exam.grade)}</span>` : ''}${exam.score ? `<span class="pill gold">${esc(exam.score)}</span>` : ''}</div>
+        <div class="muted small" style="margin-top:4px">${esc(fmtDate(exam.date))} · ${esc(ago(exam.date))}</div>` : '<div class="muted">لا يوجد امتحان مسجّل</div>'}</div>
+    </div>
+    <div class="card"><h3>المواعيد والتواصل</h3>
+      ${(s.schedule||[]).length ? `<div class="chips" style="margin-bottom:10px">${sortSched(s.schedule).map(x => `<span class="chip">${esc(DAYS[x.day])} · ${esc(fmtTime(x.time))}</span>`).join('')}</div>` : '<div class="muted" style="margin-bottom:8px">لا توجد مواعيد — أضفها من «تعديل البيانات»</div>'}
+      ${phones.map(([k, v]) => `<div class="row between" style="padding:6px 0;border-top:1px solid var(--line)"><span class="muted small">${k}</span><span class="row"><a href="tel:${esc(toEn(v).replace(/[^\d+]/g,''))}" dir="ltr" style="font-weight:700">${esc(v)}</a><button class="icbtn" data-act="waTo" data-phone="${esc(v)}" style="color:#1fa855">${IC.wa}</button></span></div>`).join('')}
+      ${!phones.length ? '<div class="err" style="margin:0">لا يوجد رقم هاتف — لا يمكن للطالب أو ولي الأمر الدخول إلى الملف دون رقم.</div>' : ''}
+    </div>
+    ${s.publicNote ? `<div class="card"><h3>ملاحظة تظهر لولي الأمر</h3><div style="white-space:pre-wrap">${esc(s.publicNote)}</div></div>` : ''}
+    ${s.privateNote ? `<div class="card" style="background:#fffdf6"><h3>ملاحظة خاصة (تظهر لك فقط)</h3><div style="white-space:pre-wrap">${esc(s.privateNote)}</div></div>` : ''}
+    <div class="sec-title"><h2>سجل التسميع</h2><span class="muted small">${(s.sessions||[]).length} حصة</span></div>
+    <div class="card">${sessionsList(sortedSessions(s), true, s.id)}</div>
+    <div class="sec-title"><h2>الامتحانات</h2><button class="btn soft sm" data-act="addExam" data-id="${esc(s.id)}">${IC.plus}امتحان</button></div>
+    <div class="card">${examsList(sortedExams(s), true, s.id)}</div>`;
+}
+
+function viewSettings(){
+  const st = S.settings;
+  return `<div class="sec-title" style="margin-top:4px"><h2>الإعدادات</h2></div>
+    <form class="card" data-form="settings">
+      <label class="f"><span>اسم الأكاديمية / الحلقة</span><input class="in-f" name="academy" value="${esc(st.academy)}"></label>
+      <label class="f"><span>اسم المحفّظ</span><input class="in-f" name="teacher" value="${esc(st.teacher)}" placeholder="مثال: الشيخ عبد السلام المطري"></label>
+      <label class="f"><span>الرواية الافتراضية للطلبة الجدد</span><select class="in-f" name="riwaya">${RIWAYAT.map(r => `<option ${r === st.riwaya ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
+      <label class="f"><span>رابط التطبيق</span><input class="in-f" name="link" dir="ltr" value="${esc(st.link)}" placeholder="${esc(appLink() || 'https://...')}"><small>يظهر في رسائل الواتساب. اتركه فارغاً ليُستخدم الرابط الحالي تلقائياً.</small></label>
+      <button class="btn pri block">حفظ الإعدادات</button>
+    </form>
+    <div class="card">
+      <h3>دعوة الطلبة وأولياء الأمور</h3>
+      <p class="muted small" style="margin-top:0">رسالة تتضمن رابط التطبيق وطريقة الدخول، أرسلها إلى مجموعة الطلبة.</p>
+      <div class="row"><button class="btn wa" style="flex:1" data-act="inviteWa">${IC.wa}واتساب</button><button class="btn" style="flex:1" data-act="inviteCopy">${IC.copy}نسخ</button></div>
+    </div>
+    ${S.me && S.me.admin ? `<div class="card"><h3>المحفّظون المسجّلون</h3>
+      <p class="muted small" style="margin-top:0">أنت مسؤول التطبيق، ويمكنك حذف أي محفّظ. يضيف المحفّظ نفسه من شاشة «دخول المحفّظين».</p>
+      <div id="tlist">${(S.teachers||[]).length ? S.teachers.map(t => `<div class="row between" style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(t.name)}${t.id === S.me.id ? ' <span class="muted small">(أنت)</span>' : ''}</b>${t.id !== S.me.id ? `<button class="btn danger sm" data-act="delTeacher" data-id="${esc(t.id)}">حذف</button>` : ''}</div>`).join('') : '<button class="btn sm" data-act="loadTeachers">عرض القائمة</button>'}</div></div>` : ''}
+    <div class="card">
+      <h3>إشعارات الاطلاع</h3>
+      <p class="muted small" style="margin-top:0">عندما يضغط ولي الأمر «شاهده ولي الأمر» يظهر لك إشعار وعدد على أيقونة الجرس.</p>
+      <div class="row wraprow"><button class="btn" data-act="openAcks">${IC.bell}عرض الإشعارات</button>${'Notification' in window ? `<button class="btn" data-act="askNotif">تفعيل تنبيهات هذا الجهاز</button>` : ''}</div>
+    </div>
+    <div class="card">
+      <h3>البيانات</h3>
+      <div class="row wraprow">
+        <button class="btn" data-act="exportData">تنزيل نسخة احتياطية</button>
+        <label class="btn" style="cursor:pointer">استرجاع نسخة<input type="file" accept="application/json,.json" id="importFile" hidden></label>
+        <button class="btn" data-act="refreshPortals">تحديث ملفات أولياء الأمور</button>
+      </div>
+      ${Store.mode === 'demo' ? '<div class="hint" style="margin:12px 0 0">التطبيق يعمل في <b>الوضع التجريبي</b>: البيانات محفوظة على هذا الجهاز فقط. بعد ربط قاعدة البيانات تتزامن البيانات بين أجهزتك، ويتمكن أولياء الأمور من الدخول.</div><div class="row wraprow" style="margin-top:10px"><button class="btn pri" data-act="setupDb">' + IC.link + 'ربط قاعدة البيانات</button><button class="btn danger" data-act="resetDemo">مسح البيانات التجريبية</button></div>' : ''}
+    </div>
+    <button class="btn danger block" data-act="logout">${IC.out}تسجيل الخروج</button>
+    <p class="muted small" style="text-align:center;margin-top:14px">يدخل أولياء الأمور والطلبة من الرابط نفسه برقم الهاتف واسم الطالب.</p>`;
+}
+
+/* ---------------- النوافذ ---------------- */
+function openModal({title, body, submit = 'حفظ', danger = null, onSubmit, onMount}){
+  S.modal = {onSubmit, danger};
+  $('#modal').innerHTML = `<div class="modal-bg" data-act="modalBg"><form class="modal" data-form="modal" novalidate>
+    <div class="mh"><b>${esc(title)}</b><button type="button" class="icbtn" data-act="closeModal">${IC.x}</button></div>
+    <div class="mb">${body}</div>
+    <div class="mf">${danger ? `<button type="button" class="btn danger" data-act="modalDanger" style="flex:0 0 auto">${esc(danger.label)}</button>` : ''}<button type="button" class="btn" data-act="closeModal">إلغاء</button><button class="btn pri">${esc(submit)}</button></div>
+  </form></div>`;
+  document.body.style.overflow = 'hidden';
+  onMount && onMount($('#modal form'));
+}
+function closeModal(){ $('#modal').innerHTML = ''; S.modal = null; document.body.style.overflow = ''; }
+const val = (f, n) => (f.elements[n] ? String(f.elements[n].value || '').trim() : '');
+const gradeSelect = (name, v, allowEmpty = true) => `<select class="in-f" name="${name}">${allowEmpty ? '<option value="">— بدون تقدير —</option>' : ''}${GRADES.map(g => `<option ${g === v ? 'selected' : ''}>${g}</option>`).join('')}</select>`;
+const schedRow = (x = {day:6, time:'16:00'}) => `<div class="sched-row"><select class="in-f" name="sday">${WEEK_ORDER.map(d => `<option value="${d}" ${d === x.day ? 'selected' : ''}>${DAYS[d]}</option>`).join('')}</select><input class="in-f" type="time" name="stime" value="${esc(x.time)}"><button type="button" class="btn icon" data-act="rmSched">${IC.x}</button></div>`;
+
+function studentForm(s){
+  const isNew = !s;
+  s = s || {name:'', studentPhone:'', parentPhone:'', riwaya:S.settings.riwaya, group:'', juz:0, hifzNow:'', murajaa:'', publicNote:'', privateNote:'', schedule:[]};
+  openModal({
+    title: isNew ? 'طالب جديد' : 'تعديل بيانات الطالب',
+    danger: isNew ? null : {label:'حذف', run: async () => {
+      if(!confirm('هل أنت متأكد من حذف «' + s.name + '» وجميع سجلاته؟')) return;
+      closeModal(); S.openId = null; render();
+      try{ await Store.deleteStudent(s); toast('تم حذف الطالب'); }catch(e){ toast('تعذّر الحذف'); }
+    }},
+    body: `
+      <label class="f"><span>الاسم الثلاثي للطالب</span><input class="in-f" name="name" value="${esc(s.name)}" required placeholder="مثال: محمد أحمد الفيتوري"></label>
+      <div class="grid2">
+        <label class="f"><span>رقم هاتف ولي الأمر</span><input class="in-f" name="parentPhone" type="tel" inputmode="tel" value="${esc(s.parentPhone)}" placeholder="09XXXXXXXX"></label>
+        <label class="f"><span>رقم هاتف الطالب <span class="muted">(اختياري)</span></span><input class="in-f" name="studentPhone" type="tel" inputmode="tel" value="${esc(s.studentPhone)}" placeholder="09XXXXXXXX"></label>
+      </div>
+      <p class="muted small" style="margin:-6px 0 12px">يدخل الطالب أو ولي الأمر إلى الملف بأحد هذين الرقمين مع اسم الطالب.</p>
+      <div class="grid2">
+        <label class="f"><span>الرواية</span><select class="in-f" name="riwaya">${RIWAYAT.map(r => `<option ${r === s.riwaya ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
+        <label class="f"><span>عدد الأجزاء المحفوظة</span><input class="in-f" name="juz" type="number" min="0" max="30" step="0.5" inputmode="decimal" value="${esc(s.juz || 0)}"></label>
+      </div>
+      <label class="f"><span>المجموعة / الحلقة <span class="muted">(اختياري)</span></span><input class="in-f" name="group" value="${esc(s.group)}"></label>
+      <div class="f" style="margin-bottom:12px"><span style="display:block;font-size:14px;font-weight:700;margin-bottom:5px">أيام ومواعيد التسميع</span>
+        <div id="schedRows">${(s.schedule||[]).length ? sortSched(s.schedule).map(schedRow).join('') : schedRow()}</div>
+        <button type="button" class="btn soft sm" data-act="addSched">${IC.plus}إضافة يوم</button>
+      </div>
+      <label class="f"><span>المطلوب تسميعه الآن (الحفظ)</span><textarea class="in-f" name="hifzNow" placeholder="مثال: سورة الكهف من آية 1 إلى 20">${esc(s.hifzNow)}</textarea></label>
+      <label class="f"><span>المراجعة الحالية</span><textarea class="in-f" name="murajaa" placeholder="مثال: الجزء 15">${esc(s.murajaa)}</textarea></label>
+      <label class="f"><span>ملاحظة تظهر لولي الأمر <span class="muted">(اختياري)</span></span><textarea class="in-f" name="publicNote">${esc(s.publicNote)}</textarea></label>
+      <label class="f"><span>ملاحظة خاصة بك <span class="muted">(لا تظهر لأحد)</span></span><textarea class="in-f" name="privateNote">${esc(s.privateNote)}</textarea></label>`,
+    onSubmit: (f) => {
+      const name = val(f, 'name');
+      if(!name){ toast('اكتب اسم الطالب'); return false; }
+      const schedule = sortSched([...f.querySelectorAll('.sched-row')].map(r => ({day: Number(r.querySelector('select').value), time: r.querySelector('input').value})).filter(x => x.time).filter((x, i, a) => a.findIndex(y => y.day === x.day && y.time === x.time) === i));
+      const sp = toEn(val(f, 'studentPhone')).replace(/[^\d+ ]/g,'').trim(), pp = toEn(val(f, 'parentPhone')).replace(/[^\d+ ]/g,'').trim();
+      if((sp && !normPhone(sp)) || (pp && !normPhone(pp))){ toast('رقم الهاتف غير صحيح'); return false; }
+      const next = {...s, id: s.id || uid(), name, studentPhone: sp, parentPhone: pp, riwaya: val(f,'riwaya'), group: val(f,'group'),
+        juz: Math.max(0, Math.min(30, Number(toEn(val(f,'juz'))) || 0)), hifzNow: val(f,'hifzNow'), murajaa: val(f,'murajaa'),
+        publicNote: val(f,'publicNote'), privateNote: val(f,'privateNote'), schedule,
+        sessions: s.sessions || [], exams: s.exams || [], createdAt: s.createdAt || Date.now()};
+      save(next);
+      if(isNew){ S.openId = next.id; toast('تمت إضافة الطالب ✓'); } else toast('تم الحفظ ✓');
+      return true;
+    }
+  });
+}
+
+function sessionForm(s, se, dateISO){
+  const isNew = !se;
+  se = se || {date: dateISO || isoLocal(), att:'present', hifz: s.hifzNow || '', hifzGrade:'', mur: s.murajaa || '', murGrade:'', note:''};
+  const att = (v, l) => `<label><input type="radio" name="att" value="${v}" ${se.att === v ? 'checked' : ''}><span>${l}</span></label>`;
+  openModal({
+    title: (isNew ? 'تسجيل تسميع — ' : 'تعديل تسميع — ') + firstNameDisplay(s.name),
+    body: `
+      <label class="f"><span>التاريخ</span><input class="in-f" type="date" name="date" value="${esc(se.date)}"></label>
+      <div class="f" style="margin-bottom:14px"><div class="seg">${att('present','حضر')}${att('absent','غاب')}${att('excused','اعتذر')}</div></div>
+      <div id="presentFields">
+        <label class="f"><span>الحفظ الذي سمّعه</span><textarea class="in-f" name="hifz" rows="2">${esc(se.hifz)}</textarea></label>
+        <label class="f"><span>تقدير الحفظ</span>${gradeSelect('hifzGrade', se.hifzGrade)}</label>
+        <label class="f"><span>المراجعة التي سمّعها</span><textarea class="in-f" name="mur" rows="2">${esc(se.mur)}</textarea></label>
+        <label class="f"><span>تقدير المراجعة</span>${gradeSelect('murGrade', se.murGrade)}</label>
+        ${isNew ? `<div class="card" style="background:var(--green-ll);box-shadow:none">
+          <h3 style="color:var(--green-d)">المقرر للحصة القادمة (اختياري)</h3>
+          <label class="f"><span>الحفظ الجديد المطلوب</span><textarea class="in-f" name="nextHifz" rows="2" placeholder="اتركه فارغاً إذا لم يتغير"></textarea><small>الحالي: ${esc(s.hifzNow || '—')}</small></label>
+          <label class="f" style="margin:0"><span>المراجعة الجديدة</span><textarea class="in-f" name="nextMur" rows="2" placeholder="اتركه فارغاً إذا لم يتغير"></textarea><small>الحالية: ${esc(s.murajaa || '—')}</small></label>
+        </div>` : ''}
+      </div>
+      <label class="f"><span>ملاحظة <span class="muted">(تظهر لولي الأمر)</span></span><textarea class="in-f" name="note" rows="2">${esc(se.note)}</textarea></label>`,
+    onMount: (f) => {
+      const upd = () => { const v = (f.querySelector('input[name=att]:checked')||{}).value; $('#presentFields').classList.toggle('hide', v !== 'present'); };
+      f.querySelectorAll('input[name=att]').forEach(r => r.addEventListener('change', upd)); upd();
+    },
+    onSubmit: (f) => {
+      const a = (f.querySelector('input[name=att]:checked')||{}).value || 'present';
+      const rec = {id: se.id || uid(), ts: se.ts || Date.now(), date: val(f,'date') || isoLocal(), att: a,
+        hifz: a === 'present' ? val(f,'hifz') : '', hifzGrade: a === 'present' ? val(f,'hifzGrade') : '',
+        mur: a === 'present' ? val(f,'mur') : '', murGrade: a === 'present' ? val(f,'murGrade') : '', note: val(f,'note')};
+      const cur = student(s.id) || s;
+      let sessions = (cur.sessions||[]).filter(x => x.id !== rec.id); sessions.push(rec);
+      sessions = sortedSessions({sessions}).slice(0, MAX_SESSIONS);
+      const next = {...cur, sessions};
+      if(a === 'present'){ const nh = val(f,'nextHifz'), nm = val(f,'nextMur'); if(nh) next.hifzNow = nh; if(nm) next.murajaa = nm; }
+      save(next); toast('تم التسجيل ✓'); return true;
+    }
+  });
+}
+
+function examForm(s, ex){
+  const isNew = !ex;
+  ex = ex || {date: isoLocal(), title:'', range:'', grade:'', score:'', note:''};
+  openModal({
+    title: (isNew ? 'تسجيل امتحان — ' : 'تعديل امتحان — ') + firstNameDisplay(s.name),
+    body: `
+      <label class="f"><span>عنوان الامتحان</span><input class="in-f" name="title" value="${esc(ex.title)}" placeholder="مثال: امتحان خمسة أجزاء" required></label>
+      <label class="f"><span>المقرر / الأجزاء</span><input class="in-f" name="range" value="${esc(ex.range)}" placeholder="مثال: من الجزء 1 إلى 5"></label>
+      <div class="grid2">
+        <label class="f"><span>التاريخ</span><input class="in-f" type="date" name="date" value="${esc(ex.date)}"></label>
+        <label class="f"><span>الدرجة <span class="muted">(اختياري)</span></span><input class="in-f" name="score" value="${esc(ex.score)}" placeholder="مثال: 95 / 100"></label>
+      </div>
+      <label class="f"><span>التقدير</span>${gradeSelect('grade', ex.grade)}</label>
+      <label class="f"><span>ملاحظة</span><textarea class="in-f" name="note" rows="2">${esc(ex.note)}</textarea></label>`,
+    onSubmit: (f) => {
+      const title = val(f,'title'); if(!title){ toast('اكتب عنوان الامتحان'); return false; }
+      const rec = {id: ex.id || uid(), ts: ex.ts || Date.now(), date: val(f,'date') || isoLocal(), title, range: val(f,'range'), grade: val(f,'grade'), score: val(f,'score'), note: val(f,'note')};
+      const cur = student(s.id) || s;
+      const exams = (cur.exams||[]).filter(x => x.id !== rec.id); exams.push(rec);
+      save({...cur, exams}); toast('تم حفظ الامتحان ✓'); return true;
+    }
+  });
+}
+
+function pickStudentForm(){
+  const list = S.students.slice().sort((a,b) => a.name.localeCompare(b.name,'ar'));
+  openModal({
+    title: 'اختر الطالب', submit: 'متابعة',
+    body: `<label class="f"><span>الطالب</span><select class="in-f" name="sid">${list.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select></label>`,
+    onSubmit: (f) => { const s = student(val(f,'sid')); if(s){ setTimeout(() => sessionForm(s, null, S.date), 0); } return true; }
+  });
+}
+
+function parseBulk(text){
+  return String(text||'').split(/\n/).map(l => toEn(l).trim()).filter(Boolean).map(l => {
+    const m = l.match(/\+?\d[\d\s-]{7,}\d/);
+    const phone = m ? m[0].replace(/[\s-]/g,'') : '';
+    const name = (m ? l.replace(m[0], ' ') : l).replace(/^\s*\d+\s*[-.)]\s*/, '').replace(/[-–—,،:|\t]+/g,' ').replace(/\s+/g,' ').trim();
+    return {name, phone};
+  }).filter(x => x.name);
+}
+function bulkForm(){
+  openModal({
+    title: 'إضافة مجموعة طلاب', submit: 'إضافة',
+    body: `<p class="muted small" style="margin-top:0">اكتب كل طالب في سطر: <b>الاسم الثلاثي ثم رقم الهاتف</b>. يمكنك نسخ القائمة من الواتساب ولصقها هنا.</p>
+      <label class="f"><textarea class="in-f" id="bulkText" name="list" rows="8" placeholder="محمد أحمد الفيتوري 0912345678&#10;يوسف سالم علي 0923456789"></textarea><small id="bulkCount"></small></label>
+      <div class="f"><span style="display:block;font-size:14px;font-weight:700;margin-bottom:6px">أيام التسميع المشتركة <span class="muted">(اختياري)</span></span>
+        <div class="daychecks">${WEEK_ORDER.map(d => `<label><input type="checkbox" name="bday" value="${d}"><span>${DAYS[d]}</span></label>`).join('')}</div>
+        <label class="f" style="margin-top:10px"><span>الوقت</span><input class="in-f" type="time" name="btime" value="16:00"></label>
+      </div>
+      <p class="muted small">يُسجَّل الرقم كرقم ولي الأمر، ويدخل به ولي الأمر أو الطالب مع اسم الطالب.</p>`,
+    onMount: (f) => { const t = f.querySelector('#bulkText'), c = f.querySelector('#bulkCount');
+      const upd = () => { const l = parseBulk(t.value); const np = l.filter(x => !normPhone(x.phone)).length; c.textContent = l.length ? 'سيُضاف ' + l.length + ' طالب' + (np ? ' (' + np + ' بدون رقم هاتف)' : '') : ''; };
+      t.addEventListener('input', upd); },
+    onSubmit: async (f) => {
+      const list = parseBulk(f.elements.list.value);
+      if(!list.length){ toast('اكتب أسماء الطلبة أولاً'); return false; }
+      const days = [...f.querySelectorAll('input[name=bday]:checked')].map(x => Number(x.value));
+      const time = val(f, 'btime') || '16:00';
+      const existing = new Set(S.students.map(s => normAr(s.name)));
+      let added = 0, skipped = 0;
+      for(const x of list){
+        if(existing.has(normAr(x.name))){ skipped++; continue; }
+        const st = {id: uid(), name: x.name, parentPhone: normPhone(x.phone) ? x.phone : '', studentPhone: '', riwaya: S.settings.riwaya, group: '', juz: 0, hifzNow: '', murajaa: '', publicNote: '', privateNote: '',
+          schedule: sortSched(days.map(d => ({day: d, time}))), sessions: [], exams: [], createdAt: Date.now()};
+        existing.add(normAr(x.name)); await save(st); added++;
+      }
+      toast('تمت إضافة ' + added + ' طالب' + (skipped ? ' — تم تجاهل ' + skipped + ' مكرر' : '') + ' ✓');
+      S.tab = 'students'; S.openId = null;
+      return true;
+    }
+  });
+}
+function acksModal(){
+  const list = S.acks.slice(0, 50), seen = LS.get('acks_seen', 0);
+  openModal({
+    title: 'إشعارات الاطلاع', submit: 'تم',
+    body: list.length ? list.map(a => `<div class="notif ${(a.at||0) > seen ? 'new' : ''}" data-act="ackOpen" data-id="${esc(a.sid)}">
+        <div class="avatar">${IC.eye.replace('<svg','<svg width="20" height="20"')}</div>
+        <div style="flex:1;min-width:0"><b>${esc(a.name)}</b><div class="small muted">شاهد ${esc(roleLabel(a.role))} آخر تحديث · ${esc(agoTs(a.at))}</div></div></div>`).join('')
+      : `<div class="empty">${IC.bell}<div>لا توجد إشعارات بعد</div><p class="small">عندما يضغط ولي الأمر زر «شاهده ولي الأمر» في ملف ابنه يظهر الإشعار هنا.</p></div>`,
+    onSubmit: () => true
+  });
+  LS.set('acks_seen', Date.now()); updateBadge(); rerender();
+}
+function ackConfirm(){
+  const p = S.portal; if(!p) return;
+  openModal({
+    title: 'تأكيد الاطلاع', submit: 'موافق',
+    body: `<p style="margin-top:0;font-size:17px">هل تؤكد اطلاعك على آخر تحديث لحالة الطالب <b>${esc(p.name)}</b>؟</p><p class="muted small">سيصل إشعار بذلك إلى المحفّظ.</p>`,
+    onSubmit: async () => {
+      const rec = {key: S.portalKey, sid: p.sid || '', tid: p.tid || '', name: p.name, role: p.role || 'parent', seen: p.updatedAt || 0, at: Date.now()};
+      try{ await Store.ack(rec); }catch(err){ console.error(err); toast('تعذّر إرسال التأكيد، حاول مرة أخرى'); return false; }
+      const acked = LS.get('acked', {}) || {}; acked[S.portalKey] = {seen: rec.seen, at: rec.at}; LS.set('acked', acked);
+      toast('تم إرسال التأكيد إلى المحفّظ ✓'); return true;
+    }
+  });
+}
+function setupForm(){
+  openModal({
+    title: 'ربط التطبيق بقاعدة البيانات', submit: 'ربط التطبيق',
+    body: `<ol class="steps">
+        <li>أنشئ مشروعاً في Firebase، وفعّل Authentication ← Email/Password.</li>
+        <li>أنشئ قاعدة Firestore، ثم الصق «قواعد الحماية» في تبويب Rules واضغط Publish.</li>
+        <li>من Project settings أضف تطبيق ويب، وانسخ كود firebaseConfig والصقه هنا.</li>
+      </ol>
+      <button type="button" class="btn soft block" style="margin-bottom:14px" data-act="copyRules">${IC.copy}نسخ قواعد الحماية</button>
+      <label class="f"><span>كود firebaseConfig</span><textarea class="in-f" name="cfg" rows="7" dir="ltr" placeholder='const firebaseConfig = { apiKey: "...", projectId: "...", ... };'></textarea></label>`,
+    onSubmit: (f) => {
+      const cfg = parseFirebaseConfig(f.elements.cfg.value);
+      if(!cfg){ toast('الكود غير صحيح، انسخه كاملاً من Firebase'); return false; }
+      const code = codeFromCfg(cfg); LS.set('cfg_code', code);
+      location.href = location.pathname + '?c=' + code;
+      return true;
+    }
+  });
+}
+
+/* ---------------- نصوص الواتساب ---------------- */
+function reportText(s){
+  const last = lastRecited(s), exam = sortedExams(s)[0], link = appLink();
+  return [
+    'السلام عليكم ورحمة الله وبركاته',
+    `📋 تقرير الطالب: ${s.name}`,
+    '',
+    `📖 المطلوب تسميعه: ${s.hifzNow || '—'}`,
+    `🔁 المراجعة: ${s.murajaa || '—'}`,
+    `✅ آخر تسميع: ${last ? fmtDate(last.date) + ' — ' + (last.hifz || last.mur || '') + (last.hifzGrade ? ' (' + last.hifzGrade + ')' : '') : 'لا يوجد'}`,
+    `📝 آخر امتحان: ${exam ? exam.title + ' — ' + fmtDate(exam.date) + (exam.grade ? ' (' + exam.grade + ')' : '') + (exam.score ? ' — ' + exam.score : '') : 'لا يوجد'}`,
+    `📊 المحفوظ: ${juzLabel(s.juz)}`,
+    `🗓 المواعيد: ${schedSummary(s.schedule)}`,
+    s.publicNote ? `💬 ملاحظة: ${s.publicNote}` : '',
+    link ? `\nلمتابعة الملف كاملاً: ${link}` : '',
+    '',
+    `${S.settings.academy}${S.settings.teacher ? ' — ' + S.settings.teacher : ''}`
+  ].filter((x, i, a) => !(x === '' && a[i-1] === '')).join('\n');
+}
+function loginText(s, phone){
+  const link = appLink();
+  return `السلام عليكم ورحمة الله\nيمكنكم متابعة ملف الطالب «${s.name}» في ${S.settings.academy} (الحفظ، المراجعة، آخر تسميع، الامتحانات، المواعيد) عبر الرابط التالي:\n${link || '(رابط التطبيق)'}\n\n📱 رقم الهاتف: ${phone}\n👤 اسم الطالب: ${firstNameDisplay(s.name)}`;
+}
+function inviteText(){
+  const link = appLink();
+  return `السلام عليكم ورحمة الله وبركاته\nبفضل الله أصبح لدينا تطبيق لمتابعة الطلبة في ${S.settings.academy} 🌿\nيمكنكم من خلاله الاطلاع على: المطلوب تسميعه، والمراجعة، وآخر تسميع، وآخر امتحان، ومواعيد الحصص.\n\n🔗 الرابط: ${link || '(رابط التطبيق)'}\n\nطريقة الدخول: اكتبوا رقم الهاتف المسجّل لدى المحفّظ، واسم الطالب.\n📲 على الآيفون: افتحوا الرابط من Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية» ليظهر كتطبيق.`;
+}
+
+/* ---------------- البوابة ---------------- */
+async function openPortal(key){
+  S.view = 'portal'; S.portal = null; S.portalKey = key; render();
+  try{
+    const p = await Store.getPortal(key);
+    if(!p){ LS.set('portal_profiles', LS.get('portal_profiles', []).filter(x => x.key !== key)); if(LS.get('portal_last') === key) LS.del('portal_last'); S.portalErr = 'هذا الملف لم يعد موجوداً، يرجى الدخول من جديد.'; S.view = 'portalLogin'; render(); return; }
+    S.portal = p; LS.set('portal_last', key); LS.set('portal_academy', p.academy);
+    const profiles = LS.get('portal_profiles', []).filter(x => x.key !== key); profiles.unshift({key, name: p.name}); LS.set('portal_profiles', profiles.slice(0, 6));
+    render();
+  }catch(e){ console.error(e); S.portalErr = 'حدثت مشكلة في الاتصال، تأكد من اتصالك بالإنترنت.'; S.view = 'portalLogin'; render(); }
+}
+
+/* ---------------- الأحداث ---------------- */
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-act]'); if(!el) return;
+  const act = el.dataset.act, id = el.dataset.id;
+  if(act === 'modalBg' && e.target !== el) return;
+  switch(act){
+    case 'modalBg': case 'closeModal': closeModal(); break;
+    case 'modalDanger': S.modal && S.modal.danger && S.modal.danger.run(); break;
+    case 'tab': S.tab = el.dataset.tab; S.openId = null; render(); window.scrollTo(0,0); break;
+    case 'day': S.date = addDays(S.date, Number(el.dataset.d)); rerender(); break;
+    case 'setDate': S.date = el.dataset.date; rerender(); break;
+    case 'openStudent': S.openId = id; render(); window.scrollTo(0,0); break;
+    case 'closeStudent': S.openId = null; render(); break;
+    case 'newStudent': studentForm(null); break;
+    case 'editStudent': studentForm(student(id)); break;
+    case 'addSession': { const s = student(id); if(!s) break; const dt = el.dataset.today ? isoLocal() : S.date; const ex = sessionOn(s, dt); sessionForm(s, ex, dt); break; }
+    case 'editSession': { const s = student(id); if(!s) break; sessionForm(s, (s.sessions||[]).find(x => x.id === el.dataset.sid)); break; }
+    case 'delSession': { const s = student(id); if(!s || !confirm('حذف هذا التسميع؟')) break; save({...s, sessions:(s.sessions||[]).filter(x => x.id !== el.dataset.sid)}); toast('تم الحذف'); break; }
+    case 'addExam': { const s = student(id); if(s) examForm(s); break; }
+    case 'editExam': { const s = student(id); if(!s) break; examForm(s, (s.exams||[]).find(x => x.id === el.dataset.eid)); break; }
+    case 'delExam': { const s = student(id); if(!s || !confirm('حذف هذا الامتحان؟')) break; save({...s, exams:(s.exams||[]).filter(x => x.id !== el.dataset.eid)}); toast('تم الحذف'); break; }
+    case 'pickExtra': pickStudentForm(); break;
+    case 'bulkAdd': bulkForm(); break;
+    case 'openAcks': acksModal(); break;
+    case 'askNotif': try{ const r = await Notification.requestPermission(); toast(r === 'granted' ? 'تم تفعيل التنبيهات ✓' : 'لم يتم السماح بالتنبيهات'); }catch(err){ toast('المتصفح لا يدعم التنبيهات'); } break;
+    case 'ackOpen': closeModal(); S.tab = 'students'; S.openId = id; render(); window.scrollTo(0,0); break;
+    case 'ackPortal': ackConfirm(); break;
+    case 'setupDb': setupForm(); break;
+    case 'copyRules': copyText(rulesText()); break;
+    case 'addSched': {
+      const rows = [...document.querySelectorAll('.sched-row')];
+      const used = rows.map(r => Number(r.querySelector('select').value));
+      const lastRow = rows[rows.length-1];
+      const lastIdx = lastRow ? WEEK_ORDER.indexOf(Number(lastRow.querySelector('select').value)) : -1;
+      let day = 6; for(let i = 1; i <= 7; i++){ const d = WEEK_ORDER[(lastIdx + i + 7) % 7]; if(!used.includes(d)){ day = d; break; } }
+      $('#schedRows').insertAdjacentHTML('beforeend', schedRow({day, time: lastRow ? lastRow.querySelector('input').value || '16:00' : '16:00'}));
+      break; }
+    case 'rmSched': el.closest('.sched-row').remove(); break;
+    case 'shareDay': shareText(dayText()); break;
+    case 'waDay': openWa(dayText()); break;
+    case 'waReport': { const s = student(id); if(s) openWa(reportText(s), s.parentPhone || s.studentPhone); break; }
+    case 'waTo': openWa('السلام عليكم ورحمة الله\n', el.dataset.phone); break;
+    case 'loginInfo': {
+      const s = student(id); if(!s) break;
+      const phones = [s.parentPhone && ['ولي الأمر', s.parentPhone], s.studentPhone && ['الطالب', s.studentPhone]].filter(Boolean);
+      if(!phones.length){ toast('أضف رقم هاتف للطالب أولاً'); break; }
+      openModal({title:'بيانات دخول الملف', submit:'تم',
+        body: `<p class="muted" style="margin-top:0">يفتح الطالب أو ولي الأمر الرابط ثم يكتب:</p>
+          <div class="card" style="box-shadow:none"><div class="kv"><span class="k">رقم الهاتف</span><b dir="ltr" style="text-align:right">${phones.map(p => esc(p[1])).join('  أو  ')}</b></div>
+          <div class="kv" style="margin-top:8px"><span class="k">اسم الطالب</span><b>${esc(firstNameDisplay(s.name))}</b></div>
+          <div class="kv" style="margin-top:8px"><span class="k">الرابط</span><b dir="ltr" style="text-align:right;word-break:break-all">${esc(appLink() || '— حدّده من الإعدادات —')}</b></div></div>
+          ${phones.map(([w, p]) => `<button type="button" class="btn wa block" style="margin-bottom:8px" data-act="waLogin" data-id="${esc(s.id)}" data-phone="${esc(p)}">${IC.wa}إرسال لـ${w}</button>`).join('')}`,
+        onSubmit: () => true});
+      break; }
+    case 'waLogin': { const s = student(id); if(s) openWa(loginText(s, el.dataset.phone), el.dataset.phone); break; }
+    case 'inviteWa': openWa(inviteText()); break;
+    case 'inviteCopy': copyText(inviteText()); break;
+    case 'exportData': {
+      const data = JSON.stringify({app:'imam-malik-tahfeez', v:1, exportedAt: new Date().toISOString(), settings:S.settings, students:S.students}, null, 2);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:'application/json'})); a.download = 'نسخة-التحفيظ-' + isoLocal() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+      break; }
+    case 'refreshPortals': { let n = 0; for(const s of S.students){ await save(s); n++; } toast('تم تحديث ' + n + ' ملف ✓'); break; }
+    case 'resetDemo': if(confirm('مسح كل البيانات التجريبية؟')){ await DemoStore.reset(); location.reload(); } break;
+    case 'logout': if(confirm('تسجيل الخروج من حساب المحفّظ؟')){ await Store.signOut(); goTeacherLogin(); } break;
+    case 'goTeacherLogin': goTeacherLogin(); break;
+    case 'pickTeacher': S.pickedT = S.pickedT === id ? null : id; S.loginErr = ''; render(); setTimeout(() => { const i = $('input[name=pass]'); i && i.focus(); }, 50); break;
+    case 'addTeacher': addTeacherForm(); break;
+    case 'delTeacher': {
+      const t = (S.teachers||[]).find(x => x.id === id); if(!t) break;
+      if(!confirm('حذف المحفّظ «' + t.name + '» من التطبيق؟ لن يتمكن من الدخول بعد ذلك.')) break;
+      try{ await Store.removeTeacher(id); S.teachers = S.teachers.filter(x => x.id !== id); toast('تم حذف المحفّظ'); rerender(); }catch(err){ toast('تعذّر الحذف'); }
+      break; }
+    case 'loadTeachers': try{ S.teachers = await Store.listTeachers(); rerender(); }catch(err){ toast('تعذّر التحميل'); } break;
+    case 'goPortalLogin': S.view = 'portalLogin'; render(); break;
+    case 'openProfile': S.portalErr = ''; openPortal(el.dataset.key); break;
+    case 'portalRefresh': openPortal(S.portalKey); break;
+    case 'portalOther': S.portalErr = ''; LS.del('portal_last'); S.view = 'portalLogin'; render(); break;
+    case 'portalOut': {
+      if(!confirm('خروج من الملف ومسحه من هذا الجهاز؟')) break;
+      LS.set('portal_profiles', LS.get('portal_profiles', []).filter(x => x.key !== S.portalKey)); LS.del('portal_last');
+      S.portal = null; S.portalKey = null; S.portalErr = ''; S.view = 'portalLogin'; render(); break; }
+  }
+});
+
+document.addEventListener('submit', async (e) => {
+  const f = e.target.closest('form[data-form]'); if(!f) return;
+  e.preventDefault();
+  const kind = f.dataset.form;
+  if(kind === 'modal'){
+    if(!S.modal) return;
+    const ok = await S.modal.onSubmit(f);
+    if(ok !== false){ closeModal(); rerender(); }
+  } else if(kind === 'portalLogin'){
+    const phone = val(f, 'phone'), name = val(f, 'name');
+    if(!normPhone(phone)){ S.portalErr = 'اكتب رقم الهاتف كاملاً (مثال: 0912345678)'; render(); return; }
+    if(!firstNameKey(name)){ S.portalErr = 'اكتب اسم الطالب الأول'; render(); return; }
+    S.busy = true; S.portalErr = ''; render();
+    const key = await portalKey(phone, name);
+    let p = null;
+    try{ p = await Store.getPortal(key); }catch(err){ console.error(err); S.busy = false; S.portalErr = 'حدثت مشكلة في الاتصال، تأكد من اتصالك بالإنترنت.'; render(); return; }
+    S.busy = false;
+    if(!p){ S.portalErr = 'لم نعثر على ملف بهذه البيانات. تأكد من رقم الهاتف واسم الطالب، أو تواصل مع المحفّظ.'; render(); return; }
+    openPortal(key);
+  } else if(kind === 'teacherLogin'){
+    S.busy = true; S.loginErr = ''; render();
+    const t = (S.teachers||[]).find(x => x.id === S.pickedT);
+    const pass = f.elements.pass ? f.elements.pass.value : '';
+    try{ if(!t) throw new Error('no'); await Store.signIn(t, pass); }
+    catch(err){
+      const c = err && err.code || '';
+      S.loginErr = /invalid|wrong-password|user-not-found/.test(c) ? 'كلمة المرور غير صحيحة' : (c === 'auth/too-many-requests' ? 'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة' : 'تعذّر الدخول، تأكد من اتصالك بالإنترنت');
+    }
+    S.busy = false; if(S.view === 'teacherLogin') render();
+  } else if(kind === 'settings'){
+    const st = {academy: val(f,'academy') || DEFAULT_SETTINGS.academy, teacher: val(f,'teacher'), riwaya: val(f,'riwaya'), link: val(f,'link')};
+    S.settings = st; rerender();
+    try{ await Store.saveSettings(S.me.id, st); toast('تم حفظ الإعدادات ✓'); }catch(err){ toast('تعذّر الحفظ'); }
+  }
+});
+
+document.addEventListener('input', (e) => {
+  if(e.target.id === 'searchBox'){ S.search = e.target.value; const l = $('#stuList'); if(l) l.innerHTML = studentCards(); }
+});
+document.addEventListener('change', async (e) => {
+  if(e.target.id !== 'importFile') return;
+  const file = e.target.files[0]; if(!file) return;
+  try{
+    const data = JSON.parse(await file.text());
+    if(!Array.isArray(data.students)) throw new Error('bad');
+    if(!confirm('استرجاع ' + data.students.length + ' طالب من النسخة؟ سيتم تحديث بيانات الطلبة الموجودين مسبقاً.')) return;
+    if(data.settings){ S.settings = {...DEFAULT_SETTINGS, ...data.settings}; await Store.saveSettings(S.settings); }
+    for(const s of data.students){ if(s && s.id && s.name) await save(s); }
+    toast('تم الاسترجاع ✓'); rerender();
+  }catch(err){ toast('الملف غير صالح'); }
+  e.target.value = '';
+});
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && S.modal) closeModal(); });
+
+boot();
+</script>
+</body>
+</html>
