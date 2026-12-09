@@ -231,6 +231,52 @@ input[type=tel].in-f,input[type=time].in-f,input[type=date].in-f{direction:ltr;t
 .login .head .logo .ruqaa{font-size:30px;margin-top:-6px}
 .notifybar{position:fixed;left:12px;right:12px;bottom:calc(140px + var(--safe-b));z-index:150;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;animation:up .2s ease-out}
 .notifybar .t{flex:1;font-size:14px;font-weight:700}
+.ftabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px;position:sticky;top:61px;z-index:10;box-shadow:var(--shadow)}
+.ftabs button{flex:1;border:0;background:none;padding:9px 2px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer}
+.ftabs button.on{background:var(--green);color:#fff}
+.hero .menu{position:absolute;left:12px;top:12px;z-index:2;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:10px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;font-size:20px;font-weight:800;line-height:1}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.now>div{padding:4px 0}
+.now>div+div{border-inline-start:1px solid var(--line);padding-inline-start:12px}
+.now .k{font-size:12.5px;color:var(--muted);font-weight:700}
+.now .v{font-size:16px;font-weight:800;white-space:pre-wrap}
+.lastline{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.stats b{display:block;font-size:19px}
+.stats small{font-size:11.5px;color:var(--muted);font-weight:700}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font-size:16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{font-size:11.5px;color:var(--muted);text-align:center;font-weight:700;padding-bottom:2px}
+.cal button{aspect-ratio:1;border:1.5px solid transparent;border-radius:10px;background:#f4f6f4;font-weight:700;font-size:14px;cursor:pointer;position:relative;color:var(--text);padding:0}
+.cal button.c-ok{background:var(--green);color:#fff}
+.cal button.c-no{background:var(--red);color:#fff}
+.cal button.c-ex{background:#e0a43a;color:#fff}
+.cal button.c-ta{background:#cdb57a;color:#fff}
+.cal button.c-miss{background:#fff;border-color:#e3b3ad;color:var(--red)}
+.cal button.c-plan{background:#fff;border:1.5px dashed #9cc7ad}
+.cal button.c-mk::after{content:"";position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--red)}
+.cal button.today{box-shadow:0 0 0 2px var(--gold) inset}
+.cal button.sel{outline:3px solid #1c2a21;outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-inline-end:4px}
+.hgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media(min-width:620px){.hgrid{grid-template-columns:repeat(10,1fr)}}
+.hgrid button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 2px 6px;cursor:pointer;font-weight:800;font-size:15px;color:var(--text)}
+.hgrid button small{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+.hgrid button .tb{display:flex;gap:1px;margin:4px 4px 0;height:4px}
+.hgrid button .tb i{flex:1;background:#e5ebe6;border-radius:2px}
+.hgrid button .tb i.on{background:var(--green)}
+.hgrid button.done{background:var(--green);border-color:var(--green);color:#fff}
+.hgrid button.done small{color:#cfe6d8}
+.hgrid button.done .tb i{background:#7fb898}
+.hgrid button.hnow{background:var(--gold-l);border-color:#e0c98a}
+.thgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.thgrid label{cursor:pointer}.thgrid input{display:none}
+.thgrid span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:9px 2px;font-weight:700;font-size:14px}
+.thgrid input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.sheet .btn{width:100%;justify-content:flex-start;margin-bottom:8px}
 #toast{position:fixed;bottom:calc(86px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(20px);background:#1c2a21;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
 .loader{min-height:100vh;display:grid;place-items:center;color:var(--muted)}
@@ -288,14 +334,24 @@ function qpanelHTML(target){
       <div class="qrow"><div><label>من سورة</label><select class="in-f" data-q="s1">${sOpts}</select></div><div><label>إلى سورة <span class="muted">(اختياري)</span></label><select class="in-f" data-q="s2"><option value="">— نفس السورة —</option>${sOpts}</select></div></div>
       <div class="qrow"><div><label>من آية <span class="muted">(اختياري)</span></label><input class="in-f" data-q="a1" type="text" inputmode="numeric"></div><div><label>إلى آية <span class="muted">(اختياري)</span></label><input class="in-f" data-q="a2" type="text" inputmode="numeric"></div></div>
     </div>
-    <div data-qm="hizb" class="hide"><div class="qrow"><div><label>من الحزب</label><select class="in-f" data-q="h1">${opts(60, 'الحزب ')}</select></div><div><label>إلى الحزب</label><select class="in-f" data-q="h2"><option value="">— حزب واحد —</option>${opts(60, 'الحزب ')}</select></div></div></div>
+    <div data-qm="hizb" class="hide"><div class="qrow"><div><label>من الحزب</label><select class="in-f" data-q="h1">${opts(60, 'الحزب ')}</select></div><div><label>من الثمن <span class="muted">(اختياري)</span></label><select class="in-f" data-q="t1"><option value="">— من أوله —</option>${opts(8, 'الثمن ')}</select></div></div>
+      <div class="qrow"><div><label>إلى الحزب</label><select class="in-f" data-q="h2"><option value="">— نفس الحزب —</option>${opts(60, 'الحزب ')}</select></div><div><label>إلى الثمن <span class="muted">(اختياري)</span></label><select class="in-f" data-q="t2"><option value="">— إلى آخره —</option>${opts(8, 'الثمن ')}</select></div></div></div>
     <div data-qm="juz" class="hide"><div class="qrow"><div><label>من الجزء</label><select class="in-f" data-q="j1">${opts(30, 'الجزء ')}</select></div><div><label>إلى الجزء</label><select class="in-f" data-q="j2"><option value="">— جزء واحد —</option>${opts(30, 'الجزء ')}</select></div></div></div>
     <button type="button" class="btn pri block sm" data-act="qinsert" data-target="${target}">إدراج</button>`;
 }
 function qtext(panel, target){
   const m = (panel.querySelector(`input[name=qm_${target}]:checked`) || {}).value || 'surah';
   const g = k => { const e = panel.querySelector(`[data-q=${k}]`); return e ? toEn(e.value).trim() : ''; };
-  if(m === 'hizb'){ const a = +g('h1'), b = +g('h2'); return (!b || b === a) ? 'الحزب ' + a : 'من الحزب ' + Math.min(a,b) + ' إلى الحزب ' + Math.max(a,b); }
+  if(m === 'hizb'){
+    const a = +g('h1'), b = g('h2') ? +g('h2') : a, t1 = g('t1'), t2 = g('t2');
+    if(a === b){
+      if(t1 && t2) return t1 === t2 ? 'الحزب ' + a + ': الثمن ' + t1 : 'الحزب ' + a + ': من الثمن ' + t1 + ' إلى الثمن ' + t2;
+      if(t1) return 'الحزب ' + a + ': من الثمن ' + t1 + ' إلى آخره';
+      if(t2) return 'الحزب ' + a + ': من أوله إلى الثمن ' + t2;
+      return 'الحزب ' + a;
+    }
+    return 'من الحزب ' + a + (t1 ? ' الثمن ' + t1 : '') + ' إلى الحزب ' + b + (t2 ? ' الثمن ' + t2 : '');
+  }
   if(m === 'juz'){ const a = +g('j1'), b = +g('j2'); return (!b || b === a) ? 'الجزء ' + a : 'من الجزء ' + Math.min(a,b) + ' إلى الجزء ' + Math.max(a,b); }
   const s1 = +g('s1'), s2raw = g('s2'), a1 = g('a1'), a2 = g('a2');
   const s2 = s2raw === '' ? s1 : +s2raw;
@@ -467,7 +523,8 @@ function buildPortal(s, st, role){
     schedule: sortSched(s.schedule), hifzNow: s.hifzNow || '', murajaa: s.murajaa || '',
     juz: Number(s.juz) || 0, publicNote: s.publicNote || '',
     makeups: upcomingMakeups(s).slice(0, 5).map(m => ({date: m.date, time: m.time, fromDate: m.fromDate || ''})),
-    sessions: sortedSessions(s).slice(0, 15), exams: sortedExams(s).slice(0, 20),
+    sessions: sortedSessions(s).slice(0, 200).map(x => ({date: x.date, ts: x.ts || 0, att: x.att, hifz: x.hifz || '', hifzGrade: x.hifzGrade || '', mur: x.mur || '', murGrade: x.murGrade || '', note: x.note || '', makeup: x.makeup || null})),
+    hizbs: s.hizbs || {}, exams: sortedExams(s).slice(0, 20),
     academy: st.academy || DEFAULT_SETTINGS.academy, teacher: st.teacher || '', updatedAt: Date.now()
   });
 }
@@ -796,12 +853,24 @@ function viewPortalLogin(){
 }
 
 /* ---- ملف الطالب لولي الأمر ---- */
+function nextLesson(p){
+  const now = new Date(), t = isoLocal(), hm = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  const cands = [];
+  const nx = nextAppointment(p.schedule);
+  if(nx){ const i = ((nx.day - now.getDay()) + 7) % 7; const d = addDays(t, (i === 0 && nx.time <= hm) ? 7 : i); cands.push({date: d, time: nx.time, mk: false}); }
+  (p.makeups||[]).forEach(m => { if(m.date > t || (m.date === t && m.time > hm)) cands.push({date: m.date, time: m.time, mk: true, fromDate: m.fromDate}); });
+  cands.sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
+  return cands[0] || null;
+}
 function viewPortal(){
   const p = S.portal;
   if(!p) return '<div class="loader"><div><div class="spin"></div>جاري فتح الملف…</div></div>';
   const last = (p.sessions||[]).find(x => x.att === 'present');
   const exam = (p.exams||[])[0];
-  const nx = nextAppointment(p.schedule);
+  const nl = nextLesson(p);
+  const st = studentStats(p);
+  const t = isoLocal();
+  const whenLabel = d => d === t ? 'اليوم' : (d === addDays(t, 1) ? 'غداً' : DAYS[parseISO(d).getDay()] + ' ' + fmtShort(d));
   const right = `<button class="btn icon sm" data-act="portalRefresh" title="تحديث">${IC.refresh}</button><button class="btn icon sm" data-act="portalOut" title="خروج">${IC.out}</button>`;
   return `<div class="topbar"><div class="in">
       <div class="brand"><div class="logo">${LOGO}</div><div><b class="naskh">${esc(p.academy)}</b><small>ملف الطالب</small></div></div>${right}
@@ -813,35 +882,37 @@ function viewPortal(){
         <div class="prog"><i style="width:${Math.min(100, (Number(p.juz)||0) / 30 * 100)}%"></i></div>
         <div class="juz"><span>المحفوظ: ${esc(juzLabel(p.juz))}</span><span>من 30 جزءاً</span></div>
       </div>
+      <div class="card" style="border:2px solid ${nl && nl.mk ? '#f0cfcb' : '#b9d8c5'}">
+        <div class="row between" style="margin-bottom:10px">
+          <h3 style="margin:0;color:var(--green-d)">${IC.clock.replace('<svg','<svg width="18" height="18"')} الحصة القادمة</h3>
+          ${nl ? `<span class="pill ${nl.mk ? 'no' : 'ok'}">${esc(whenLabel(nl.date))} · ${esc(fmtTime(nl.time))}</span>` : '<span class="muted small">لا يوجد موعد محدد</span>'}
+        </div>
+        ${nl && nl.mk ? `<div class="mk" style="margin:-4px 0 10px">حصة تعويضية${nl.fromDate ? ' عن حصة ' + esc(fmtDate(nl.fromDate)) : ''}</div>` : ''}
+        <div class="now">
+          <div><div class="k">المطلوب تسميعه</div><div class="v">${esc(p.hifzNow || '—')}</div></div>
+          <div><div class="k">المراجعة</div><div class="v">${esc(p.murajaa || '—')}</div></div>
+        </div>
+        <div class="lastline"><span class="muted" style="font-weight:700">آخر تسميع:</span>
+          ${last ? `<span>${esc(last.hifz || last.mur || '')}</span>${last.hifzGrade ? `<span class="pill ${gradeClass(last.hifzGrade)}">${esc(last.hifzGrade)}</span>` : ''}<span class="muted small">${esc(ago(last.date))}</span>` : '<span class="muted">لا يوجد بعد</span>'}
+        </div>
+        ${exam ? `<div class="lastline"><span class="muted" style="font-weight:700">آخر امتحان:</span><span>${esc(exam.title)}</span>${exam.grade ? `<span class="pill ${gradeClass(exam.grade)}">${esc(exam.grade)}</span>` : ''}${exam.score ? `<span class="pill gold">${esc(exam.score)}</span>` : ''}<span class="muted small">${esc(fmtDate(exam.date, false))}</span></div>` : ''}
+      </div>
       ${ackBlock(p)}
-      ${(p.makeups||[]).filter(m => m.date >= isoLocal()).map(m => `<div class="mkcard">${IC.clock}<div><b>حصة تعويضية: ${esc(m.date === isoLocal() ? 'اليوم' : DAYS[parseISO(m.date).getDay()])} ${esc(fmtDate(m.date, false))}</b><div class="small">الساعة ${esc(fmtTime(m.time))}${m.fromDate ? ' — عوضاً عن حصة ' + esc(fmtDate(m.fromDate)) : ''}</div></div></div>`).join('')}
-      ${nx ? `<div class="next">${IC.clock}<div><b>موعد التسميع القادم: ${esc(nx.when)}</b><div class="small">${esc(DAYS[nx.day])} — الساعة ${esc(fmtTime(nx.time))}</div></div></div>` : ''}
-      <div class="grid2">
-        <div class="card"><h3>${IC.book.replace('<svg','<svg width="18" height="18"')} المطلوب تسميعه (الحفظ)</h3><div class="big-text">${esc(p.hifzNow || '—')}</div></div>
-        <div class="card"><h3>${IC.refresh.replace('<svg','<svg width="18" height="18"')} المراجعة</h3><div class="big-text">${esc(p.murajaa || '—')}</div></div>
-        <div class="card"><h3>${IC.mic.replace('<svg','<svg width="18" height="18"')} آخر تسميع</h3>
-          ${last ? `<div class="big-text">${esc(last.hifz || last.mur || '—')}</div>
-            <div class="row wraprow small" style="margin-top:6px">${last.hifzGrade ? `<span class="pill ${gradeClass(last.hifzGrade)}">الحفظ: ${esc(last.hifzGrade)}</span>` : ''}${last.murGrade ? `<span class="pill ${gradeClass(last.murGrade)}">المراجعة: ${esc(last.murGrade)}</span>` : ''}</div>
-            <div class="muted small" style="margin-top:6px">${esc(fmtDate(last.date))} · ${esc(ago(last.date))}</div>` : '<div class="muted">لا يوجد تسميع مسجّل بعد</div>'}
-        </div>
-        <div class="card"><h3>${IC.exam.replace('<svg','<svg width="18" height="18"')} آخر امتحان</h3>
-          ${exam ? `<div class="big-text">${esc(exam.title)}</div>${exam.range ? `<div class="muted small">${esc(exam.range)}</div>` : ''}
-            <div class="row wraprow" style="margin-top:6px">${exam.grade ? `<span class="pill ${gradeClass(exam.grade)}">${esc(exam.grade)}</span>` : ''}${exam.score ? `<span class="pill gold">الدرجة: ${esc(exam.score)}</span>` : ''}</div>
-            <div class="muted small" style="margin-top:6px">${esc(fmtDate(exam.date))}</div>` : '<div class="muted">لا يوجد امتحان مسجّل بعد</div>'}
-        </div>
-      </div>
-      <div class="card"><h3>${IC.today.replace('<svg','<svg width="18" height="18"')} مواعيد التسميع</h3>
-        ${(p.schedule||[]).length ? `<div class="chips">${p.schedule.map(x => `<span class="chip">${esc(DAYS[x.day])} · ${esc(fmtTime(x.time))}</span>`).join('')}</div>` : '<div class="muted">لا توجد مواعيد محددة</div>'}
-      </div>
       ${p.publicNote ? `<div class="card"><h3>ملاحظة المحفّظ</h3><div style="white-space:pre-wrap">${esc(p.publicNote)}</div></div>` : ''}
-      <div class="sec-title"><h2>سجل التسميع</h2><span class="muted small">آخر ${(p.sessions||[]).length} حصة</span></div>
-      <div class="card">${sessionsList(p.sessions||[], false)}</div>
+      <div class="stats">
+        <div><b style="color:var(--green-d)">${st.present}</b><small>حضور</small></div>
+        <div><b style="color:var(--red)">${st.absent}</b><small>غياب</small></div>
+        <div><b>${st.rate}%</b><small>نسبة الحضور</small></div>
+        <div><b style="font-size:14px;line-height:1.75">${esc(st.label)}</b><small>متوسط التقدير</small></div>
+      </div>
+      <div class="sec-title"><h2>تقويم التسميع</h2><span class="muted small">اضغط على أي يوم</span></div>
+      ${calendarHTML(p, true)}
+      ${Object.keys(p.hizbs||{}).length ? `<div class="sec-title"><h2>الأحزاب المحفوظة</h2></div>${hizbMapHTML(p, true)}` : ''}
       ${(p.exams||[]).length ? `<div class="sec-title"><h2>الامتحانات</h2></div><div class="card">${examsList(p.exams, false)}</div>` : ''}
       <p class="muted small" style="text-align:center">${p.teacher ? 'المحفّظ: ' + esc(p.teacher) + ' · ' : ''}آخر تحديث ${esc(fmtDate(isoLocal(new Date(p.updatedAt||Date.now())), false))}</p>
       <div style="text-align:center"><button class="linkbtn" data-act="portalOther">فتح ملف طالب آخر</button></div>
     </div>`;
 }
-
 function ackBlock(p){
   const a = (LS.get('acked', {}) || {})[S.portalKey];
   if(a && a.seen >= (p.updatedAt||0)) return `<div class="ackdone">${IC.check}<div>تم تأكيد الاطلاع على آخر تحديث<div class="small" style="font-weight:500">${esc(fmtDateTime(a.at))}</div></div></div>`;
@@ -1050,47 +1121,184 @@ function viewStudents(){
     <div id="stuList">${studentCards()}</div>`;
 }
 
+const GRADE_SCORE = {'ممتاز':5,'جيد جداً':4,'جيد':3,'مقبول':2,'يُعاد':1};
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function studentStats(s){
+  const c = {present:0, absent:0, excused:0, tabsent:0};
+  (s.sessions||[]).forEach(x => { c[x.att] = (c[x.att]||0) + 1; });
+  const gs = (s.sessions||[]).filter(x => x.att === 'present').flatMap(x => [x.hifzGrade, x.murGrade]).filter(g => GRADE_SCORE[g]);
+  const avg = gs.length ? gs.reduce((a, g) => a + GRADE_SCORE[g], 0) / gs.length : 0;
+  const label = avg ? Object.keys(GRADE_SCORE).find(k => GRADE_SCORE[k] === Math.round(avg)) : '—';
+  const counted = c.present + c.absent + c.excused;
+  return {...c, label, rate: counted ? Math.round(c.present / counted * 100) : 0};
+}
+function hizbInfo(s, n){ const h = (s.hizbs||{})[n] || {}; const t = h.st === 'done' ? 8 : (h.t||[]).length; return {st: h.st || '', t, list: h.st === 'done' ? [1,2,3,4,5,6,7,8] : (h.t||[])}; }
+function juzFromHizbs(s){ let th = 0; for(let n = 1; n <= 60; n++) th += hizbInfo(s, n).t; return Math.round(th / 16 * 4) / 4; }
+function sessDayClass(list){
+  if(!list || !list.length) return '';
+  const a = list.some(x => x.att === 'present') ? 'present' : list[0].att;
+  return {present:'c-ok', absent:'c-no', excused:'c-ex', tabsent:'c-ta'}[a] || 'c-ok';
+}
+function calendarHTML(s, ro){
+  const today = isoLocal();
+  const m = S.calMonth || today.slice(0, 7);
+  const [y, mo] = m.split('-').map(Number);
+  const first = new Date(y, mo - 1, 1), days = new Date(y, mo, 0).getDate();
+  const lead = (first.getDay() + 1) % 7;
+  const byDate = {}; (s.sessions||[]).forEach(x => (byDate[x.date] = byDate[x.date] || []).push(x));
+  let cells = ['س','ح','ن','ث','ر','خ','ج'].map(d => `<div class="wd">${d}</div>`).join('');
+  for(let i = 0; i < lead; i++) cells += '<div></div>';
+  for(let d = 1; d <= days; d++){
+    const iso = y + '-' + String(mo).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+    const dow = new Date(y, mo - 1, d).getDay();
+    const mk = makeupsOn(s, iso).length > 0;
+    const sched = hasRegular(s, dow) || mk;
+    let cls = sessDayClass(byDate[iso]);
+    if(!cls && sched) cls = iso < today ? 'c-miss' : 'c-plan';
+    if(mk) cls += ' c-mk';
+    if(iso === today) cls += ' today';
+    if(iso === S.calDay) cls += ' sel';
+    cells += `<button class="${cls}" data-act="calDay" data-date="${iso}">${d}</button>`;
+  }
+  let detail = '';
+  if(S.calDay){
+    const list = sortedSessions({sessions: byDate[S.calDay] || []});
+    const dow = parseISO(S.calDay).getDay();
+    const mks = makeupsOn(s, S.calDay);
+    detail = `<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px">
+      <div class="row between"><b>${esc(fmtDate(S.calDay))}</b>
+      ${ro ? '' : `<button class="btn soft sm" data-act="addSession" data-id="${esc(s.id)}" data-date="${S.calDay}" data-mk="${mks[0] ? esc(mks[0].id) : ''}">${IC.plus}تسجيل</button>`}</div>
+      ${mks.map(x => `<div class="mk" style="margin-top:6px">حصة تعويضية الساعة ${esc(fmtTime(x.time))}</div>`).join('')}
+      ${list.length ? sessionsList(list, !ro, s.id) : `<p class="muted small" style="margin:8px 0 0">${hasRegular(s, dow) ? (S.calDay < isoLocal() ? (ro ? 'لم يُسجَّل تسميع في هذا اليوم.' : 'كان عنده تسميع في هذا اليوم ولم يُسجَّل شيء.') : 'عنده تسميع في هذا اليوم.') : 'ليس له تسميع في هذا اليوم.'}</p>`}
+    </div>`;
+  }
+  return `<div class="card">
+    <div class="cal-h"><button class="btn icon sm" data-act="calNav" data-d="-1">${IC.right}</button><b>${MONTHS[mo - 1]} ${y}</b><button class="btn icon sm" data-act="calNav" data-d="1">${IC.left}</button></div>
+    <div class="cal">${cells}</div>
+    <div class="legend"><span><i style="background:var(--green)"></i>سمّع</span><span><i style="background:var(--red)"></i>غاب</span><span><i style="background:#e0a43a"></i>اعتذر</span><span><i style="background:#cdb57a"></i>غياب المعلم</span><span><i style="border:1.5px solid #e3b3ad;background:#fff"></i>لم يُسجَّل</span><span><i style="border:1.5px dashed #9cc7ad;background:#fff"></i>موعد قادم</span></div>
+    ${detail}
+  </div>`;
+}
+function hizbMapHTML(s, ro){
+  let done = 0, now = 0;
+  const cells = Array.from({length: 60}, (_, i) => {
+    const n = i + 1, h = hizbInfo(s, n);
+    if(h.st === 'done') done++; else if(h.st === 'now' || h.t) now++;
+    const cls = h.st === 'done' ? 'done' : ((h.st === 'now' || h.t) ? 'hnow' : '');
+    return `<button class="${cls}" ${ro ? 'tabindex="-1" style="cursor:default"' : `data-act="hizbCell" data-id="${esc(s.id)}" data-n="${n}"`}>${n}<small>ج${Math.ceil(n / 2)}</small><span class="tb">${Array.from({length: 8}, (_, k) => `<i class="${h.list.includes(k + 1) ? 'on' : ''}"></i>`).join('')}</span></button>`;
+  }).join('');
+  return `<div class="card">
+    <div class="row between" style="margin-bottom:10px"><h3 style="margin:0">خريطة الأحزاب</h3><span class="muted small">محفوظ ${done} · يحفظ فيه ${now}</span></div>
+    <div class="hgrid">${cells}</div>
+    <div class="legend"><span><i style="background:var(--green)"></i>محفوظ</span><span><i style="background:var(--gold-l);border:1px solid #e0c98a"></i>يحفظ فيه</span>${ro ? '' : '<span>اضغط على الحزب لتحديد الأثمان</span>'}</div>
+    ${ro ? '' : `<button class="btn soft block" style="margin-top:12px" data-act="hizbBulk" data-id="${esc(s.id)}">تعليم عدة أحزاب دفعة واحدة</button>
+    <p class="muted small" style="margin:8px 0 0">عدد الأجزاء المحفوظة يُحسب تلقائياً من الخريطة: ${esc(juzLabel(juzFromHizbs(s)))}</p>`}
+  </div>`;
+}
 function viewStudentFile(s){
-  const last = lastRecited(s), exam = sortedExams(s)[0];
-  const phones = [s.studentPhone && ['هاتف الطالب', s.studentPhone], s.parentPhone && ['هاتف ولي الأمر', s.parentPhone]].filter(Boolean);
+  const last = lastRecited(s), exam = sortedExams(s)[0], st = studentStats(s);
+  const tab = S.ftab || 'sum';
+  const phones = [s.parentPhone && ['ولي الأمر', s.parentPhone], s.studentPhone && ['الطالب', s.studentPhone]].filter(Boolean);
+  const ft = (id, l) => `<button class="${tab === id ? 'on' : ''}" data-act="ftab" data-tab="${id}">${l}</button>`;
+  let body = '';
+  if(tab === 'sum'){
+    body = `
+      ${upcomingMakeups(s).map(m => `<div class="mkcard">${IC.clock}<div><b>حصة تعويضية: ${esc(fmtDate(m.date))}</b><div class="small">الساعة ${esc(fmtTime(m.time))}${m.fromDate ? ' — عوضاً عن ' + esc(fmtDate(m.fromDate)) : ''}</div></div></div>`).join('')}
+      <div class="card">
+        <div class="now">
+          <div><div class="k">المطلوب تسميعه</div><div class="v">${esc(s.hifzNow || '—')}</div></div>
+          <div><div class="k">المراجعة</div><div class="v">${esc(s.murajaa || '—')}</div></div>
+        </div>
+        <div class="lastline"><span class="muted" style="font-weight:700">آخر تسميع:</span>
+          ${last ? `<span>${esc(last.hifz || last.mur || '')}</span>${last.hifzGrade ? `<span class="pill ${gradeClass(last.hifzGrade)}">${esc(last.hifzGrade)}</span>` : ''}<span class="muted small">${esc(ago(last.date))}</span>` : '<span class="muted">لم يسمّع بعد</span>'}
+        </div>
+        ${exam ? `<div class="lastline"><span class="muted" style="font-weight:700">آخر امتحان:</span><span>${esc(exam.title)}</span>${exam.grade ? `<span class="pill ${gradeClass(exam.grade)}">${esc(exam.grade)}</span>` : ''}<span class="muted small">${esc(fmtDate(exam.date, false))}</span></div>` : ''}
+      </div>
+      <div class="stats">
+        <div><b style="color:var(--green-d)">${st.present}</b><small>حضور</small></div>
+        <div><b style="color:var(--red)">${st.absent}</b><small>غياب</small></div>
+        <div><b>${st.rate}%</b><small>نسبة الحضور</small></div>
+        <div><b style="font-size:14px;line-height:1.75">${esc(st.label)}</b><small>متوسط التقدير</small></div>
+      </div>
+      ${calendarHTML(s)}
+      <details class="donebox"><summary><span>معلومات التواصل والملاحظات</span><span class="small">عرض</span></summary><div class="inner">
+        ${phones.map(([k, v]) => `<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="muted small">${k}</span><span class="row"><a href="tel:${esc(toEn(v).replace(/[^\d+]/g,''))}" dir="ltr" style="font-weight:700">${esc(v)}</a><button class="icbtn" data-act="waTo" data-phone="${esc(v)}" style="color:#1fa855">${IC.wa}</button></span></div>`).join('') || '<p class="err">لا يوجد رقم هاتف.</p>'}
+        <div style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="muted small">المواعيد: </span><b>${esc(schedSummary(s.schedule))}</b></div>
+        ${s.publicNote ? `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="muted small">ملاحظة لولي الأمر: </span>${esc(s.publicNote)}</div>` : ''}
+        ${s.privateNote ? `<div style="padding:8px 0"><span class="muted small">ملاحظة خاصة: </span>${esc(s.privateNote)}</div>` : ''}
+      </div></details>`;
+  } else if(tab === 'log'){
+    body = `<div class="card">${sessionsList(sortedSessions(s), true, s.id)}</div>`;
+  } else if(tab === 'exams'){
+    body = `<button class="btn soft block" style="margin-bottom:12px" data-act="addExam" data-id="${esc(s.id)}">${IC.plus}تسجيل امتحان</button><div class="card">${examsList(sortedExams(s), true, s.id)}</div>`;
+  } else {
+    body = hizbMapHTML(s);
+  }
   return `
     <button class="linkbtn" style="padding:4px 0 10px" data-act="closeStudent">→ رجوع</button>
     <div class="hero">
+      <button class="menu" data-act="fileMenu" data-id="${esc(s.id)}" title="المزيد">⋯</button>
       <div class="sub">${esc([s.riwaya, s.group].filter(Boolean).join(' · ') || 'طالب')}</div>
       <h1>${esc(s.name)}</h1>
       <div class="prog"><i style="width:${Math.min(100, (Number(s.juz)||0)/30*100)}%"></i></div>
       <div class="juz"><span>المحفوظ: ${esc(juzLabel(s.juz))}</span><span>${esc(schedSummary(s.schedule))}</span></div>
     </div>
-    ${lastAckFor(s.id) ? `<div style="margin:-2px 0 12px">${seenBadge(s)}</div>` : ''}
-    ${upcomingMakeups(s).map(m => `<div class="mkcard">${IC.clock}<div><b>حصة تعويضية: ${esc(fmtDate(m.date))}</b><div class="small">الساعة ${esc(fmtTime(m.time))}${m.fromDate ? ' — عوضاً عن ' + esc(fmtDate(m.fromDate)) : ''}</div></div></div>`).join('')}
-    <div class="actions">
-      <button class="btn pri" data-act="addSession" data-id="${esc(s.id)}" data-today="1">${IC.mic}تسجيل تسميع</button>
-      <button class="btn soft" data-act="addExam" data-id="${esc(s.id)}">${IC.exam}تسجيل امتحان</button>
-      <button class="btn wa" data-act="waReport" data-id="${esc(s.id)}">${IC.wa}تقرير لولي الأمر</button>
-      <button class="btn" data-act="loginInfo" data-id="${esc(s.id)}">${IC.key}بيانات الدخول</button>
-      <button class="btn" data-act="editStudent" data-id="${esc(s.id)}">${IC.edit}تعديل البيانات</button>
-    </div>
-    <div class="grid2">
-      <div class="card"><h3>المطلوب تسميعه (الحفظ)</h3><div class="big-text">${esc(s.hifzNow || '—')}</div></div>
-      <div class="card"><h3>المراجعة الحالية</h3><div class="big-text">${esc(s.murajaa || '—')}</div></div>
-      <div class="card"><h3>آخر تسميع</h3>${last ? `<div class="big-text">${esc(last.hifz || last.mur || '—')}</div>
-        <div class="row wraprow" style="margin-top:6px">${last.hifzGrade ? `<span class="pill ${gradeClass(last.hifzGrade)}">${esc(last.hifzGrade)}</span>` : ''}${last.murGrade ? `<span class="pill ${gradeClass(last.murGrade)}">مراجعة: ${esc(last.murGrade)}</span>` : ''}</div>
-        <div class="muted small" style="margin-top:4px">${esc(fmtDate(last.date))} · ${esc(ago(last.date))}</div>` : '<div class="muted">لم يسمّع بعد</div>'}</div>
-      <div class="card"><h3>آخر امتحان</h3>${exam ? `<div class="big-text">${esc(exam.title)}</div>
-        <div class="row wraprow" style="margin-top:6px">${exam.grade ? `<span class="pill ${gradeClass(exam.grade)}">${esc(exam.grade)}</span>` : ''}${exam.score ? `<span class="pill gold">${esc(exam.score)}</span>` : ''}</div>
-        <div class="muted small" style="margin-top:4px">${esc(fmtDate(exam.date))} · ${esc(ago(exam.date))}</div>` : '<div class="muted">لا يوجد امتحان مسجّل</div>'}</div>
-    </div>
-    <div class="card"><h3>المواعيد والتواصل</h3>
-      ${(s.schedule||[]).length ? `<div class="chips" style="margin-bottom:10px">${sortSched(s.schedule).map(x => `<span class="chip">${esc(DAYS[x.day])} · ${esc(fmtTime(x.time))}</span>`).join('')}</div>` : '<div class="muted" style="margin-bottom:8px">لا توجد مواعيد — أضفها من «تعديل البيانات»</div>'}
-      ${phones.map(([k, v]) => `<div class="row between" style="padding:6px 0;border-top:1px solid var(--line)"><span class="muted small">${k}</span><span class="row"><a href="tel:${esc(toEn(v).replace(/[^\d+]/g,''))}" dir="ltr" style="font-weight:700">${esc(v)}</a><button class="icbtn" data-act="waTo" data-phone="${esc(v)}" style="color:#1fa855">${IC.wa}</button></span></div>`).join('')}
-      ${!phones.length ? '<div class="err" style="margin:0">لا يوجد رقم هاتف — لا يمكن للطالب أو ولي الأمر الدخول إلى الملف دون رقم.</div>' : ''}
-    </div>
-    ${s.publicNote ? `<div class="card"><h3>ملاحظة تظهر لولي الأمر</h3><div style="white-space:pre-wrap">${esc(s.publicNote)}</div></div>` : ''}
-    ${s.privateNote ? `<div class="card" style="background:#fffdf6"><h3>ملاحظة خاصة (تظهر لك فقط)</h3><div style="white-space:pre-wrap">${esc(s.privateNote)}</div></div>` : ''}
-    <div class="sec-title"><h2>سجل التسميع</h2><span class="muted small">${(s.sessions||[]).length} حصة</span></div>
-    <div class="card">${sessionsList(sortedSessions(s), true, s.id)}</div>
-    <div class="sec-title"><h2>الامتحانات</h2><button class="btn soft sm" data-act="addExam" data-id="${esc(s.id)}">${IC.plus}امتحان</button></div>
-    <div class="card">${examsList(sortedExams(s), true, s.id)}</div>`;
+    ${lastAckFor(s.id) ? `<div style="margin:-2px 0 10px">${seenBadge(s)}</div>` : ''}
+    <button class="btn pri block" style="min-height:52px;font-size:17px;margin-bottom:12px" data-act="addSession" data-id="${esc(s.id)}" data-today="1">${IC.mic}تسجيل تسميع اليوم</button>
+    <div class="ftabs">${ft('sum','ملخص')}${ft('log','السجل')}${ft('exams','الامتحانات')}${ft('hizb','الأحزاب')}</div>
+    ${body}`;
+}
+function fileMenu(s){
+  openModal({title: s.name, submit: 'إغلاق',
+    body: `<div class="sheet">
+      <button type="button" class="btn" data-act="addExam" data-id="${esc(s.id)}">${IC.exam}تسجيل امتحان</button>
+      <button type="button" class="btn" data-act="waReport" data-id="${esc(s.id)}">${IC.wa}إرسال تقرير لولي الأمر</button>
+      <button type="button" class="btn" data-act="loginInfo" data-id="${esc(s.id)}">${IC.key}بيانات دخول الملف</button>
+      <button type="button" class="btn" data-act="editStudent" data-id="${esc(s.id)}">${IC.edit}تعديل بيانات الطالب</button>
+    </div>`, onSubmit: () => true});
+}
+function hizbForm(s, n){
+  const h = hizbInfo(s, n);
+  const st = h.st || (h.t ? 'now' : '');
+  const r = (v, l) => `<label><input type="radio" name="hst" value="${v}" ${st === v ? 'checked' : ''}><span>${l}</span></label>`;
+  openModal({title: 'الحزب ' + n + ' — الجزء ' + Math.ceil(n / 2), submit: 'حفظ',
+    body: `<div class="seg" style="margin-bottom:14px">${r('','لم يبدأ')}${r('now','يحفظ فيه')}${r('done','محفوظ')}</div>
+      <div class="row between" style="margin-bottom:8px"><b>الأثمان المحفوظة</b><button type="button" class="linkbtn" style="padding:4px" data-act="thAll">تحديد الكل</button></div>
+      <div class="thgrid">${Array.from({length: 8}, (_, k) => `<label><input type="checkbox" name="th" value="${k + 1}" ${h.list.includes(k + 1) ? 'checked' : ''}><span>الثمن ${k + 1}</span></label>`).join('')}</div>`,
+    onMount: (f) => {
+      f.querySelectorAll('input[name=hst]').forEach(x => x.addEventListener('change', () => {
+        if(x.checked && x.value === 'done') f.querySelectorAll('input[name=th]').forEach(c => c.checked = true);
+        if(x.checked && x.value === '') f.querySelectorAll('input[name=th]').forEach(c => c.checked = false);
+      }));
+    },
+    onSubmit: (f) => {
+      let stv = (f.querySelector('input[name=hst]:checked') || {}).value || '';
+      let t = [...f.querySelectorAll('input[name=th]:checked')].map(x => +x.value);
+      if(t.length === 8) stv = 'done';
+      else if(stv === 'done') stv = t.length ? 'now' : 'done';
+      if(stv === 'done') t = [1,2,3,4,5,6,7,8];
+      if(!stv && t.length) stv = 'now';
+      const cur = student(s.id) || s;
+      const hizbs = {...(cur.hizbs||{})};
+      if(!stv && !t.length) delete hizbs[n]; else hizbs[n] = stv === 'done' ? {st: 'done'} : {st: stv, t};
+      const next = {...cur, hizbs}; next.juz = juzFromHizbs(next);
+      save(next); toast('تم الحفظ ✓'); return true;
+    }});
+}
+function hizbBulkForm(s){
+  const opts = Array.from({length: 60}, (_, i) => `<option value="${i + 1}">الحزب ${i + 1}</option>`).join('');
+  openModal({title: 'تعليم عدة أحزاب', submit: 'تطبيق',
+    body: `<div class="grid2"><label class="f"><span>من الحزب</span><select class="in-f" name="ha">${opts}</select></label><label class="f"><span>إلى الحزب</span><select class="in-f" name="hb">${opts}</select></label></div>
+      <div class="seg"><label><input type="radio" name="hv" value="done" checked><span>محفوظ</span></label><label><input type="radio" name="hv" value="now"><span>يحفظ فيه</span></label><label><input type="radio" name="hv" value=""><span>مسح</span></label></div>
+      <p class="muted small">مثال: طالب حافظ من الحزب 51 إلى 60 ← اختر 51 و 60 ثم «محفوظ».</p>`,
+    onMount: (f) => { f.elements.hb.value = '60'; },
+    onSubmit: (f) => {
+      const a = +f.elements.ha.value, b = +f.elements.hb.value, v = (f.querySelector('input[name=hv]:checked') || {}).value || '';
+      const cur = student(s.id) || s; const hizbs = {...(cur.hizbs||{})};
+      for(let n = Math.min(a,b); n <= Math.max(a,b); n++){ if(v === 'done') hizbs[n] = {st: 'done'}; else if(v === 'now') hizbs[n] = {st: 'now', t: (hizbs[n] && hizbs[n].t) || []}; else delete hizbs[n]; }
+      const next = {...cur, hizbs}; next.juz = juzFromHizbs(next);
+      save(next); toast('تم التحديث ✓'); return true;
+    }});
 }
 
 function viewSettings(){
@@ -1190,6 +1398,7 @@ function studentForm(s){
         juz: Math.max(0, Math.min(30, Number(toEn(val(f,'juz'))) || 0)), hifzNow: val(f,'hifzNow'), murajaa: val(f,'murajaa'),
         publicNote: val(f,'publicNote'), privateNote: val(f,'privateNote'), schedule,
         sessions: s.sessions || [], exams: s.exams || [], createdAt: s.createdAt || Date.now()};
+      if(Object.keys(next.hizbs||{}).length) next.juz = juzFromHizbs(next);
       save(next);
       if(isNew){ S.openId = next.id; toast('تمت إضافة الطالب ✓'); } else { toast('تم الحفظ ✓'); setTimeout(() => notifyParent(next, `السلام عليكم ورحمة الله\nتم تحديث ملف الطالب ${next.name}.\n📖 المطلوب تسميعه: ${next.hifzNow || '—'}\n🔁 المراجعة: ${next.murajaa || '—'}`), 300); }
       return true;
@@ -1502,16 +1711,23 @@ document.addEventListener('click', async (e) => {
     case 'tab': S.tab = el.dataset.tab; S.openId = null; render(); window.scrollTo(0,0); break;
     case 'day': S.date = addDays(S.date, Number(el.dataset.d)); rerender(); break;
     case 'setDate': S.date = el.dataset.date; rerender(); break;
-    case 'openStudent': S.openId = id; render(); window.scrollTo(0,0); break;
+    case 'openStudent': S.openId = id; S.ftab = 'sum'; S.calDay = null; S.calMonth = null; render(); window.scrollTo(0,0); break;
+    case 'ftab': S.ftab = el.dataset.tab; rerender(); break;
+    case 'calNav': { const base = S.calMonth || isoLocal().slice(0,7); const [yy, mm] = base.split('-').map(Number); const d0 = new Date(yy, mm - 1 + Number(el.dataset.d), 1); S.calMonth = d0.getFullYear() + '-' + String(d0.getMonth() + 1).padStart(2,'0'); S.calDay = null; rerender(); break; }
+    case 'calDay': S.calDay = S.calDay === el.dataset.date ? null : el.dataset.date; rerender(); break;
+    case 'fileMenu': { const s = student(id); if(s) fileMenu(s); break; }
+    case 'hizbCell': { const s = student(id); if(s) hizbForm(s, +el.dataset.n); break; }
+    case 'hizbBulk': { const s = student(id); if(s) hizbBulkForm(s); break; }
+    case 'thAll': { const f = el.closest('form'); const boxes = [...f.querySelectorAll('input[name=th]')]; const all = boxes.every(c => c.checked); boxes.forEach(c => c.checked = !all); break; }
     case 'closeStudent': S.openId = null; render(); break;
     case 'newStudent': studentForm(null); break;
     case 'editStudent': studentForm(student(id)); break;
     case 'addSession': {
       const s = student(id); if(!s) break;
-      const dt = el.dataset.today ? isoLocal() : S.date;
+      const dt = el.dataset.date || (el.dataset.today ? isoLocal() : S.date);
       let mk = el.dataset.mk ? (s.makeups||[]).find(m => m.id === el.dataset.mk) : null;
       if(!mk && el.dataset.today && !hasRegular(s, parseISO(dt).getDay())) mk = makeupsOn(s, dt).find(m => !rowSession(s, dt, m)) || null;
-      sessionForm(s, el.dataset.today ? sessionOn(s, dt) : rowSession(s, dt, mk), dt, mk); break; }
+      sessionForm(s, (el.dataset.today || el.dataset.date) && !mk ? sessionOn(s, dt) : rowSession(s, dt, mk), dt, mk); break; }
     case 'bulkMakeup': bulkMakeupForm(); break;
     case 'iconGen': iconModal(); break;
     case 'dlIcon': { const n = +el.dataset.size; const c = await drawIcon(n); const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'icon-' + n + '.png'; document.body.appendChild(a); a.click(); a.remove(); break; }
