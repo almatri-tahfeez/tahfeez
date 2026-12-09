@@ -8,13 +8,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="التحفيظ">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png?v=2">
+<link rel="icon" href="icon-192.png?v=2">
 <link rel="manifest" href="manifest.json">
 <title>أكاديمية الإمام مالك — متابعة التحفيظ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --green:#1f6b45; --green-d:#14502f; --green-l:#e7f2eb; --green-ll:#f3f8f4;
@@ -217,6 +217,20 @@ input[type=tel].in-f,input[type=time].in-f,input[type=date].in-f{direction:ltr;t
 .qrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .qrow label{font-size:13px;font-weight:700;color:var(--muted)}
 .qrow .in-f{min-height:42px;padding:8px 10px}
+.mk{display:block;color:var(--red)!important;font-weight:800;font-size:13px;white-space:normal!important}
+.seg.four span{font-size:13.5px;padding:8px 2px}
+.seg input[value=tabsent]:checked+span{color:#7a5c17}
+.donebox{margin-bottom:12px}
+.donebox summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--muted);padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.donebox summary::-webkit-details-marker{display:none}
+.donebox[open] summary{border-radius:var(--r) var(--r) 0 0;border-bottom:0}
+.donebox .inner{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);padding:0 16px 6px}
+.mkcard{display:flex;align-items:center;gap:10px;background:var(--red-l);border:1px solid #f0cfcb;border-radius:14px;padding:12px 14px;margin-bottom:12px;color:var(--red)}
+.mkcard svg{width:26px;height:26px;flex:none}
+.ruqaa{font-family:"Aref Ruqaa",serif;font-weight:700;color:#fff;line-height:1;font-size:17px;margin-top:-4px;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.login .head .logo .ruqaa{font-size:30px;margin-top:-6px}
+.notifybar{position:fixed;left:12px;right:12px;bottom:calc(140px + var(--safe-b));z-index:150;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;animation:up .2s ease-out}
+.notifybar .t{flex:1;font-size:14px;font-weight:700}
 #toast{position:fixed;bottom:calc(86px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(20px);background:#1c2a21;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
 .loader{min-height:100vh;display:grid;place-items:center;color:var(--muted)}
@@ -295,6 +309,8 @@ function qtext(panel, target){
   if(a2) return name + ': إلى آية ' + a2;
   return name + ' كاملة';
 }
+
+const LOGO = '<span class="ruqaa">مالك</span>';
 
 /* ---------------- أيقونات ---------------- */
 const IC = {
@@ -450,6 +466,7 @@ function buildPortal(s, st, role){
     name: s.name || '', riwaya: s.riwaya || '', group: s.group || '',
     schedule: sortSched(s.schedule), hifzNow: s.hifzNow || '', murajaa: s.murajaa || '',
     juz: Number(s.juz) || 0, publicNote: s.publicNote || '',
+    makeups: upcomingMakeups(s).slice(0, 5).map(m => ({date: m.date, time: m.time, fromDate: m.fromDate || ''})),
     sessions: sortedSessions(s).slice(0, 15), exams: sortedExams(s).slice(0, 20),
     academy: st.academy || DEFAULT_SETTINGS.academy, teacher: st.teacher || '', updatedAt: Date.now()
   });
@@ -752,7 +769,7 @@ function rerender(){ S._keepScroll = true; render(); }
 
 function topbar(sub, right = ''){
   return `<div class="topbar"><div class="in">
-    <div class="brand"><div class="logo">${IC.star}</div><div><b class="naskh">${esc(S.settings.academy || DEFAULT_SETTINGS.academy)}</b><small>${esc(sub)}</small></div></div>
+    <div class="brand"><div class="logo">${LOGO}</div><div><b class="naskh">${esc(S.settings.academy || DEFAULT_SETTINGS.academy)}</b><small>${esc(sub)}</small></div></div>
     ${Store.mode === 'demo' ? '<span class="badge-demo">وضع تجريبي</span>' : ''}${right}
   </div></div>`;
 }
@@ -762,7 +779,7 @@ function viewPortalLogin(){
   const profiles = LS.get('portal_profiles', []);
   const academy = LS.get('portal_academy', DEFAULT_SETTINGS.academy);
   return `<div class="login"><div class="box">
-    <div class="head"><div class="logo">${IC.star}</div><h1 class="naskh">${esc(academy)}</h1><p>ملف الطالب — متابعة الحفظ والمراجعة</p></div>
+    <div class="head"><div class="logo">${LOGO}</div><h1 class="naskh">${esc(academy)}</h1><p>ملف الطالب — متابعة الحفظ والمراجعة</p></div>
     ${profiles.length ? `<div class="card"><h3>الملفات المحفوظة على هذا الجهاز</h3>
       ${profiles.map(p => `<button class="profile-btn" data-act="openProfile" data-key="${esc(p.key)}"><span class="avatar">${esc((p.name||'؟').trim()[0])}</span><span style="flex:1">${esc(p.name)}</span><span class="muted">${IC.left.replace('<svg','<svg width="18" height="18"')}</span></button>`).join('')}
     </div>` : ''}
@@ -787,7 +804,7 @@ function viewPortal(){
   const nx = nextAppointment(p.schedule);
   const right = `<button class="btn icon sm" data-act="portalRefresh" title="تحديث">${IC.refresh}</button><button class="btn icon sm" data-act="portalOut" title="خروج">${IC.out}</button>`;
   return `<div class="topbar"><div class="in">
-      <div class="brand"><div class="logo">${IC.star}</div><div><b class="naskh">${esc(p.academy)}</b><small>ملف الطالب</small></div></div>${right}
+      <div class="brand"><div class="logo">${LOGO}</div><div><b class="naskh">${esc(p.academy)}</b><small>ملف الطالب</small></div></div>${right}
     </div></div>
     <div class="wrap nobar">
       <div class="hero">
@@ -797,6 +814,7 @@ function viewPortal(){
         <div class="juz"><span>المحفوظ: ${esc(juzLabel(p.juz))}</span><span>من 30 جزءاً</span></div>
       </div>
       ${ackBlock(p)}
+      ${(p.makeups||[]).filter(m => m.date >= isoLocal()).map(m => `<div class="mkcard">${IC.clock}<div><b>حصة تعويضية: ${esc(m.date === isoLocal() ? 'اليوم' : DAYS[parseISO(m.date).getDay()])} ${esc(fmtDate(m.date, false))}</b><div class="small">الساعة ${esc(fmtTime(m.time))}${m.fromDate ? ' — عوضاً عن حصة ' + esc(fmtDate(m.fromDate)) : ''}</div></div></div>`).join('')}
       ${nx ? `<div class="next">${IC.clock}<div><b>موعد التسميع القادم: ${esc(nx.when)}</b><div class="small">${esc(DAYS[nx.day])} — الساعة ${esc(fmtTime(nx.time))}</div></div></div>` : ''}
       <div class="grid2">
         <div class="card"><h3>${IC.book.replace('<svg','<svg width="18" height="18"')} المطلوب تسميعه (الحفظ)</h3><div class="big-text">${esc(p.hifzNow || '—')}</div></div>
@@ -837,6 +855,7 @@ function sessionsList(list, tools, sid){
     let body;
     if(x.att === 'absent') body = '<span class="pill no">غاب</span>';
     else if(x.att === 'excused') body = '<span class="pill ex">اعتذر</span>';
+    else if(x.att === 'tabsent') body = '<span class="pill gold">غياب المعلم</span>' + (x.makeup ? `<div class="small" style="color:var(--red);font-weight:700;margin-top:4px">حصة تعويضية: ${esc(fmtDate(x.makeup.date))} · ${esc(fmtTime(x.makeup.time))}</div>` : '');
     else body = `${x.hifz ? `<div class="ln"><b>الحفظ:</b> ${esc(x.hifz)} ${x.hifzGrade ? `<span class="pill ${gradeClass(x.hifzGrade)}">${esc(x.hifzGrade)}</span>` : ''}</div>` : ''}
       ${x.mur ? `<div class="ln"><b>المراجعة:</b> ${esc(x.mur)} ${x.murGrade ? `<span class="pill ${gradeClass(x.murGrade)}">${esc(x.murGrade)}</span>` : ''}</div>` : ''}
       ${!x.hifz && !x.mur ? '<span class="pill ok">حضر</span>' : ''}`;
@@ -871,7 +890,7 @@ function viewTeacherLogin(){
         <button class="btn pri block" ${S.busy ? 'disabled' : ''}>${S.busy ? 'جارٍ الدخول…' : 'دخول'}</button></form>` : ''}`;
   }).join('');
   return `<div class="login"><div class="box">
-    <div class="head"><div class="logo">${IC.star}</div><h1 class="naskh">دخول المحفّظين</h1><p>${esc(LS.get('portal_academy', DEFAULT_SETTINGS.academy))}</p></div>
+    <div class="head"><div class="logo">${LOGO}</div><h1 class="naskh">دخول المحفّظين</h1><p>${esc(LS.get('portal_academy', DEFAULT_SETTINGS.academy))}</p></div>
     <div class="card">
       <h3>اختر اسمك</h3>
       ${Store.mode === 'demo' ? '<div class="hint">وضع تجريبي: كلمة مرور «محفّظ تجريبي» هي <b dir="ltr">123456</b></div>' : ''}
@@ -928,14 +947,28 @@ function viewTeacher(){
     <nav class="tabs"><div class="in">${tab('today','جدول اليوم',IC.today)}${tab('students','الطلبة',IC.users)}${tab('settings','الإعدادات',IC.gear)}</div></nav>`;
 }
 
+function makeupsOn(s, dateISO){ return (s.makeups||[]).filter(m => m.date === dateISO); }
+function hasRegular(s, day){ return (s.schedule||[]).some(x => x.day === day); }
+function rowSession(s, dateISO, mk){
+  const ss = sortedSessions(s).filter(x => x.date === dateISO);
+  if(mk) return ss.find(x => x.mk === mk.id) || (!hasRegular(s, parseISO(dateISO).getDay()) ? ss.find(x => !x.mk && (x.ts||0) >= (mk.created||0)) : null) || null;
+  return ss.find(x => !x.mk) || null;
+}
 function studentsOn(dateISO){
   const day = parseISO(dateISO).getDay();
   const rows = [];
-  S.students.forEach(s => (s.schedule||[]).forEach(x => { if(x.day === day) rows.push({s, time:x.time}); }));
+  S.students.forEach(s => {
+    (s.schedule||[]).forEach(x => { if(x.day === day) rows.push({s, time:x.time, mk:null}); });
+    makeupsOn(s, dateISO).forEach(m => rows.push({s, time:m.time, mk:m}));
+  });
   rows.sort((a,b) => String(a.time).localeCompare(String(b.time)) || a.s.name.localeCompare(b.s.name, 'ar'));
   return rows;
 }
 function sessionOn(s, dateISO){ return sortedSessions(s).find(x => x.date === dateISO) || null; }
+function upcomingMakeups(s){
+  const t = isoLocal();
+  return (s.makeups||[]).filter(m => m.date >= t && !rowSession(s, m.date, m)).sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
+}
 
 function viewToday(){
   const date = S.date, today = isoLocal();
@@ -946,19 +979,22 @@ function viewToday(){
   const rows = studentsOn(date);
   const scheduledIds = new Set(rows.map(r => r.s.id));
   const extra = S.students.filter(s => !scheduledIds.has(s.id) && sessionOn(s, date));
-  const done = rows.filter(r => sessionOn(r.s, date)).length;
+  const pending = rows.filter(r => !rowSession(r.s, date, r.mk));
+  const doneRows = rows.filter(r => rowSession(r.s, date, r.mk));
+  const done = doneRows.length;
 
-  const slot = (s, time) => {
-    const se = sessionOn(s, date);
+  const slot = (s, time, mk, isExtra) => {
+    const se = isExtra ? sessionOn(s, date) : rowSession(s, date, mk);
     let st;
-    if(!se) st = `<button class="btn soft sm" data-act="addSession" data-id="${esc(s.id)}">${IC.plus}تسجيل</button>`;
+    if(!se) st = `<button class="btn soft sm" data-act="addSession" data-id="${esc(s.id)}" data-mk="${mk ? esc(mk.id) : ''}">${IC.plus}تسجيل</button>`;
+    else if(se.att === 'tabsent') st = `<button class="pill gold" data-act="editSession" data-id="${esc(s.id)}" data-sid="${esc(se.id)}">غياب المعلم</button>`;
     else if(se.att === 'absent') st = `<button class="pill no" data-act="editSession" data-id="${esc(s.id)}" data-sid="${esc(se.id)}">غاب</button>`;
     else if(se.att === 'excused') st = `<button class="pill ex" data-act="editSession" data-id="${esc(s.id)}" data-sid="${esc(se.id)}">اعتذر</button>`;
     else st = `<button class="pill ${gradeClass(se.hifzGrade)}" data-act="editSession" data-id="${esc(s.id)}" data-sid="${esc(se.id)}">✓ ${esc(se.hifzGrade || 'حضر')}</button>`;
     const [hh, mm] = String(time||'').split(':');
     return `<div class="slot">
       <div class="time">${time ? esc(fmtTime(time).replace(/ [صم]$/, '')) + `<small>${Number(hh) < 12 ? 'صباحاً' : 'مساءً'}</small>` : '—'}</div>
-      <div class="info"><a data-act="openStudent" data-id="${esc(s.id)}">${esc(s.name)}</a><small>${esc(s.hifzNow ? 'الحفظ: ' + s.hifzNow : (s.murajaa ? 'المراجعة: ' + s.murajaa : 'لم يحدد المقرر'))}</small></div>
+      <div class="info"><a data-act="openStudent" data-id="${esc(s.id)}">${esc(s.name)}</a>${mk ? `<small class="mk">حصة تعويضية${mk.fromDate ? ' (عن ' + esc(DAYS[parseISO(mk.fromDate).getDay()] + ' ' + fmtShort(mk.fromDate)) + ')' : ''}</small>` : ''}<small>${esc(s.hifzNow ? 'الحفظ: ' + s.hifzNow : (s.murajaa ? 'المراجعة: ' + s.murajaa : 'لم يحدد المقرر'))}</small></div>
       ${st}</div>`;
   };
 
@@ -976,17 +1012,19 @@ function viewToday(){
       <button class="btn wa" style="flex:1" data-act="waDay" ${rows.length ? '' : 'disabled'}>${IC.wa}واتساب</button>
     </div>
     <div class="card">
-      <div class="row between" style="margin-bottom:4px"><h3 style="margin:0">التسميع في هذا اليوم</h3><span class="muted small">${rows.length ? `${done} من ${rows.length} مسجّل` : ''}</span></div>
-      ${rows.length ? rows.map(r => slot(r.s, r.time)).join('') :
-        `<div class="empty">${IC.today}<div>لا يوجد طلبة لديهم تسميع يوم ${esc(DAYS[d.getDay()])}</div>${S.students.length ? '' : '<div style="margin-top:10px"><button class="btn pri" data-act="newStudent">' + IC.plus + 'أضف أول طالب</button></div>'}</div>`}
+      <div class="row between" style="margin-bottom:4px"><h3 style="margin:0">في انتظار التسميع</h3><span class="muted small">${rows.length ? `${done} من ${rows.length} مسجّل` : ''}</span></div>
+      ${!rows.length ? `<div class="empty">${IC.today}<div>لا يوجد طلبة لديهم تسميع يوم ${esc(DAYS[d.getDay()])}</div>${S.students.length ? '' : '<div style="margin-top:10px"><button class="btn pri" data-act="newStudent">' + IC.plus + 'أضف أول طالب</button></div>'}</div>`
+        : (pending.length ? pending.map(r => slot(r.s, r.time, r.mk)).join('') : `<div class="empty" style="padding:18px 6px;color:var(--green-d)">${IC.check}<div><b>تم تسجيل جميع الطلبة لهذا اليوم</b></div></div>`)}
+      ${pending.length && date <= today ? `<div style="text-align:center;border-top:1px solid var(--line);padding-top:6px"><button class="linkbtn" style="color:#7a5c17" data-act="bulkMakeup">غياب المعلم؟ تعويض الحصص المتبقية</button></div>` : ''}
     </div>
-    ${extra.length ? `<div class="card"><h3>تسميع خارج الجدول</h3>${extra.map(s => slot(s, '')).join('')}</div>` : ''}
+    ${doneRows.length ? `<details class="donebox"><summary><span>تم تسجيلهم (${doneRows.length})</span><span class="small">عرض</span></summary><div class="inner">${doneRows.map(r => slot(r.s, r.time, r.mk)).join('')}</div></details>` : ''}
+    ${extra.length ? `<div class="card"><h3>تسميع خارج الجدول</h3>${extra.map(s => slot(s, '', null, true)).join('')}</div>` : ''}
     ${S.students.length ? `<div style="text-align:center"><button class="linkbtn" data-act="pickExtra">+ تسجيل تسميع لطالب خارج الجدول</button></div>` : ''}`;
 }
 
 function dayText(){
   const rows = studentsOn(S.date);
-  const lines = rows.map(r => `⏰ ${fmtTime(r.time)} — ${r.s.name}`);
+  const lines = rows.map(r => `⏰ ${fmtTime(r.time)} — ${r.s.name}${r.mk ? ' (حصة تعويضية)' : ''}`);
   return `🕌 ${S.settings.academy}\n📖 جدول التسميع — يوم ${fmtDate(S.date)}\n\n${lines.join('\n')}\n\n${S.settings.teacher ? 'المحفّظ: ' + S.settings.teacher + '\n' : ''}نسأل الله لكم التوفيق والسداد 🤲`;
 }
 
@@ -1024,6 +1062,7 @@ function viewStudentFile(s){
       <div class="juz"><span>المحفوظ: ${esc(juzLabel(s.juz))}</span><span>${esc(schedSummary(s.schedule))}</span></div>
     </div>
     ${lastAckFor(s.id) ? `<div style="margin:-2px 0 12px">${seenBadge(s)}</div>` : ''}
+    ${upcomingMakeups(s).map(m => `<div class="mkcard">${IC.clock}<div><b>حصة تعويضية: ${esc(fmtDate(m.date))}</b><div class="small">الساعة ${esc(fmtTime(m.time))}${m.fromDate ? ' — عوضاً عن ' + esc(fmtDate(m.fromDate)) : ''}</div></div></div>`).join('')}
     <div class="actions">
       <button class="btn pri" data-act="addSession" data-id="${esc(s.id)}" data-today="1">${IC.mic}تسجيل تسميع</button>
       <button class="btn soft" data-act="addExam" data-id="${esc(s.id)}">${IC.exam}تسجيل امتحان</button>
@@ -1072,6 +1111,11 @@ function viewSettings(){
     ${S.me && S.me.admin ? `<div class="card"><h3>المحفّظون المسجّلون</h3>
       <p class="muted small" style="margin-top:0">أنت مسؤول التطبيق، ويمكنك حذف أي محفّظ. يضيف المحفّظ نفسه من شاشة «دخول المحفّظين».</p>
       <div id="tlist">${(S.teachers||[]).length ? S.teachers.map(t => `<div class="row between" style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(t.name)}${t.id === S.me.id ? ' <span class="muted small">(أنت)</span>' : ''}</b>${t.id !== S.me.id ? `<button class="btn danger sm" data-act="delTeacher" data-id="${esc(t.id)}">حذف</button>` : ''}</div>`).join('') : '<button class="btn sm" data-act="loadTeachers">عرض القائمة</button>'}</div></div>` : ''}
+    <div class="card">
+      <h3>أيقونة التطبيق</h3>
+      <p class="muted small" style="margin-top:0">أيقونة «مالك» بخط الرقعة، تُنزَّل وتُرفع على GitHub.</p>
+      <button class="btn" data-act="iconGen">عرض وتنزيل الأيقونة</button>
+    </div>
     <div class="card">
       <h3>إشعارات الاطلاع</h3>
       <p class="muted small" style="margin-top:0">عندما يضغط ولي الأمر «شاهده ولي الأمر» يظهر لك إشعار وعدد على أيقونة الجرس.</p>
@@ -1147,21 +1191,31 @@ function studentForm(s){
         publicNote: val(f,'publicNote'), privateNote: val(f,'privateNote'), schedule,
         sessions: s.sessions || [], exams: s.exams || [], createdAt: s.createdAt || Date.now()};
       save(next);
-      if(isNew){ S.openId = next.id; toast('تمت إضافة الطالب ✓'); } else toast('تم الحفظ ✓');
+      if(isNew){ S.openId = next.id; toast('تمت إضافة الطالب ✓'); } else { toast('تم الحفظ ✓'); setTimeout(() => notifyParent(next, `السلام عليكم ورحمة الله\nتم تحديث ملف الطالب ${next.name}.\n📖 المطلوب تسميعه: ${next.hifzNow || '—'}\n🔁 المراجعة: ${next.murajaa || '—'}`), 300); }
       return true;
     }
   });
 }
 
-function sessionForm(s, se, dateISO){
+function sessionForm(s, se, dateISO, mkIn){
   const isNew = !se;
+  const mkId = (se && se.mk) || (mkIn && mkIn.id) || '';
   se = se || {date: dateISO || isoLocal(), att:'present', hifz: s.hifzNow || '', hifzGrade:'', mur: s.murajaa || '', murGrade:'', note:''};
   const att = (v, l) => `<label><input type="radio" name="att" value="${v}" ${se.att === v ? 'checked' : ''}><span>${l}</span></label>`;
   openModal({
     title: (isNew ? 'تسجيل تسميع — ' : 'تعديل تسميع — ') + firstNameDisplay(s.name),
     body: `
       <label class="f"><span>التاريخ</span><input class="in-f" type="date" name="date" value="${esc(se.date)}"></label>
-      <div class="f" style="margin-bottom:14px"><div class="seg">${att('present','حضر')}${att('absent','غاب')}${att('excused','اعتذر')}</div></div>
+      ${mkId ? '<p class="mk" style="margin:-4px 0 10px">حصة تعويضية</p>' : ''}
+      <div class="f" style="margin-bottom:14px"><div class="seg four">${att('present','حضر')}${att('absent','غاب')}${att('excused','اعتذر')}${att('tabsent','غياب المعلم')}</div></div>
+      <div id="tabsentFields" class="card" style="background:var(--gold-l);box-shadow:none;border-color:#ead9ab">
+        <label class="row" style="gap:10px;margin-bottom:10px;font-weight:800;cursor:pointer"><input type="checkbox" name="mkOn" ${(() => { const old = se.id && (s.makeups||[]).find(m => m.sid === se.id); return (!se.id || old || se.att !== 'tabsent') ? 'checked' : ''; })()} style="width:20px;height:20px">تحديد حصة تعويضية</label>
+        <div class="grid2" id="mkWhen">
+          <label class="f" style="margin:0"><span>تاريخ التعويض</span><input class="in-f" type="date" name="mkDate" value="${esc((() => { const old = se.id && (s.makeups||[]).find(m => m.sid === se.id); return old ? old.date : addDays(se.date || isoLocal(), 1); })())}"></label>
+          <label class="f" style="margin:0"><span>الوقت</span><input class="in-f" type="time" name="mkTime" value="${esc((() => { const old = se.id && (s.makeups||[]).find(m => m.sid === se.id); if(old) return old.time; const dd = parseISO(se.date || isoLocal()).getDay(); const x = (s.schedule||[]).find(y => y.day === dd) || (s.schedule||[])[0]; return x ? x.time : '16:00'; })())}"></label>
+        </div>
+        <p class="small muted" style="margin:8px 0 0">يظهر الطالب في جدول ذلك اليوم مكتوباً تحته «حصة تعويضية».</p>
+      </div>
       <div id="presentFields">
         <label class="f"><span>الحفظ الذي سمّعه</span><textarea class="in-f" name="hifz" rows="2">${esc(se.hifz)}</textarea></label>${qpick('hifz')}
         <label class="f"><span>تقدير الحفظ</span>${gradeSelect('hifzGrade', se.hifzGrade)}</label>
@@ -1175,20 +1229,64 @@ function sessionForm(s, se, dateISO){
       </div>
       <label class="f"><span>ملاحظة <span class="muted">(تظهر لولي الأمر)</span></span><textarea class="in-f" name="note" rows="2">${esc(se.note)}</textarea></label>`,
     onMount: (f) => {
-      const upd = () => { const v = (f.querySelector('input[name=att]:checked')||{}).value; $('#presentFields').classList.toggle('hide', v !== 'present'); };
-      f.querySelectorAll('input[name=att]').forEach(r => r.addEventListener('change', upd)); upd();
+      const upd = () => { const v = (f.querySelector('input[name=att]:checked')||{}).value; $('#presentFields').classList.toggle('hide', v !== 'present'); $('#tabsentFields').classList.toggle('hide', v !== 'tabsent'); $('#mkWhen').classList.toggle('hide', !f.elements.mkOn.checked); };
+      f.querySelectorAll('input[name=att]').forEach(r => r.addEventListener('change', upd)); f.elements.mkOn.addEventListener('change', upd); upd();
     },
     onSubmit: (f) => {
       const a = (f.querySelector('input[name=att]:checked')||{}).value || 'present';
       const rec = {id: se.id || uid(), ts: se.ts || Date.now(), date: val(f,'date') || isoLocal(), att: a,
         hifz: a === 'present' ? val(f,'hifz') : '', hifzGrade: a === 'present' ? val(f,'hifzGrade') : '',
         mur: a === 'present' ? val(f,'mur') : '', murGrade: a === 'present' ? val(f,'murGrade') : '', note: val(f,'note')};
+      if(mkId) rec.mk = mkId;
       const cur = student(s.id) || s;
+      let makeups = (cur.makeups||[]).filter(m => m.sid !== rec.id && m.date >= addDays(isoLocal(), -60));
+      if(a === 'tabsent' && f.elements.mkOn.checked){
+        const md = val(f,'mkDate'), mt = val(f,'mkTime') || '16:00';
+        if(!md){ toast('اختر تاريخ الحصة التعويضية'); return false; }
+        rec.makeup = {date: md, time: mt};
+        makeups.push({id: uid(), created: Date.now(), sid: rec.id, date: md, time: mt, fromDate: rec.date});
+      }
       let sessions = (cur.sessions||[]).filter(x => x.id !== rec.id); sessions.push(rec);
       sessions = sortedSessions({sessions}).slice(0, MAX_SESSIONS);
-      const next = {...cur, sessions};
+      const next = {...cur, sessions, makeups};
       if(a === 'present'){ const nh = val(f,'nextHifz'), nm = val(f,'nextMur'); if(nh) next.hifzNow = nh; if(nm) next.murajaa = nm; }
-      save(next); toast('تم التسجيل ✓'); return true;
+      save(next); setTimeout(() => notifyParent(next, sessionMsg(next, rec)), 300); toast(a === 'tabsent' && rec.makeup ? 'تم — حصة تعويضية ' + fmtDate(rec.makeup.date) : 'تم التسجيل ✓'); return true;
+    }
+  });
+}
+
+function bulkMakeupForm(){
+  const date = S.date;
+  const pending = studentsOn(date).filter(r => !rowSession(r.s, date, r.mk));
+  if(!pending.length) return;
+  openModal({
+    title: 'غياب المعلم — حصص تعويضية', submit: 'تأكيد',
+    body: `<p class="muted small" style="margin-top:0">يُسجَّل «غياب المعلم» لحصص يوم ${esc(fmtDate(date))} المتبقية، ويظهر الطلبة في جدول يوم التعويض مكتوباً تحتهم «حصة تعويضية».</p>
+      <label class="f"><span>تاريخ التعويض</span><input class="in-f" type="date" name="mkDate" value="${addDays(date, 1)}"></label>
+      <label class="f"><span>الوقت <span class="muted">(اتركه فارغاً ليبقى وقت كل طالب كما هو)</span></span><input class="in-f" type="time" name="mkTime"></label>
+      <div class="f"><span style="display:block;font-size:14px;font-weight:700;margin-bottom:6px">الطلبة</span>
+        ${pending.map((r, i) => `<label class="row" style="gap:10px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer"><input type="checkbox" name="bm" value="${i}" checked style="width:20px;height:20px"><span style="flex:1"><b>${esc(r.s.name)}</b> <span class="muted small">${esc(fmtTime(r.time))}</span></span></label>`).join('')}
+      </div>`,
+    onSubmit: async (f) => {
+      const md = val(f,'mkDate'), mt = val(f,'mkTime');
+      if(!md){ toast('اختر تاريخ التعويض'); return false; }
+      const picked = [...f.querySelectorAll('input[name=bm]:checked')].map(x => pending[+x.value]);
+      if(!picked.length){ toast('اختر طالباً واحداً على الأقل'); return false; }
+      const byStu = {};
+      picked.forEach(r => { (byStu[r.s.id] = byStu[r.s.id] || []).push(r); });
+      for(const sid of Object.keys(byStu)){
+        const cur = student(sid); if(!cur) continue;
+        const sessions = (cur.sessions||[]).slice(), makeups = (cur.makeups||[]).filter(m => m.date >= addDays(isoLocal(), -60));
+        for(const r of byStu[sid]){
+          const time = mt || r.time || '16:00';
+          const rec = {id: uid(), ts: Date.now(), date, att: 'tabsent', hifz: '', hifzGrade: '', mur: '', murGrade: '', note: '', makeup: {date: md, time}};
+          if(r.mk) rec.mk = r.mk.id;
+          sessions.push(rec); makeups.push({id: uid(), created: Date.now(), sid: rec.id, date: md, time, fromDate: date});
+        }
+        await save({...cur, sessions: sortedSessions({sessions}).slice(0, MAX_SESSIONS), makeups});
+      }
+      toast('تم تحديد ' + picked.length + ' حصة تعويضية يوم ' + fmtDate(md) + ' ✓');
+      return true;
     }
   });
 }
@@ -1212,7 +1310,7 @@ function examForm(s, ex){
       const rec = {id: ex.id || uid(), ts: ex.ts || Date.now(), date: val(f,'date') || isoLocal(), title, range: val(f,'range'), grade: val(f,'grade'), score: val(f,'score'), note: val(f,'note')};
       const cur = student(s.id) || s;
       const exams = (cur.exams||[]).filter(x => x.id !== rec.id); exams.push(rec);
-      save({...cur, exams}); toast('تم حفظ الامتحان ✓'); return true;
+      save({...cur, exams}); toast('تم حفظ الامتحان ✓'); setTimeout(() => notifyParent(cur, `السلام عليكم ورحمة الله\nنتيجة امتحان الطالب ${cur.name}:\n📝 ${rec.title}${rec.range ? ' — ' + rec.range : ''}\n📅 ${fmtDate(rec.date)}${rec.grade ? '\n🏅 التقدير: ' + rec.grade : ''}${rec.score ? '\n🔢 الدرجة: ' + rec.score : ''}`), 300); return true;
     }
   });
 }
@@ -1311,6 +1409,48 @@ function setupForm(){
   });
 }
 
+function notifyParent(s, text){
+  const phone = s.parentPhone || s.studentPhone; if(!phone) return;
+  const old = document.querySelector('.notifybar'); if(old) old.remove();
+  const bar = document.createElement('div'); bar.className = 'notifybar';
+  bar.innerHTML = `<div class="t">إبلاغ ولي الأمر بالتحديث؟</div><button class="btn wa sm" type="button">${IC.wa}إرسال</button><button class="icbtn" type="button">${IC.x}</button>`;
+  bar.children[1].onclick = () => { openWa(text + (appLink() ? '\n\nلمتابعة الملف: ' + appLink() : ''), phone); bar.remove(); };
+  bar.children[2].onclick = () => bar.remove();
+  document.body.appendChild(bar);
+  clearTimeout(notifyParent._t); notifyParent._t = setTimeout(() => bar.remove(), 12000);
+}
+function sessionMsg(s, rec){
+  const n = s.name;
+  if(rec.att === 'tabsent') return `السلام عليكم ورحمة الله\nنعتذر، لم تُعقد حصة الطالب ${n} يوم ${fmtDate(rec.date)} بسبب غياب المحفّظ.` + (rec.makeup ? `\nالحصة التعويضية: ${fmtDate(rec.makeup.date)} الساعة ${fmtTime(rec.makeup.time)}.` : '');
+  if(rec.att === 'absent') return `السلام عليكم ورحمة الله\nنحيطكم علماً بغياب الطالب ${n} عن حصة التسميع يوم ${fmtDate(rec.date)}.`;
+  if(rec.att === 'excused') return `السلام عليكم ورحمة الله\nتم تسجيل اعتذار الطالب ${n} عن حصة يوم ${fmtDate(rec.date)}.`;
+  return [`السلام عليكم ورحمة الله`, `تم تسجيل تسميع الطالب ${n} يوم ${fmtDate(rec.date)}:`,
+    rec.hifz ? `📖 الحفظ: ${rec.hifz}${rec.hifzGrade ? ' (' + rec.hifzGrade + ')' : ''}` : '',
+    rec.mur ? `🔁 المراجعة: ${rec.mur}${rec.murGrade ? ' (' + rec.murGrade + ')' : ''}` : '',
+    rec.note ? `💬 ${rec.note}` : ''].filter(Boolean).join('\n');
+}
+async function drawIcon(size){
+  try{ await document.fonts.load('700 100px "Aref Ruqaa"'); }catch(e){}
+  const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, size, size); g.addColorStop(0, '#2a7d52'); g.addColorStop(1, '#14502f');
+  x.fillStyle = g; x.fillRect(0, 0, size, size);
+  x.strokeStyle = 'rgba(233,208,143,.55)'; x.lineWidth = size * 0.012;
+  x.beginPath(); x.arc(size/2, size/2, size * 0.36, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = 'rtl';
+  x.font = `700 ${Math.round(size * 0.27)}px "Aref Ruqaa", serif`;
+  x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = size * 0.02; x.shadowOffsetY = size * 0.01;
+  x.fillText('مالك', size/2, size * 0.47);
+  return c;
+}
+function iconModal(){
+  openModal({title: 'أيقونة التطبيق', submit: 'تم',
+    body: `<div style="text-align:center"><div id="iconPrev" style="display:inline-block;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);width:150px;height:150px;background:#eee"></div>
+      <p class="muted small">نزّل الملفين، ثم ارفعهما على GitHub بنفس الأسماء بدل القديمة.</p>
+      <div class="row" style="justify-content:center"><button type="button" class="btn pri" data-act="dlIcon" data-size="512">تنزيل icon-512.png</button><button type="button" class="btn" data-act="dlIcon" data-size="192">تنزيل icon-192.png</button></div></div>`,
+    onMount: async () => { const c = await drawIcon(300); c.style.width = c.style.height = '150px'; const b = $('#iconPrev'); if(b){ b.innerHTML = ''; b.appendChild(c); } },
+    onSubmit: () => true});
+}
+
 /* ---------------- نصوص الواتساب ---------------- */
 function reportText(s){
   const last = lastRecited(s), exam = sortedExams(s)[0], link = appLink();
@@ -1366,9 +1506,17 @@ document.addEventListener('click', async (e) => {
     case 'closeStudent': S.openId = null; render(); break;
     case 'newStudent': studentForm(null); break;
     case 'editStudent': studentForm(student(id)); break;
-    case 'addSession': { const s = student(id); if(!s) break; const dt = el.dataset.today ? isoLocal() : S.date; const ex = sessionOn(s, dt); sessionForm(s, ex, dt); break; }
+    case 'addSession': {
+      const s = student(id); if(!s) break;
+      const dt = el.dataset.today ? isoLocal() : S.date;
+      let mk = el.dataset.mk ? (s.makeups||[]).find(m => m.id === el.dataset.mk) : null;
+      if(!mk && el.dataset.today && !hasRegular(s, parseISO(dt).getDay())) mk = makeupsOn(s, dt).find(m => !rowSession(s, dt, m)) || null;
+      sessionForm(s, el.dataset.today ? sessionOn(s, dt) : rowSession(s, dt, mk), dt, mk); break; }
+    case 'bulkMakeup': bulkMakeupForm(); break;
+    case 'iconGen': iconModal(); break;
+    case 'dlIcon': { const n = +el.dataset.size; const c = await drawIcon(n); const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'icon-' + n + '.png'; document.body.appendChild(a); a.click(); a.remove(); break; }
     case 'editSession': { const s = student(id); if(!s) break; sessionForm(s, (s.sessions||[]).find(x => x.id === el.dataset.sid)); break; }
-    case 'delSession': { const s = student(id); if(!s || !confirm('حذف هذا التسميع؟')) break; save({...s, sessions:(s.sessions||[]).filter(x => x.id !== el.dataset.sid)}); toast('تم الحذف'); break; }
+    case 'delSession': { const s = student(id); if(!s || !confirm('حذف هذا التسميع؟')) break; save({...s, sessions:(s.sessions||[]).filter(x => x.id !== el.dataset.sid), makeups:(s.makeups||[]).filter(m => m.sid !== el.dataset.sid)}); toast('تم الحذف'); break; }
     case 'addExam': { const s = student(id); if(s) examForm(s); break; }
     case 'editExam': { const s = student(id); if(!s) break; examForm(s, (s.exams||[]).find(x => x.id === el.dataset.eid)); break; }
     case 'delExam': { const s = student(id); if(!s || !confirm('حذف هذا الامتحان؟')) break; save({...s, exams:(s.exams||[]).filter(x => x.id !== el.dataset.eid)}); toast('تم الحذف'); break; }
