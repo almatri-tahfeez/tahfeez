@@ -86,7 +86,8 @@ label.f>small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
 .in-f{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;font-size:16px;outline:none;min-height:46px}
 .in-f:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(31,107,69,.12)}
 textarea.in-f{min-height:70px;resize:vertical}
-input[type=tel].in-f,input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:right}
+input[type=tel].in-f{direction:ltr;text-align:right}
+input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unicode-bidi:isolate;-webkit-appearance:none;appearance:none;display:block}
 .seg{display:flex;background:var(--green-ll);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
 .seg label{flex:1;text-align:center;cursor:pointer}
 .seg input{display:none}
@@ -460,7 +461,7 @@ function schedSummary(arr){
 }
 function sortedSessions(s){ return (s.sessions||[]).slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || (b.ts||0) - (a.ts||0)); }
 function sortedExams(s){ return (s.exams||[]).slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || (b.ts||0) - (a.ts||0)); }
-function lastRecited(s){ return sortedSessions(s).find(x => x.att === 'present') || null; }
+function lastRecited(s){ return sortedSessions(s).find(x => x.att === 'present' && x.kind !== 'exam') || null; }
 function gradeClass(g){ return g === 'يُعاد' ? 'no' : (g === 'مقبول' ? 'ex' : 'ok'); }
 function nextAppointment(schedule){
   const now = new Date(); const hm = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
@@ -519,11 +520,12 @@ async function computeKeys(s){
 function buildPortal(s, st, role){
   return clean({
     sid: s.id, tid: s.tid || '', role: role || 'parent',
+    nextType: s.nextType || 'tasmee',
     name: s.name || '', riwaya: s.riwaya || '', group: s.group || '',
     schedule: sortSched(s.schedule), hifzNow: s.hifzNow || '', murajaa: s.murajaa || '',
     juz: Number(s.juz) || 0, publicNote: s.publicNote || '',
     makeups: upcomingMakeups(s).slice(0, 5).map(m => ({date: m.date, time: m.time, fromDate: m.fromDate || ''})),
-    sessions: sortedSessions(s).slice(0, 200).map(x => ({date: x.date, ts: x.ts || 0, att: x.att, hifz: x.hifz || '', hifzGrade: x.hifzGrade || '', mur: x.mur || '', murGrade: x.murGrade || '', note: x.note || '', makeup: x.makeup || null})),
+    sessions: sortedSessions(s).slice(0, 200).map(x => ({date: x.date, ts: x.ts || 0, att: x.att, kind: x.kind || '', score: x.score || '', hifz: x.hifz || '', hifzGrade: x.hifzGrade || '', mur: x.mur || '', murGrade: x.murGrade || '', note: x.note || '', makeup: x.makeup || null})),
     hizbs: s.hizbs || {}, exams: sortedExams(s).slice(0, 20),
     academy: st.academy || DEFAULT_SETTINGS.academy, teacher: st.teacher || '', updatedAt: Date.now()
   });
@@ -865,7 +867,7 @@ function nextLesson(p){
 function viewPortal(){
   const p = S.portal;
   if(!p) return '<div class="loader"><div><div class="spin"></div>جاري فتح الملف…</div></div>';
-  const last = (p.sessions||[]).find(x => x.att === 'present');
+  const last = (p.sessions||[]).find(x => x.att === 'present' && x.kind !== 'exam');
   const exam = (p.exams||[])[0];
   const nl = nextLesson(p);
   const st = studentStats(p);
@@ -888,14 +890,14 @@ function viewPortal(){
           ${nl ? `<span class="pill ${nl.mk ? 'no' : 'ok'}">${esc(whenLabel(nl.date))} · ${esc(fmtTime(nl.time))}</span>` : '<span class="muted small">لا يوجد موعد محدد</span>'}
         </div>
         ${nl && nl.mk ? `<div class="mk" style="margin:-4px 0 10px">حصة تعويضية${nl.fromDate ? ' عن حصة ' + esc(fmtDate(nl.fromDate)) : ''}</div>` : ''}
-        <div class="now">
-          <div><div class="k">المطلوب تسميعه</div><div class="v">${esc(p.hifzNow || '—')}</div></div>
-          <div><div class="k">المراجعة</div><div class="v">${esc(p.murajaa || '—')}</div></div>
+        <div class="${p.murajaa ? 'now' : ''}">
+          <div><div class="k">المطلوب: <span class="pill ${p.nextType === 'exam' ? 'gold' : 'ok'}" style="padding:1px 8px;font-size:12px">${nextKindLabel(p)}</span></div><div class="v">${esc(p.hifzNow || '—')}</div></div>
+          ${p.murajaa ? `<div><div class="k">المراجعة</div><div class="v">${esc(p.murajaa)}</div></div>` : ''}
         </div>
         <div class="lastline"><span class="muted" style="font-weight:700">آخر تسميع:</span>
           ${last ? `<span>${esc(last.hifz || last.mur || '')}</span>${last.hifzGrade ? `<span class="pill ${gradeClass(last.hifzGrade)}">${esc(last.hifzGrade)}</span>` : ''}<span class="muted small">${esc(ago(last.date))}</span>` : '<span class="muted">لا يوجد بعد</span>'}
         </div>
-        ${exam ? `<div class="lastline"><span class="muted" style="font-weight:700">آخر امتحان:</span><span>${esc(exam.title)}</span>${exam.grade ? `<span class="pill ${gradeClass(exam.grade)}">${esc(exam.grade)}</span>` : ''}${exam.score ? `<span class="pill gold">${esc(exam.score)}</span>` : ''}<span class="muted small">${esc(fmtDate(exam.date, false))}</span></div>` : ''}
+        ${exam ? `<div class="lastline"><span class="muted" style="font-weight:700">آخر امتحان:</span><span>${esc(exam.title === 'امتحان' && exam.range ? exam.range : exam.title)}</span>${exam.score ? `<span class="pill gold">${esc(exam.score)}</span>` : ''}${exam.grade ? `<span class="pill ${gradeClass(exam.grade)}">${esc(exam.grade)}</span>` : ''}<span class="muted small">${esc(fmtDate(exam.date, false))}</span></div>` : ''}
       </div>
       ${ackBlock(p)}
       ${p.publicNote ? `<div class="card"><h3>ملاحظة المحفّظ</h3><div style="white-space:pre-wrap">${esc(p.publicNote)}</div></div>` : ''}
@@ -927,7 +929,8 @@ function sessionsList(list, tools, sid){
     if(x.att === 'absent') body = '<span class="pill no">غاب</span>';
     else if(x.att === 'excused') body = '<span class="pill ex">اعتذر</span>';
     else if(x.att === 'tabsent') body = '<span class="pill gold">غياب المعلم</span>' + (x.makeup ? `<div class="small" style="color:var(--red);font-weight:700;margin-top:4px">حصة تعويضية: ${esc(fmtDate(x.makeup.date))} · ${esc(fmtTime(x.makeup.time))}</div>` : '');
-    else body = `${x.hifz ? `<div class="ln"><b>الحفظ:</b> ${esc(x.hifz)} ${x.hifzGrade ? `<span class="pill ${gradeClass(x.hifzGrade)}">${esc(x.hifzGrade)}</span>` : ''}</div>` : ''}
+    else if(x.kind === 'exam') body = `<div class="ln"><b>امتحان:</b> ${esc(x.hifz || '')} ${x.score ? `<span class="pill gold">${esc(x.score)}</span>` : ''} ${x.hifzGrade ? `<span class="pill ${gradeClass(x.hifzGrade)}">${esc(x.hifzGrade)}</span>` : ''}</div>`;
+    else body = `${x.hifz ? `<div class="ln"><b>التسميع:</b> ${esc(x.hifz)} ${x.hifzGrade ? `<span class="pill ${gradeClass(x.hifzGrade)}">${esc(x.hifzGrade)}</span>` : ''}</div>` : ''}
       ${x.mur ? `<div class="ln"><b>المراجعة:</b> ${esc(x.mur)} ${x.murGrade ? `<span class="pill ${gradeClass(x.murGrade)}">${esc(x.murGrade)}</span>` : ''}</div>` : ''}
       ${!x.hifz && !x.mur ? '<span class="pill ok">حضر</span>' : ''}`;
     if(x.note) body += `<div class="muted small">${esc(x.note)}</div>`;
@@ -1061,11 +1064,11 @@ function viewToday(){
     else if(se.att === 'tabsent') st = `<button class="pill gold" data-act="editSession" data-id="${esc(s.id)}" data-sid="${esc(se.id)}">غياب المعلم</button>`;
     else if(se.att === 'absent') st = `<button class="pill no" data-act="editSession" data-id="${esc(s.id)}" data-sid="${esc(se.id)}">غاب</button>`;
     else if(se.att === 'excused') st = `<button class="pill ex" data-act="editSession" data-id="${esc(s.id)}" data-sid="${esc(se.id)}">اعتذر</button>`;
-    else st = `<button class="pill ${gradeClass(se.hifzGrade)}" data-act="editSession" data-id="${esc(s.id)}" data-sid="${esc(se.id)}">✓ ${esc(se.hifzGrade || 'حضر')}</button>`;
+    else st = `<button class="pill ${se.kind === 'exam' ? 'gold' : gradeClass(se.hifzGrade)}" data-act="editSession" data-id="${esc(s.id)}" data-sid="${esc(se.id)}">✓ ${esc(se.kind === 'exam' ? 'امتحان ' + (se.score || '') : (se.hifzGrade || 'حضر'))}</button>`;
     const [hh, mm] = String(time||'').split(':');
     return `<div class="slot">
       <div class="time">${time ? esc(fmtTime(time).replace(/ [صم]$/, '')) + `<small>${Number(hh) < 12 ? 'صباحاً' : 'مساءً'}</small>` : '—'}</div>
-      <div class="info"><a data-act="openStudent" data-id="${esc(s.id)}">${esc(s.name)}</a>${mk ? `<small class="mk">حصة تعويضية${mk.fromDate ? ' (عن ' + esc(DAYS[parseISO(mk.fromDate).getDay()] + ' ' + fmtShort(mk.fromDate)) + ')' : ''}</small>` : ''}<small>${esc(s.hifzNow ? 'الحفظ: ' + s.hifzNow : (s.murajaa ? 'المراجعة: ' + s.murajaa : 'لم يحدد المقرر'))}</small></div>
+      <div class="info"><a data-act="openStudent" data-id="${esc(s.id)}">${esc(s.name)}</a>${mk ? `<small class="mk">حصة تعويضية${mk.fromDate ? ' (عن ' + esc(DAYS[parseISO(mk.fromDate).getDay()] + ' ' + fmtShort(mk.fromDate)) + ')' : ''}</small>` : ''}<small>${esc(s.hifzNow ? nextKindLabel(s) + ': ' + s.hifzNow : 'لم يحدد المقرر')}</small></div>
       ${st}</div>`;
   };
 
@@ -1205,14 +1208,14 @@ function viewStudentFile(s){
     body = `
       ${upcomingMakeups(s).map(m => `<div class="mkcard">${IC.clock}<div><b>حصة تعويضية: ${esc(fmtDate(m.date))}</b><div class="small">الساعة ${esc(fmtTime(m.time))}${m.fromDate ? ' — عوضاً عن ' + esc(fmtDate(m.fromDate)) : ''}</div></div></div>`).join('')}
       <div class="card">
-        <div class="now">
-          <div><div class="k">المطلوب تسميعه</div><div class="v">${esc(s.hifzNow || '—')}</div></div>
-          <div><div class="k">المراجعة</div><div class="v">${esc(s.murajaa || '—')}</div></div>
+        <div class="${s.murajaa ? 'now' : ''}">
+          <div><div class="k">الحصة القادمة: <span class="pill ${s.nextType === 'exam' ? 'gold' : 'ok'}" style="padding:1px 8px;font-size:12px">${nextKindLabel(s)}</span></div><div class="v">${esc(s.hifzNow || '—')}</div></div>
+          ${s.murajaa ? `<div><div class="k">المراجعة</div><div class="v">${esc(s.murajaa)}</div></div>` : ''}
         </div>
         <div class="lastline"><span class="muted" style="font-weight:700">آخر تسميع:</span>
           ${last ? `<span>${esc(last.hifz || last.mur || '')}</span>${last.hifzGrade ? `<span class="pill ${gradeClass(last.hifzGrade)}">${esc(last.hifzGrade)}</span>` : ''}<span class="muted small">${esc(ago(last.date))}</span>` : '<span class="muted">لم يسمّع بعد</span>'}
         </div>
-        ${exam ? `<div class="lastline"><span class="muted" style="font-weight:700">آخر امتحان:</span><span>${esc(exam.title)}</span>${exam.grade ? `<span class="pill ${gradeClass(exam.grade)}">${esc(exam.grade)}</span>` : ''}<span class="muted small">${esc(fmtDate(exam.date, false))}</span></div>` : ''}
+        ${exam ? `<div class="lastline"><span class="muted" style="font-weight:700">آخر امتحان:</span><span>${esc(exam.title === 'امتحان' && exam.range ? exam.range : exam.title)}</span>${exam.score ? `<span class="pill gold">${esc(exam.score)}</span>` : ''}${exam.grade ? `<span class="pill ${gradeClass(exam.grade)}">${esc(exam.grade)}</span>` : ''}<span class="muted small">${esc(fmtDate(exam.date, false))}</span></div>` : ''}
       </div>
       <div class="stats">
         <div><b style="color:var(--green-d)">${st.present}</b><small>حضور</small></div>
@@ -1384,8 +1387,9 @@ function studentForm(s){
         <div id="schedRows">${(s.schedule||[]).length ? sortSched(s.schedule).map(schedRow).join('') : schedRow()}</div>
         <button type="button" class="btn soft sm" data-act="addSched">${IC.plus}إضافة يوم</button>
       </div>
-      <label class="f"><span>المطلوب تسميعه الآن (الحفظ)</span><textarea class="in-f" name="hifzNow" placeholder="مثال: سورة الكهف من آية 1 إلى 20">${esc(s.hifzNow)}</textarea></label>${qpick('hifzNow')}
-      <label class="f"><span>المراجعة الحالية</span><textarea class="in-f" name="murajaa" placeholder="مثال: الجزء 15">${esc(s.murajaa)}</textarea></label>${qpick('murajaa')}
+      <div class="f" style="margin-bottom:8px"><span style="display:block;font-size:14px;font-weight:700;margin-bottom:5px">الحصة القادمة</span><div class="seg"><label><input type="radio" name="ntype" value="tasmee" ${s.nextType !== 'exam' ? 'checked' : ''}><span>تسميع</span></label><label><input type="radio" name="ntype" value="exam" ${s.nextType === 'exam' ? 'checked' : ''}><span>امتحان</span></label></div></div>
+      <label class="f"><span>المقرر القادم</span><textarea class="in-f" name="hifzNow" placeholder="مثال: سورة الكهف من آية 1 إلى 20">${esc(s.hifzNow)}</textarea></label>${qpick('hifzNow')}
+      <label class="f"><span>المراجعة الحالية <span class="muted">(اختياري)</span></span><textarea class="in-f" name="murajaa" placeholder="مثال: الجزء 15">${esc(s.murajaa)}</textarea></label>${qpick('murajaa')}
       <label class="f"><span>ملاحظة تظهر لولي الأمر <span class="muted">(اختياري)</span></span><textarea class="in-f" name="publicNote">${esc(s.publicNote)}</textarea></label>
       <label class="f"><span>ملاحظة خاصة بك <span class="muted">(لا تظهر لأحد)</span></span><textarea class="in-f" name="privateNote">${esc(s.privateNote)}</textarea></label>`,
     onSubmit: (f) => {
@@ -1395,7 +1399,7 @@ function studentForm(s){
       const sp = toEn(val(f, 'studentPhone')).replace(/[^\d+ ]/g,'').trim(), pp = toEn(val(f, 'parentPhone')).replace(/[^\d+ ]/g,'').trim();
       if((sp && !normPhone(sp)) || (pp && !normPhone(pp))){ toast('رقم الهاتف غير صحيح'); return false; }
       const next = {...s, id: s.id || uid(), name, studentPhone: sp, parentPhone: pp, riwaya: val(f,'riwaya'), group: val(f,'group'),
-        juz: Math.max(0, Math.min(30, Number(toEn(val(f,'juz'))) || 0)), hifzNow: val(f,'hifzNow'), murajaa: val(f,'murajaa'),
+        juz: Math.max(0, Math.min(30, Number(toEn(val(f,'juz'))) || 0)), hifzNow: val(f,'hifzNow'), nextType: (f.querySelector('input[name=ntype]:checked')||{}).value || 'tasmee', murajaa: val(f,'murajaa'),
         publicNote: val(f,'publicNote'), privateNote: val(f,'privateNote'), schedule,
         sessions: s.sessions || [], exams: s.exams || [], createdAt: s.createdAt || Date.now()};
       if(Object.keys(next.hizbs||{}).length) next.juz = juzFromHizbs(next);
@@ -1406,46 +1410,65 @@ function studentForm(s){
   });
 }
 
+function pctGrade(p){ p = Number(p); if(isNaN(p)) return ''; return p >= 90 ? 'ممتاز' : p >= 80 ? 'جيد جداً' : p >= 65 ? 'جيد' : p >= 50 ? 'مقبول' : 'يُعاد'; }
+function nextKindLabel(s){ return s.nextType === 'exam' ? 'امتحان' : 'تسميع'; }
 function sessionForm(s, se, dateISO, mkIn){
   const isNew = !se;
   const mkId = (se && se.mk) || (mkIn && mkIn.id) || '';
-  se = se || {date: dateISO || isoLocal(), att:'present', hifz: s.hifzNow || '', hifzGrade:'', mur: s.murajaa || '', murGrade:'', note:''};
+  const defKind = s.nextType === 'exam' ? 'exam' : 'tasmee';
+  se = se || {date: dateISO || isoLocal(), att:'present', kind: defKind, hifz: s.hifzNow || '', hifzGrade:'', score:'', note:''};
+  const kind = se.kind || 'tasmee';
   const att = (v, l) => `<label><input type="radio" name="att" value="${v}" ${se.att === v ? 'checked' : ''}><span>${l}</span></label>`;
+  const kd = (n, v, l, cur) => `<label><input type="radio" name="${n}" value="${v}" ${cur === v ? 'checked' : ''}><span>${l}</span></label>`;
+  const scoreNum = String(se.score || '').replace(/[^\d.]/g, '');
   openModal({
-    title: (isNew ? 'تسجيل تسميع — ' : 'تعديل تسميع — ') + firstNameDisplay(s.name),
+    title: (isNew ? 'تسجيل — ' : 'تعديل — ') + firstNameDisplay(s.name),
     body: `
-      <label class="f"><span>التاريخ</span><input class="in-f" type="date" name="date" value="${esc(se.date)}"></label>
+      <label class="f"><span>التاريخ</span><input class="in-f" type="date" dir="ltr" name="date" value="${esc(se.date)}"></label>
       ${mkId ? '<p class="mk" style="margin:-4px 0 10px">حصة تعويضية</p>' : ''}
       <div class="f" style="margin-bottom:14px"><div class="seg four">${att('present','حضر')}${att('absent','غاب')}${att('excused','اعتذر')}${att('tabsent','غياب المعلم')}</div></div>
       <div id="tabsentFields" class="card" style="background:var(--gold-l);box-shadow:none;border-color:#ead9ab">
         <label class="row" style="gap:10px;margin-bottom:10px;font-weight:800;cursor:pointer"><input type="checkbox" name="mkOn" ${(() => { const old = se.id && (s.makeups||[]).find(m => m.sid === se.id); return (!se.id || old || se.att !== 'tabsent') ? 'checked' : ''; })()} style="width:20px;height:20px">تحديد حصة تعويضية</label>
         <div class="grid2" id="mkWhen">
-          <label class="f" style="margin:0"><span>تاريخ التعويض</span><input class="in-f" type="date" name="mkDate" value="${esc((() => { const old = se.id && (s.makeups||[]).find(m => m.sid === se.id); return old ? old.date : addDays(se.date || isoLocal(), 1); })())}"></label>
-          <label class="f" style="margin:0"><span>الوقت</span><input class="in-f" type="time" name="mkTime" value="${esc((() => { const old = se.id && (s.makeups||[]).find(m => m.sid === se.id); if(old) return old.time; const dd = parseISO(se.date || isoLocal()).getDay(); const x = (s.schedule||[]).find(y => y.day === dd) || (s.schedule||[])[0]; return x ? x.time : '16:00'; })())}"></label>
+          <label class="f" style="margin:0"><span>تاريخ التعويض</span><input class="in-f" type="date" dir="ltr" name="mkDate" value="${esc((() => { const old = se.id && (s.makeups||[]).find(m => m.sid === se.id); return old ? old.date : addDays(se.date || isoLocal(), 1); })())}"></label>
+          <label class="f" style="margin:0"><span>الوقت</span><input class="in-f" type="time" dir="ltr" name="mkTime" value="${esc((() => { const old = se.id && (s.makeups||[]).find(m => m.sid === se.id); if(old) return old.time; const dd = parseISO(se.date || isoLocal()).getDay(); const x = (s.schedule||[]).find(y => y.day === dd) || (s.schedule||[])[0]; return x ? x.time : '16:00'; })())}"></label>
         </div>
         <p class="small muted" style="margin:8px 0 0">يظهر الطالب في جدول ذلك اليوم مكتوباً تحته «حصة تعويضية».</p>
       </div>
       <div id="presentFields">
-        <label class="f"><span>الحفظ الذي سمّعه</span><textarea class="in-f" name="hifz" rows="2">${esc(se.hifz)}</textarea></label>${qpick('hifz')}
-        <label class="f"><span>تقدير الحفظ</span>${gradeSelect('hifzGrade', se.hifzGrade)}</label>
-        <label class="f"><span>المراجعة التي سمّعها</span><textarea class="in-f" name="mur" rows="2">${esc(se.mur)}</textarea></label>${qpick('mur')}
-        <label class="f"><span>تقدير المراجعة</span>${gradeSelect('murGrade', se.murGrade)}</label>
-        ${isNew ? `<div class="card" style="background:var(--green-ll);box-shadow:none">
-          <h3 style="color:var(--green-d)">المقرر للحصة القادمة (اختياري)</h3>
-          <label class="f"><span>الحفظ الجديد المطلوب</span><textarea class="in-f" name="nextHifz" rows="2" placeholder="اتركه فارغاً إذا لم يتغير"></textarea><small>الحالي: ${esc(s.hifzNow || '—')}</small></label>${qpick('nextHifz')}
-          <label class="f" style="margin:0"><span>المراجعة الجديدة</span><textarea class="in-f" name="nextMur" rows="2" placeholder="اتركه فارغاً إذا لم يتغير"></textarea><small>الحالية: ${esc(s.murajaa || '—')}</small></label>${qpick('nextMur')}
-        </div>` : ''}
+        <div class="f" style="margin-bottom:12px"><span style="display:block;font-size:14px;font-weight:700;margin-bottom:5px">نوع الحصة</span><div class="seg">${kd('kind','tasmee','تسميع',kind)}${kd('kind','exam','امتحان',kind)}</div></div>
+        <label class="f"><span id="hifzLbl">ما سمّعه</span><textarea class="in-f" name="hifz" rows="2">${esc(se.hifz)}</textarea></label>${qpick('hifz')}
+        <label class="f" id="gradeBox"><span>التقدير</span>${gradeSelect('hifzGrade', se.hifzGrade)}</label>
+        <label class="f" id="scoreBox"><span>النسبة</span><div class="row"><input class="in-f" name="score" type="text" inputmode="decimal" dir="ltr" placeholder="مثال: 95" value="${esc(scoreNum)}" style="flex:1"><b style="font-size:20px">%</b></div><small id="scoreHint"></small></label>
+        <div class="card" style="background:var(--green-ll);box-shadow:none">
+          <h3 style="color:var(--green-d)">الحصة القادمة</h3>
+          <div class="seg" style="margin-bottom:10px">${kd('nkind','tasmee','تسميع',s.nextType === 'exam' ? 'exam' : 'tasmee')}${kd('nkind','exam','امتحان',s.nextType === 'exam' ? 'exam' : 'tasmee')}</div>
+          <label class="f" style="margin-bottom:6px"><textarea class="in-f" name="nextHifz" rows="2" placeholder="المقرر القادم — اتركه فارغاً إذا لم يتغير"></textarea><small>الحالي: ${esc(s.hifzNow ? nextKindLabel(s) + ' — ' + s.hifzNow : '—')}</small></label>${qpick('nextHifz')}
+        </div>
       </div>
       <label class="f"><span>ملاحظة <span class="muted">(تظهر لولي الأمر)</span></span><textarea class="in-f" name="note" rows="2">${esc(se.note)}</textarea></label>`,
     onMount: (f) => {
-      const upd = () => { const v = (f.querySelector('input[name=att]:checked')||{}).value; $('#presentFields').classList.toggle('hide', v !== 'present'); $('#tabsentFields').classList.toggle('hide', v !== 'tabsent'); $('#mkWhen').classList.toggle('hide', !f.elements.mkOn.checked); };
-      f.querySelectorAll('input[name=att]').forEach(r => r.addEventListener('change', upd)); f.elements.mkOn.addEventListener('change', upd); upd();
+      const upd = () => {
+        const v = (f.querySelector('input[name=att]:checked')||{}).value, k = (f.querySelector('input[name=kind]:checked')||{}).value;
+        $('#presentFields').classList.toggle('hide', v !== 'present'); $('#tabsentFields').classList.toggle('hide', v !== 'tabsent'); $('#mkWhen').classList.toggle('hide', !f.elements.mkOn.checked);
+        $('#gradeBox').classList.toggle('hide', k === 'exam'); $('#scoreBox').classList.toggle('hide', k !== 'exam');
+        $('#hifzLbl').textContent = k === 'exam' ? 'مقرر الامتحان' : 'ما سمّعه';
+        const g = pctGrade(toEn(f.elements.score.value)); $('#scoreHint').textContent = f.elements.score.value ? 'التقدير: ' + g : '';
+      };
+      f.querySelectorAll('input[name=att],input[name=kind]').forEach(r => r.addEventListener('change', upd));
+      f.elements.mkOn.addEventListener('change', upd); f.elements.score.addEventListener('input', upd); upd();
     },
     onSubmit: (f) => {
       const a = (f.querySelector('input[name=att]:checked')||{}).value || 'present';
-      const rec = {id: se.id || uid(), ts: se.ts || Date.now(), date: val(f,'date') || isoLocal(), att: a,
-        hifz: a === 'present' ? val(f,'hifz') : '', hifzGrade: a === 'present' ? val(f,'hifzGrade') : '',
-        mur: a === 'present' ? val(f,'mur') : '', murGrade: a === 'present' ? val(f,'murGrade') : '', note: val(f,'note')};
+      const k = (f.querySelector('input[name=kind]:checked')||{}).value || 'tasmee';
+      const pct = toEn(val(f,'score')).replace(/[^\d.]/g, '');
+      if(a === 'present' && k === 'exam' && pct === ''){ toast('اكتب نسبة الامتحان'); return false; }
+      if(pct !== '' && (+pct < 0 || +pct > 100)){ toast('النسبة بين 0 و 100'); return false; }
+      const rec = {id: se.id || uid(), ts: se.ts || Date.now(), date: val(f,'date') || isoLocal(), att: a, kind: a === 'present' ? k : '',
+        hifz: a === 'present' ? val(f,'hifz') : '',
+        hifzGrade: a === 'present' ? (k === 'exam' ? pctGrade(pct) : val(f,'hifzGrade')) : '',
+        score: a === 'present' && k === 'exam' ? pct + '%' : '',
+        mur: se.mur || '', murGrade: se.murGrade || '', note: val(f,'note')};
       if(mkId) rec.mk = mkId;
       const cur = student(s.id) || s;
       let makeups = (cur.makeups||[]).filter(m => m.sid !== rec.id && m.date >= addDays(isoLocal(), -60));
@@ -1455,10 +1478,20 @@ function sessionForm(s, se, dateISO, mkIn){
         rec.makeup = {date: md, time: mt};
         makeups.push({id: uid(), created: Date.now(), sid: rec.id, date: md, time: mt, fromDate: rec.date});
       }
+      // امتحان: يُحفظ أيضاً في قائمة الامتحانات
+      let exams = (cur.exams||[]).filter(x => x.id !== (se.examId || '__'));
+      if(a === 'present' && k === 'exam'){
+        rec.examId = se.examId || uid();
+        exams.push({id: rec.examId, ts: rec.ts, date: rec.date, title: 'امتحان', range: rec.hifz, grade: rec.hifzGrade, score: rec.score, note: rec.note});
+      }
       let sessions = (cur.sessions||[]).filter(x => x.id !== rec.id); sessions.push(rec);
       sessions = sortedSessions({sessions}).slice(0, MAX_SESSIONS);
-      const next = {...cur, sessions, makeups};
-      if(a === 'present'){ const nh = val(f,'nextHifz'), nm = val(f,'nextMur'); if(nh) next.hifzNow = nh; if(nm) next.murajaa = nm; }
+      const next = {...cur, sessions, makeups, exams};
+      if(a === 'present'){
+        const nh = val(f,'nextHifz'), nk = (f.querySelector('input[name=nkind]:checked')||{}).value || 'tasmee';
+        if(nh) next.hifzNow = nh;
+        next.nextType = nk;
+      }
       save(next); setTimeout(() => notifyParent(next, sessionMsg(next, rec)), 300); toast(a === 'tabsent' && rec.makeup ? 'تم — حصة تعويضية ' + fmtDate(rec.makeup.date) : 'تم التسجيل ✓'); return true;
     }
   });
@@ -1633,9 +1666,11 @@ function sessionMsg(s, rec){
   if(rec.att === 'tabsent') return `السلام عليكم ورحمة الله\nنعتذر، لم تُعقد حصة الطالب ${n} يوم ${fmtDate(rec.date)} بسبب غياب المحفّظ.` + (rec.makeup ? `\nالحصة التعويضية: ${fmtDate(rec.makeup.date)} الساعة ${fmtTime(rec.makeup.time)}.` : '');
   if(rec.att === 'absent') return `السلام عليكم ورحمة الله\nنحيطكم علماً بغياب الطالب ${n} عن حصة التسميع يوم ${fmtDate(rec.date)}.`;
   if(rec.att === 'excused') return `السلام عليكم ورحمة الله\nتم تسجيل اعتذار الطالب ${n} عن حصة يوم ${fmtDate(rec.date)}.`;
+  if(rec.kind === 'exam') return [`السلام عليكم ورحمة الله`, `نتيجة امتحان الطالب ${n} يوم ${fmtDate(rec.date)}:`, rec.hifz ? `📝 المقرر: ${rec.hifz}` : '', `🏅 النسبة: ${rec.score}${rec.hifzGrade ? ' (' + rec.hifzGrade + ')' : ''}`, s.hifzNow ? `📖 القادم (${nextKindLabel(s)}): ${s.hifzNow}` : '', rec.note ? `💬 ${rec.note}` : ''].filter(Boolean).join('\n');
   return [`السلام عليكم ورحمة الله`, `تم تسجيل تسميع الطالب ${n} يوم ${fmtDate(rec.date)}:`,
     rec.hifz ? `📖 الحفظ: ${rec.hifz}${rec.hifzGrade ? ' (' + rec.hifzGrade + ')' : ''}` : '',
     rec.mur ? `🔁 المراجعة: ${rec.mur}${rec.murGrade ? ' (' + rec.murGrade + ')' : ''}` : '',
+    s.hifzNow ? `📖 القادم (${nextKindLabel(s)}): ${s.hifzNow}` : '',
     rec.note ? `💬 ${rec.note}` : ''].filter(Boolean).join('\n');
 }
 async function drawIcon(size){
@@ -1732,7 +1767,7 @@ document.addEventListener('click', async (e) => {
     case 'iconGen': iconModal(); break;
     case 'dlIcon': { const n = +el.dataset.size; const c = await drawIcon(n); const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'icon-' + n + '.png'; document.body.appendChild(a); a.click(); a.remove(); break; }
     case 'editSession': { const s = student(id); if(!s) break; sessionForm(s, (s.sessions||[]).find(x => x.id === el.dataset.sid)); break; }
-    case 'delSession': { const s = student(id); if(!s || !confirm('حذف هذا التسميع؟')) break; save({...s, sessions:(s.sessions||[]).filter(x => x.id !== el.dataset.sid), makeups:(s.makeups||[]).filter(m => m.sid !== el.dataset.sid)}); toast('تم الحذف'); break; }
+    case 'delSession': { const s = student(id); if(!s || !confirm('حذف هذا التسميع؟')) break; const dx = (s.sessions||[]).find(x => x.id === el.dataset.sid); save({...s, sessions:(s.sessions||[]).filter(x => x.id !== el.dataset.sid), makeups:(s.makeups||[]).filter(m => m.sid !== el.dataset.sid), exams:(s.exams||[]).filter(e => !dx || e.id !== dx.examId)}); toast('تم الحذف'); break; }
     case 'addExam': { const s = student(id); if(s) examForm(s); break; }
     case 'editExam': { const s = student(id); if(!s) break; examForm(s, (s.exams||[]).find(x => x.id === el.dataset.eid)); break; }
     case 'delExam': { const s = student(id); if(!s || !confirm('حذف هذا الامتحان؟')) break; save({...s, exams:(s.exams||[]).filter(x => x.id !== el.dataset.eid)}); toast('تم الحذف'); break; }
