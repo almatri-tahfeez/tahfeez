@@ -608,6 +608,7 @@ const FbStore = {
     await Promise.all([loadScript(base + 'firebase-auth-compat.js'), loadScript(base + 'firebase-firestore-compat.js')]);
     firebase.initializeApp(ACTIVE_CFG);
     this.auth = firebase.auth(); this.db = firebase.firestore();
+    try{ this.db.settings({experimentalForceLongPolling: true, merge: true}); }catch(e){}
     try{ await this.db.enablePersistence({synchronizeTabs:true}); }catch(e){}
   },
   async listTeachers(){ const q = await this.db.collection('teachers').get(); return q.docs.map(d => ({...d.data(), id: d.id})).sort((a,b) => (a.createdAt||0) - (b.createdAt||0)); },
@@ -652,7 +653,14 @@ const FbStore = {
   },
   async getSettings(tid){ const d = await this.db.collection('settings').doc(tid).get(); return {...DEFAULT_SETTINGS, ...(d.exists ? d.data() : {})}; },
   async saveSettings(tid, st){ await this.db.collection('settings').doc(tid).set(clean(st)); },
-  async getPortal(k){ const d = await this.db.collection('portal').doc(k).get(); return d.exists ? d.data() : null; },
+  async getPortal(k){
+    let lastErr;
+    for(let i = 0; i < 3; i++){
+      try{ const d = await this.db.collection('portal').doc(k).get(); return d.exists ? d.data() : null; }
+      catch(e){ lastErr = e; console.error(e); await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
+    }
+    throw lastErr;
+  },
   async ack(rec){ await this.db.collection('acks').add(clean(rec)); },
   watchAcks(tid, cb){ return this.db.collection('acks').where('tid', '==', tid).onSnapshot(snap => cb(snap.docs.map(d => ({...d.data(), id: d.id}))), err => console.error(err)); }
 };
@@ -1732,7 +1740,7 @@ async function openPortal(key){
     S.portal = p; LS.set('portal_last', key); LS.set('portal_academy', p.academy);
     const profiles = LS.get('portal_profiles', []).filter(x => x.key !== key); profiles.unshift({key, name: p.name}); LS.set('portal_profiles', profiles.slice(0, 6));
     render();
-  }catch(e){ console.error(e); S.portalErr = 'حدثت مشكلة في الاتصال، تأكد من اتصالك بالإنترنت.'; S.view = 'portalLogin'; render(); }
+  }catch(e){ console.error(e); S.portalErr = 'حدثت مشكلة في الاتصال، تأكد من اتصالك بالإنترنت ثم أعد المحاولة. (' + (e && (e.code || e.message) || '') + ')'; S.view = 'portalLogin'; render(); }
 }
 
 /* ---------------- الأحداث ---------------- */
@@ -1866,7 +1874,7 @@ document.addEventListener('submit', async (e) => {
     S.busy = true; S.portalErr = ''; render();
     const key = await portalKey(phone, name);
     let p = null;
-    try{ p = await Store.getPortal(key); }catch(err){ console.error(err); S.busy = false; S.portalErr = 'حدثت مشكلة في الاتصال، تأكد من اتصالك بالإنترنت.'; render(); return; }
+    try{ p = await Store.getPortal(key); }catch(err){ console.error(err); S.busy = false; S.portalErr = 'حدثت مشكلة في الاتصال، تأكد من اتصالك بالإنترنت ثم أعد المحاولة. (' + (err && (err.code || err.message) || '') + ')'; render(); return; }
     S.busy = false;
     if(!p){ S.portalErr = 'لم نعثر على ملف بهذه البيانات. تأكد من رقم الهاتف واسم الطالب، أو تواصل مع المحفّظ.'; render(); return; }
     openPortal(key);
