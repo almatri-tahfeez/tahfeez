@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f6b45">
+<meta name="theme-color" content="#efe3cf">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,27 +14,29 @@
 <title>أكاديمية الإمام مالك — متابعة التحفيظ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --green:#1f6b45; --green-d:#14502f; --green-l:#e7f2eb; --green-ll:#f3f8f4;
-  --gold:#b8913a; --gold-l:#f6efdd;
-  --bg:#f5f7f5; --card:#fff; --line:#e3e9e4;
-  --text:#1c2a21; --muted:#67776c;
+  --green:#1F5E44; --green-d:#154633; --green-l:#DCE8DC; --green-ll:#F4ECDD;
+  --gold:#B08A3E; --gold-l:#F3E6C8;
+  --bg:#EFE3CF; --card:#FBF6EC; --line:#E2CFAE;
+  --text:#3D2C17; --muted:#7A6142;
   --red:#b3362b; --red-l:#fbeae8; --amber:#a86a0c; --amber-l:#fbf1dc;
-  --r:16px; --shadow:0 1px 2px rgba(20,60,35,.06),0 4px 14px rgba(20,60,35,.06);
+  --r:16px; --shadow:inset 0 1px 0 rgba(255,252,244,.9),0 1px 2px rgba(90,60,20,.08),0 6px 16px rgba(90,60,20,.08);
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.55}
+html,body{margin:0;color:var(--text);font-family:Cairo,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.6}
+html{background:var(--bg)}
+body{min-height:100vh;background:linear-gradient(180deg,rgba(255,250,240,.55),rgba(255,250,240,0) 280px),repeating-linear-gradient(92deg,rgba(120,80,30,.035) 0 2px,transparent 2px 11px),repeating-linear-gradient(88deg,rgba(255,255,255,.18) 0 1px,transparent 1px 17px),linear-gradient(160deg,#F3E8D5 0%,#EADBC2 55%,#E3D0B2 100%);background-attachment:fixed}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--green)}
-.naskh{font-family:"Noto Naskh Arabic",Tajawal,serif}
+.naskh{font-family:"Reem Kufi",Cairo,sans-serif;font-weight:600}
 .wrap{max-width:860px;margin:0 auto;padding:16px 14px calc(96px + var(--safe-b))}
 .wrap.nobar{padding-bottom:40px}
 
 /* top bar */
-.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(247,239,225,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .topbar .in{max-width:860px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .brand b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -44,9 +46,9 @@ a{color:var(--green)}
 .badge-demo{background:var(--gold-l);color:#7a5c17;border:1px solid #ead9ab;font-size:12px;padding:3px 9px;border-radius:99px;white-space:nowrap}
 
 /* bottom tabs */
-.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:var(--safe-b)}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:var(--safe-b)}
 .tabs .in{display:flex;width:100%;max-width:520px}
-.tabs button{flex:1;border:0;background:none;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:13px;cursor:pointer}
+.tabs button{flex:1;border:0;background:none;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer}
 .tabs button svg{width:24px;height:24px}
 .tabs button.on{color:var(--green);font-weight:700}
 
@@ -67,13 +69,13 @@ a{color:var(--green)}
 .empty svg{width:44px;height:44px;opacity:.5;margin-bottom:6px}
 .big-text{font-size:17px;font-weight:700;white-space:pre-wrap}
 
-.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;text-decoration:none;color:var(--text);min-height:44px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;text-decoration:none;color:var(--text);min-height:44px}
 .btn svg{width:19px;height:19px;flex:none}
 .btn.pri{background:var(--green);border-color:var(--green);color:#fff}
 .btn.pri:active{background:var(--green-d)}
 .btn.soft{background:var(--green-l);border-color:transparent;color:var(--green-d)}
 .btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
-.btn.danger{color:var(--red);border-color:#f0cfcb;background:#fff}
+.btn.danger{color:var(--red);border-color:#f0cfcb;background:var(--card)}
 .btn.block{width:100%}
 .btn.sm{min-height:36px;padding:6px 11px;font-size:14px;border-radius:10px}
 .btn.icon{padding:8px;min-width:40px}
@@ -83,7 +85,7 @@ a{color:var(--green)}
 label.f{display:block;margin-bottom:12px}
 label.f>span{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
 label.f>small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
-.in-f{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;font-size:16px;outline:none;min-height:46px}
+.in-f{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--card);font-size:16px;outline:none;min-height:46px}
 .in-f:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(31,107,69,.12)}
 textarea.in-f{min-height:70px;resize:vertical}
 input[type=tel].in-f{direction:ltr;text-align:right}
@@ -92,14 +94,14 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 .seg label{flex:1;text-align:center;cursor:pointer}
 .seg input{display:none}
 .seg span{display:block;padding:8px 4px;border-radius:9px;font-weight:700;font-size:15px}
-.seg input:checked+span{background:#fff;color:var(--green-d);box-shadow:var(--shadow)}
+.seg input:checked+span{background:var(--card);color:var(--green-d);box-shadow:var(--shadow)}
 .seg input[value=absent]:checked+span{color:var(--red)}
 .seg input[value=excused]:checked+span{color:var(--amber)}
 .sched-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}
 .hide{display:none!important}
 
 /* login */
-.login{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;background:radial-gradient(1200px 500px at 50% -10%,#dcefe3 0%,var(--bg) 60%)}
+.login{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px}
 .login .box{width:100%;max-width:400px}
 .login .head{text-align:center;margin-bottom:22px}
 .login .head .logo{width:74px;height:74px;border-radius:22px;margin:0 auto 12px;box-shadow:0 8px 24px rgba(31,107,69,.28)}
@@ -107,7 +109,7 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 .login .head h1{font-size:26px;margin:0;color:var(--green-d)}
 .login .head p{margin:4px 0 0;color:var(--muted)}
 .linkbtn{background:none;border:0;color:var(--green);font-weight:700;cursor:pointer;padding:10px;font-size:15px}
-.profile-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-weight:700}
+.profile-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-weight:700}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--green-l);color:var(--green-d);display:grid;place-items:center;font-weight:800;flex:none}
 .hint{background:var(--gold-l);border:1px solid #ead9ab;color:#6b5114;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 .err{background:var(--red-l);color:var(--red);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
@@ -118,7 +120,7 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 .daybar .lbl b{display:block;font-size:20px}
 .daybar .lbl small{color:var(--muted)}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:14px}
-.week button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 0 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--muted)}
+.week button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 0 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--muted)}
 .week button b{font-size:16px;color:var(--text)}
 .week button.on{background:var(--green);border-color:var(--green);color:#dfeee5}
 .week button.on b{color:#fff}
@@ -141,7 +143,7 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 .search{position:relative;margin-bottom:12px}
 .search svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
 .search input{padding-right:40px}
-.stu{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer;box-shadow:var(--shadow)}
+.stu{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer;box-shadow:var(--shadow)}
 .stu .avatar{width:44px;height:44px;font-size:18px}
 .stu .mid{flex:1;min-width:0}
 .stu .mid b{display:block;font-size:16px}
@@ -152,7 +154,7 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#3a9a68);border-radius:99px}
 
 /* student file */
-.hero{background:linear-gradient(135deg,var(--green) 0%,var(--green-d) 100%);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#2A6B4F 0%,var(--green) 45%,var(--green-d) 100%);color:#F7EFE1;border-radius:20px;padding:18px;margin-bottom:12px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 22px rgba(21,70,51,.25);border-bottom:3px solid #C9A660}
 .hero::after{content:"";position:absolute;left:-40px;top:-40px;width:170px;height:170px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='3'%3E%3Crect x='20' y='20' width='60' height='60'/%3E%3Crect x='20' y='20' width='60' height='60' transform='rotate(45 50 50)'/%3E%3Ccircle cx='50' cy='50' r='14'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
 .hero>*{position:relative;z-index:1}
 .hero::after{z-index:0}
@@ -183,7 +185,7 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 /* modal */
 .modal-bg{position:fixed;inset:0;background:rgba(15,30,20,.45);z-index:100;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
 @media(min-width:640px){.modal-bg{align-items:center}}
-.modal{background:#fff;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:up .2s ease-out}
+.modal{background:var(--card);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:up .2s ease-out}
 @media(min-width:640px){.modal{border-radius:22px}}
 .modal .mh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
 .modal .mh b{font-size:18px}
@@ -195,7 +197,7 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 
 .bell{position:relative}
 .bell .dot{position:absolute;top:-5px;left:-5px;background:var(--red);color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:99px;display:grid;place-items:center;padding:0 5px;border:2px solid #fff}
-.ackbox{background:#fff;border:2px dashed #b9d8c5;border-radius:18px;padding:14px;margin-bottom:12px;text-align:center}
+.ackbox{background:var(--card);border:2px dashed #b9d8c5;border-radius:18px;padding:14px;margin-bottom:12px;text-align:center}
 .ackbox .btn{width:100%;min-height:54px;font-size:18px}
 .ackbox p{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
 .ackdone{display:flex;align-items:center;gap:10px;background:var(--green-l);color:var(--green-d);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-weight:700}
@@ -214,7 +216,7 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 .qbtn{display:inline-flex;align-items:center;gap:5px;margin:-6px 0 12px;padding:6px 10px;font-size:14px;border:1px dashed #b9d8c5;border-radius:10px;background:var(--green-ll);color:var(--green-d);font-weight:700;cursor:pointer}
 .qbtn svg{width:16px;height:16px}
 .qpanel{background:var(--green-ll);border:1px solid var(--line);border-radius:14px;padding:12px;margin:-4px 0 14px}
-.qpanel .seg{margin-bottom:10px;background:#fff}
+.qpanel .seg{margin-bottom:10px;background:var(--card)}
 .qrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .qrow label{font-size:13px;font-weight:700;color:var(--muted)}
 .qrow .in-f{min-height:42px;padding:8px 10px}
@@ -222,17 +224,17 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 .seg.four span{font-size:13.5px;padding:8px 2px}
 .seg input[value=tabsent]:checked+span{color:#7a5c17}
 .donebox{margin-bottom:12px}
-.donebox summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--muted);padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.donebox summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--muted);padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
 .donebox summary::-webkit-details-marker{display:none}
 .donebox[open] summary{border-radius:var(--r) var(--r) 0 0;border-bottom:0}
-.donebox .inner{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);padding:0 16px 6px}
+.donebox .inner{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);padding:0 16px 6px}
 .mkcard{display:flex;align-items:center;gap:10px;background:var(--red-l);border:1px solid #f0cfcb;border-radius:14px;padding:12px 14px;margin-bottom:12px;color:var(--red)}
 .mkcard svg{width:26px;height:26px;flex:none}
 .ruqaa{font-family:"Aref Ruqaa",serif;font-weight:700;color:#fff;line-height:1;font-size:17px;margin-top:-4px;text-shadow:0 1px 0 rgba(0,0,0,.15)}
 .login .head .logo .ruqaa{font-size:30px;margin-top:-6px}
-.notifybar{position:fixed;left:12px;right:12px;bottom:calc(140px + var(--safe-b));z-index:150;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;animation:up .2s ease-out}
+.notifybar{position:fixed;left:12px;right:12px;bottom:calc(140px + var(--safe-b));z-index:150;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;animation:up .2s ease-out}
 .notifybar .t{flex:1;font-size:14px;font-weight:700}
-.ftabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px;position:sticky;top:61px;z-index:10;box-shadow:var(--shadow)}
+.ftabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px;position:sticky;top:61px;z-index:10;box-shadow:var(--shadow)}
 .ftabs button{flex:1;border:0;background:none;padding:9px 2px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer}
 .ftabs button.on{background:var(--green);color:#fff}
 .hero .menu{position:absolute;left:12px;top:12px;z-index:2;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:10px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;font-size:20px;font-weight:800;line-height:1}
@@ -243,7 +245,7 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 .now .v{font-size:16px;font-weight:800;white-space:pre-wrap}
 .lastline{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
-.stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
 .stats b{display:block;font-size:19px}
 .stats small{font-size:11.5px;color:var(--muted);font-weight:700}
 .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -255,8 +257,8 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 .cal button.c-no{background:var(--red);color:#fff}
 .cal button.c-ex{background:#e0a43a;color:#fff}
 .cal button.c-ta{background:#cdb57a;color:#fff}
-.cal button.c-miss{background:#fff;border-color:#e3b3ad;color:var(--red)}
-.cal button.c-plan{background:#fff;border:1.5px dashed #9cc7ad}
+.cal button.c-miss{background:var(--card);border-color:#e3b3ad;color:var(--red)}
+.cal button.c-plan{background:var(--card);border:1.5px dashed #9cc7ad}
 .cal button.c-mk::after{content:"";position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--red)}
 .cal button.today{box-shadow:0 0 0 2px var(--gold) inset}
 .cal button.sel{outline:3px solid #1c2a21;outline-offset:1px}
@@ -264,7 +266,7 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-inline-end:4px}
 .hgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 @media(min-width:620px){.hgrid{grid-template-columns:repeat(10,1fr)}}
-.hgrid button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 2px 6px;cursor:pointer;font-weight:800;font-size:15px;color:var(--text)}
+.hgrid button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 2px 6px;cursor:pointer;font-weight:800;font-size:15px;color:var(--text)}
 .hgrid button small{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
 .hgrid button .tb{display:flex;gap:1px;margin:4px 4px 0;height:4px}
 .hgrid button .tb i{flex:1;background:#e5ebe6;border-radius:2px}
@@ -278,6 +280,32 @@ input[type=time].in-f,input[type=date].in-f{direction:ltr;text-align:center;unic
 .thgrid span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:9px 2px;font-weight:700;font-size:14px}
 .thgrid input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
 .sheet .btn{width:100%;justify-content:flex-start;margin-bottom:8px}
+.stat-range{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.stat-range button{border:0;background:none;border-radius:9px;padding:6px 12px;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer}
+.stat-range button.on{background:var(--green);color:#F7EFE1}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.kpi small{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+.kpi b{display:block;font-size:28px;font-weight:800;color:var(--green);line-height:1.3}
+.kpi.warn b{color:var(--red)}
+.vbars{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:18px}
+.vbars .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.vbars .bar{width:100%;max-width:42px;border-radius:8px 8px 3px 3px;background:#9DB59D;position:relative;min-height:4px}
+.vbars .bar.top{background:var(--green)}
+.vbars .bar span{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:12px;font-weight:800;color:var(--text)}
+.vbars .d{font-size:12px;margin-top:5px;color:var(--muted);font-weight:700}
+.hbar{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13.5px}
+.hbar .l{width:58px;font-weight:700}
+.hbar .t{flex:1;height:14px;background:#EADBC2;border-radius:8px;overflow:hidden}
+.hbar .t i{display:block;height:100%;background:var(--green);border-radius:8px}
+.hbar .n{width:26px;text-align:left;font-weight:800}
+.srow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.srow:last-child{border-bottom:0}
+.srow .nm{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dchip{background:var(--green-l);color:var(--green-d);border-radius:9px;padding:2px 8px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.rate{width:42px;text-align:center;font-weight:800;font-size:13.5px}
+.st{border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.st.ok{background:var(--green-l);color:var(--green-d)}.st.mid{background:#F2E2BF;color:#7a5410}.st.no{background:#F1D6CF;color:#8a2f22}.st.na{background:#E9E0D0;color:var(--muted)}
 #toast{position:fixed;bottom:calc(86px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(20px);background:#1c2a21;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
 .loader{min-height:100vh;display:grid;place-items:center;color:var(--muted)}
@@ -395,6 +423,7 @@ const IC = {
   bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg>',
   link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>'
 };
 
@@ -509,6 +538,18 @@ function loadScript(src){ return new Promise((res, rej) => { const s = document.
 function clean(o){ return JSON.parse(JSON.stringify(o)); }
 
 /* ---------------- ملف ولي الأمر (نسخة عامة من ملف الطالب) ---------------- */
+function randId(){ const a = new Uint8Array(16); try{ crypto.getRandomValues(a); }catch(e){ for(let i = 0; i < 16; i++) a[i] = Math.random() * 256; } return [...a].map(x => x.toString(16).padStart(2,'0')).join(''); }
+function normUser(u){ return toEn(normAr(u)).replace(/\s+/g,'').toLowerCase(); }
+function normPass(p){ p = toEn(String(p ?? '')).trim(); if(/^[+\d\s-]+$/.test(p)){ const d = p.replace(/\D/g,''); if(d.length >= 9) return '0' + d.slice(-9); } return p; }
+async function loginKey(u, p){ return sha256('imam-v2|' + normUser(u) + '|' + normPass(p)); }
+function defaultPass(s){ const ph = normPhone(s.parentPhone) || normPhone(s.studentPhone); return ph ? '0' + ph : ''; }
+async function ensureCreds(s){
+  s = {...s};
+  if(!s.pid) s.pid = randId();
+  if(!s.username) s.username = firstNameDisplay(s.name);
+  if(!s.pass0) s.pass0 = defaultPass(s) || String(Math.floor(100000 + Math.random() * 900000));
+  return s;
+}
 async function computeKeys(s){
   const out = [];
   for(const [ph, role] of [[s.parentPhone, 'parent'], [s.studentPhone, 'student']]){
@@ -519,7 +560,7 @@ async function computeKeys(s){
 }
 function buildPortal(s, st, role){
   return clean({
-    sid: s.id, tid: s.tid || '', role: role || 'parent',
+    sid: s.id, tid: s.tid || '', role: role || 'parent', credVer: s.credVer || 1,
     nextType: s.nextType || 'tasmee',
     name: s.name || '', riwaya: s.riwaya || '', group: s.group || '',
     schedule: sortSched(s.schedule), hifzNow: s.hifzNow || '', murajaa: s.murajaa || '',
@@ -556,20 +597,36 @@ const DemoStore = {
   _mine(){ return LS.get('demo2_students', []).filter(x => x.tid === this._tid); },
   watchStudents(tid, cb){ this._tid = tid; this._w = cb; cb(this._mine()); return () => { this._w = null; }; },
   async saveStudent(s, st){
-    const kr = await computeKeys(s), keys = kr.map(x => x.key);
-    const list = LS.get('demo2_students', []), portal = LS.get('demo2_portal', {});
-    (s.portalKeys||[]).forEach(k => { if(!keys.includes(k)) delete portal[k]; });
-    const saved = clean({...s, portalKeys: keys, updatedAt: Date.now()});
-    kr.forEach(x => portal[x.key] = buildPortal(saved, st, x.role));
+    s = await ensureCreds(s);
+    const key = await loginKey(s.username, s.pass0);
+    const list = LS.get('demo2_students', []), portal = LS.get('demo2_portal', {}), logins = LS.get('demo2_logins', {});
+    let credVer = s.credVer || 1;
+    if(key !== s.loginKey){
+      if(logins[key] && logins[key].pid !== s.pid){ const e = new Error('taken'); e.code = 'cred-taken'; throw e; }
+      if(!logins[key]){
+        if(s.loginKey){ credVer++; delete logins[s.loginKey]; }
+        logins[key] = {pid: s.pid, ver: credVer, at: Date.now()};
+      }
+    }
+    (s.portalKeys||[]).forEach(k => delete portal[k]);
+    const saved = clean({...s, credVer, loginKey: key, portalKeys: [], updatedAt: Date.now()});
+    portal[s.pid] = buildPortal(saved, st);
     const i = list.findIndex(x => x.id === s.id); if(i >= 0) list[i] = saved; else list.push(saved);
-    LS.set('demo2_students', list); LS.set('demo2_portal', portal);
+    LS.set('demo2_students', list); LS.set('demo2_portal', portal); LS.set('demo2_logins', logins);
     this._w && this._w(this._mine());
     return saved;
   },
   async deleteStudent(s){
-    const list = LS.get('demo2_students', []).filter(x => x.id !== s.id), portal = LS.get('demo2_portal', {});
-    (s.portalKeys||[]).forEach(k => delete portal[k]);
-    LS.set('demo2_students', list); LS.set('demo2_portal', portal); this._w && this._w(this._mine());
+    const list = LS.get('demo2_students', []).filter(x => x.id !== s.id), portal = LS.get('demo2_portal', {}), logins = LS.get('demo2_logins', {});
+    (s.portalKeys||[]).forEach(k => delete portal[k]); if(s.pid) delete portal[s.pid]; if(s.loginKey) delete logins[s.loginKey];
+    LS.set('demo2_students', list); LS.set('demo2_portal', portal); LS.set('demo2_logins', logins); this._w && this._w(this._mine());
+  },
+  async getLogin(k){ return LS.get('demo2_logins', {})[k] || null; },
+  async changeLogin(oldKey, newKey, pid, ver){
+    const logins = LS.get('demo2_logins', {});
+    if(logins[newKey]){ const e = new Error('taken'); e.code = 'cred-taken'; throw e; }
+    if(!logins[oldKey]){ const e = new Error('gone'); e.code = 'permission-denied'; throw e; }
+    logins[newKey] = {pid, ver, from: oldKey, at: Date.now()}; delete logins[oldKey]; LS.set('demo2_logins', logins);
   },
   async getSettings(tid){ return {...DEFAULT_SETTINGS, ...LS.get('demo2_settings_' + tid, {})}; },
   async saveSettings(tid, st){ LS.set('demo2_settings_' + tid, st); },
@@ -636,12 +693,22 @@ const FbStore = {
       err => errCb && errCb(err));
   },
   async saveStudent(s, st){
-    const kr = await computeKeys(s), keys = kr.map(x => x.key);
-    const saved = clean({...s, portalKeys: keys, updatedAt: Date.now()});
+    s = await ensureCreds(s);
+    const key = await loginKey(s.username, s.pass0);
+    let credVer = s.credVer || 1;
     const b = this.db.batch();
+    if(key !== s.loginKey){
+      let ex = null; try{ ex = await this.db.collection('logins').doc(key).get(); }catch(e){}
+      if(ex && ex.exists){ if(ex.data().pid !== s.pid){ const e = new Error('taken'); e.code = 'cred-taken'; throw e; } }
+      else {
+        if(s.loginKey){ credVer++; b.delete(this.db.collection('logins').doc(s.loginKey)); }
+        b.set(this.db.collection('logins').doc(key), {pid: s.pid, ver: credVer, at: Date.now()});
+      }
+    }
+    (s.portalKeys||[]).forEach(k => b.delete(this.db.collection('portal').doc(k)));
+    const saved = clean({...s, credVer, loginKey: key, portalKeys: [], updatedAt: Date.now()});
     b.set(this.db.collection('students').doc(s.id), saved);
-    kr.forEach(x => b.set(this.db.collection('portal').doc(x.key), buildPortal(saved, st, x.role)));
-    (s.portalKeys||[]).filter(k => !keys.includes(k)).forEach(k => b.delete(this.db.collection('portal').doc(k)));
+    b.set(this.db.collection('portal').doc(s.pid), buildPortal(saved, st));
     await b.commit();
     return saved;
   },
@@ -649,6 +716,24 @@ const FbStore = {
     const b = this.db.batch();
     b.delete(this.db.collection('students').doc(s.id));
     (s.portalKeys||[]).forEach(k => b.delete(this.db.collection('portal').doc(k)));
+    if(s.pid) b.delete(this.db.collection('portal').doc(s.pid));
+    if(s.loginKey) b.delete(this.db.collection('logins').doc(s.loginKey));
+    await b.commit();
+  },
+  async getLogin(k){
+    let lastErr;
+    for(let i = 0; i < 3; i++){
+      try{ const d = await this.db.collection('logins').doc(k).get(); return d.exists ? d.data() : null; }
+      catch(e){ lastErr = e; await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
+    }
+    throw lastErr;
+  },
+  async changeLogin(oldKey, newKey, pid, ver){
+    const ex = await this.db.collection('logins').doc(newKey).get();
+    if(ex.exists){ const e = new Error('taken'); e.code = 'cred-taken'; throw e; }
+    const b = this.db.batch();
+    b.set(this.db.collection('logins').doc(newKey), {pid, ver, from: oldKey, at: Date.now()});
+    b.delete(this.db.collection('logins').doc(oldKey));
     await b.commit();
   },
   async getSettings(tid){ const d = await this.db.collection('settings').doc(tid).get(); return {...DEFAULT_SETTINGS, ...(d.exists ? d.data() : {})}; },
@@ -712,6 +797,19 @@ service cloud.firestore {
       allow update: if isTeacher() && mine(resource.data) && mine(request.resource.data);
       allow delete: if isTeacher() && mine(resource.data);
     }
+    match /logins/{key} {
+      allow get: if true;
+      allow list: if false;
+      allow update: if false;
+      allow delete: if true;
+      allow create: if (isTeacher()
+          && request.resource.data.keys().hasOnly(['pid','ver','at'])
+          && getAfter(/databases/$(database)/documents/portal/$(request.resource.data.pid)).data.tid == request.auth.uid)
+        || (request.resource.data.keys().hasOnly(['pid','ver','from','at'])
+          && request.resource.data.from is string
+          && get(/databases/$(database)/documents/logins/$(request.resource.data.from)).data.pid == request.resource.data.pid
+          && get(/databases/$(database)/documents/logins/$(request.resource.data.from)).data.ver == request.resource.data.ver);
+    }
     match /acks/{id} {
       allow read, delete: if isTeacher() && mine(resource.data);
       allow update: if false;
@@ -745,7 +843,7 @@ function student(id){ return S.students.find(x => x.id === id); }
 function save(s){
   // حفظ بدون ما نعطلوا الواجهة (يشتغل حتى بدون إنترنت ويتزامن بعدين)
   if(S.me) s = {...s, tid: S.me.id};
-  return Store.saveStudent(s, S.settings).catch(err => { console.error(err); toast('تعذّر الحفظ: ' + (err.code || err.message || '')); });
+  return Store.saveStudent(s, S.settings).catch(err => { console.error(err); toast(err && err.code === 'cred-taken' ? 'اسم المستخدم وكلمة المرور مستخدمان لطالب آخر، غيّر أحدهما' : (err && err.code === 'permission-denied' ? 'تعذّر الحفظ: حدّث قواعد الحماية في Firebase' : 'تعذّر الحفظ: ' + (err.code || err.message || ''))); });
 }
 
 /* ---------------- الإقلاع ---------------- */
@@ -852,10 +950,10 @@ function viewPortalLogin(){
     </div>` : ''}
     <form class="card" data-form="portalLogin" autocomplete="on">
       <h3>${profiles.length ? 'الدخول لملف آخر' : 'الدخول لملف الطالب'}</h3>
-      ${Store.mode === 'demo' ? '<div class="hint">تجربة: الرقم <b dir="ltr">0912345678</b> والاسم <b>محمد</b></div>' : ''}
+      ${Store.mode === 'demo' ? '<div class="hint">تجربة: اسم المستخدم <b>محمد</b> وكلمة المرور <b dir="ltr">0921111111</b></div>' : ''}
       ${S.portalErr ? `<div class="err">${esc(S.portalErr)}</div>` : ''}
-      <label class="f"><span>رقم الهاتف</span><input class="in-f" name="phone" type="tel" inputmode="tel" placeholder="09XXXXXXXX" required><small>رقم الطالب أو رقم ولي الأمر المسجّل عند المحفّظ</small></label>
-      <label class="f"><span>اسم الطالب</span><input class="in-f" name="name" type="text" placeholder="مثال: محمد" required><small>يكفي كتابة الاسم الأول</small></label>
+      <label class="f"><span>اسم المستخدم</span><input class="in-f" name="user" type="text" autocomplete="username" autocapitalize="off" required></label>
+      <label class="f"><span>كلمة المرور</span><input class="in-f" name="upass" type="password" dir="ltr" autocomplete="current-password" required><small>تجدهما في رسالة المحفّظ، ويمكنك تغييرهما بعد الدخول من الإعدادات</small></label>
       <button class="btn pri block" ${S.busy ? 'disabled' : ''}>${S.busy ? 'جارٍ البحث…' : 'دخول'}</button>
     </form>
     <div style="text-align:center"><button class="linkbtn" data-act="goTeacherLogin">دخول المحفّظ</button></div>
@@ -881,7 +979,7 @@ function viewPortal(){
   const st = studentStats(p);
   const t = isoLocal();
   const whenLabel = d => d === t ? 'اليوم' : (d === addDays(t, 1) ? 'غداً' : DAYS[parseISO(d).getDay()] + ' ' + fmtShort(d));
-  const right = `<button class="btn icon sm" data-act="portalRefresh" title="تحديث">${IC.refresh}</button><button class="btn icon sm" data-act="portalOut" title="خروج">${IC.out}</button>`;
+  const right = `<button class="btn icon sm" data-act="portalSettings" title="الإعدادات">${IC.gear}</button><button class="btn icon sm" data-act="portalRefresh" title="تحديث">${IC.refresh}</button><button class="btn icon sm" data-act="portalOut" title="خروج">${IC.out}</button>`;
   return `<div class="topbar"><div class="in">
       <div class="brand"><div class="logo">${LOGO}</div><div><b class="naskh">${esc(p.academy)}</b><small>ملف الطالب</small></div></div>${right}
     </div></div>
@@ -1020,13 +1118,14 @@ function viewTeacher(){
   else if(S.openId && student(S.openId)) body = viewStudentFile(student(S.openId));
   else if(S.tab === 'today') body = viewToday();
   else if(S.tab === 'students') body = viewStudents();
+  else if(S.tab === 'stats') body = viewStats();
   else body = viewSettings();
   const tab = (id, label, ic) => `<button class="${S.tab === id && !S.openId ? 'on' : ''}" data-act="tab" data-tab="${id}">${ic}${label}</button>`;
   const un = unreadAcks().length;
   const bell = `<button class="btn icon sm bell" data-act="openAcks" title="الإشعارات">${IC.bell}${un ? `<span class="dot">${un}</span>` : ''}</button>`;
   return topbar(S.settings.teacher ? 'المحفّظ: ' + S.settings.teacher : 'لوحة المحفّظ', bell) +
     `<main class="wrap">${body}</main>
-    <nav class="tabs"><div class="in">${tab('today','جدول اليوم',IC.today)}${tab('students','الطلبة',IC.users)}${tab('settings','الإعدادات',IC.gear)}</div></nav>`;
+    <nav class="tabs"><div class="in">${tab('today','جدول اليوم',IC.today)}${tab('students','الطلبة',IC.users)}${tab('stats','حالة الطلبة',IC.chart)}${tab('settings','الإعدادات',IC.gear)}</div></nav>`;
 }
 
 function makeupsOn(s, dateISO){ return (s.makeups||[]).filter(m => m.date === dateISO); }
@@ -1035,6 +1134,14 @@ function rowSession(s, dateISO, mk){
   const ss = sortedSessions(s).filter(x => x.date === dateISO);
   if(mk) return ss.find(x => x.mk === mk.id) || (!hasRegular(s, parseISO(dateISO).getDay()) ? ss.find(x => !x.mk && (x.ts||0) >= (mk.created||0)) : null) || null;
   return ss.find(x => !x.mk) || null;
+}
+function slotOwner(day, time, dateISO, exceptId){
+  for(const o of S.students){
+    if(o.id === exceptId) continue;
+    if((o.schedule||[]).some(x => x.day === day && x.time === time)) return o;
+    if(dateISO && (o.makeups||[]).some(m => m.date === dateISO && m.time === time && !rowSession(o, m.date, m))) return o;
+  }
+  return null;
 }
 function studentsOn(dateISO){
   const day = parseISO(dateISO).getDay();
@@ -1312,6 +1419,58 @@ function hizbBulkForm(s){
     }});
 }
 
+function statusOf(rate, counted){
+  if(!counted) return {k:'na', l:'بلا سجل'};
+  if(rate >= 80) return {k:'ok', l:'منتظم'};
+  if(rate >= 50) return {k:'mid', l:'متذبذب'};
+  return {k:'no', l:'منقطع'};
+}
+function studentRange(s, from){
+  const c = {present:0, absent:0, excused:0, tabsent:0};
+  (s.sessions||[]).forEach(x => { if(x.date >= from && x.date <= isoLocal()) c[x.att] = (c[x.att]||0) + 1; });
+  const counted = c.present + c.absent + c.excused;
+  return {...c, counted, rate: counted ? Math.round(c.present / counted * 100) : 0};
+}
+function daysPerWeek(s){ return new Set((s.schedule||[]).map(x => x.day)).size; }
+function viewStats(){
+  const t = isoLocal(), d = parseISO(t);
+  const from = S.statRange === 'month' ? addDays(t, -29) : addDays(t, -((d.getDay() + 1) % 7));
+  const rows = S.students.map(s => { const r = studentRange(s, from); return {s, r, n: daysPerWeek(s), st: statusOf(r.rate, r.counted)}; });
+  const tot = rows.reduce((a, x) => ({p: a.p + x.r.present, c: a.c + x.r.counted}), {p:0, c:0});
+  const rate = tot.c ? Math.round(tot.p / tot.c * 100) : 0;
+  const need = rows.filter(x => x.st.k === 'no').length;
+  // busiest days (from schedules)
+  const perDay = WEEK_ORDER.map(day => ({day, n: S.students.filter(s => (s.schedule||[]).some(x => x.day === day)).length}));
+  const maxD = Math.max(1, ...perDay.map(x => x.n));
+  // days-per-week distribution
+  const dist = {}; rows.forEach(x => dist[x.n] = (dist[x.n]||0) + 1);
+  const distKeys = Object.keys(dist).map(Number).sort((a,b) => b - a);
+  const maxDist = Math.max(1, ...Object.values(dist));
+  const dl = n => n === 0 ? 'بلا مواعيد' : n === 1 ? 'يوم' : n === 2 ? 'يومان' : n + ' أيام';
+  const order = {no:0, mid:1, na:2, ok:3};
+  const sorted = rows.slice().sort((a,b) => S.statSort === 'days' ? (b.n - a.n || a.s.name.localeCompare(b.s.name,'ar')) : S.statSort === 'name' ? a.s.name.localeCompare(b.s.name,'ar') : (order[a.st.k] - order[b.st.k] || a.r.rate - b.r.rate));
+  const sb = (k, l) => `<button class="${(S.statSort||'status') === k ? 'on' : ''}" data-act="statSort" data-k="${k}">${l}</button>`;
+  return `<div class="sec-title" style="margin-top:4px"><h2>حالة الطلبة</h2>
+      <div class="stat-range"><button class="${S.statRange !== 'month' ? 'on' : ''}" data-act="statRange" data-k="week">هذا الأسبوع</button><button class="${S.statRange === 'month' ? 'on' : ''}" data-act="statRange" data-k="month">آخر 30 يوماً</button></div></div>
+    <div class="kgrid">
+      <div class="kpi"><small>عدد الطلبة</small><b>${S.students.length}</b></div>
+      <div class="kpi"><small>نسبة الحضور</small><b>${tot.c ? rate + '%' : '—'}</b></div>
+      <div class="kpi"><small>${S.statRange === 'month' ? 'حصص آخر 30 يوماً' : 'حصص هذا الأسبوع'}</small><b>${tot.p}</b></div>
+      <div class="kpi ${need ? 'warn' : ''}"><small>يحتاجون متابعة</small><b>${need}</b></div>
+    </div>
+    <div class="card"><h3>أكثر الأيام ازدحاماً <span class="muted small" style="font-weight:500">(عدد الطلبة في كل يوم)</span></h3>
+      <div class="vbars">${perDay.map(x => `<div class="c"><div class="bar ${x.n === maxD && x.n ? 'top' : ''}" style="height:${Math.round(x.n / maxD * 100)}%"><span>${x.n}</span></div><div class="d">${DAYS_SHORT[x.day]}</div></div>`).join('')}</div>
+    </div>
+    <div class="card"><h3>كم يوم يدرس الطالب في الأسبوع</h3>
+      ${distKeys.length ? distKeys.map(k => `<div class="hbar"><span class="l">${dl(k)}</span><span class="t"><i style="width:${Math.round(dist[k] / maxDist * 100)}%"></i></span><span class="n">${dist[k]}</span></div>`).join('') : '<div class="muted">لا يوجد طلبة بعد</div>'}
+    </div>
+    <div class="card">
+      <div class="row between wraprow" style="margin-bottom:6px;gap:8px"><h3 style="margin:0">الطلبة</h3><div class="stat-range">${sb('status','الحالة')}${sb('days','الأيام')}${sb('name','الاسم')}</div></div>
+      <div class="legend" style="margin:0 0 6px"><span>منتظم 80٪ فأكثر</span><span>متذبذب 50–79٪</span><span>منقطع أقل من 50٪</span></div>
+      ${sorted.length ? sorted.map(x => `<div class="srow" data-act="openStudent" data-id="${esc(x.s.id)}"><span class="nm">${esc(x.s.name)}</span><span class="dchip">${x.n} ${x.n === 1 ? 'يوم' : x.n === 2 ? 'يومان' : 'أيام'}</span><span class="rate">${x.r.counted ? x.r.rate + '%' : '—'}</span><span class="st ${x.st.k}">${x.st.l}</span></div>`).join('') : '<div class="empty">لا يوجد طلبة بعد</div>'}
+    </div>`;
+}
+
 function viewSettings(){
   const st = S.settings;
   return `<div class="sec-title" style="margin-top:4px"><h2>الإعدادات</h2></div>
@@ -1329,6 +1488,7 @@ function viewSettings(){
     </div>
     ${S.me && S.me.admin ? `<div class="card"><h3>المحفّظون المسجّلون</h3>
       <p class="muted small" style="margin-top:0">أنت مسؤول التطبيق، ويمكنك حذف أي محفّظ. يضيف المحفّظ نفسه من شاشة «دخول المحفّظين».</p>
+      <button class="btn sm" style="margin-bottom:10px" data-act="copyRules2">${IC.copy}نسخ قواعد الحماية</button>
       <div id="tlist">${(S.teachers||[]).length ? S.teachers.map(t => `<div class="row between" style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(t.name)}${t.id === S.me.id ? ' <span class="muted small">(أنت)</span>' : ''}</b>${t.id !== S.me.id ? `<button class="btn danger sm" data-act="delTeacher" data-id="${esc(t.id)}">حذف</button>` : ''}</div>`).join('') : '<button class="btn sm" data-act="loadTeachers">عرض القائمة</button>'}</div></div>` : ''}
     <div class="card">
       <h3>أيقونة التطبيق</h3>
@@ -1382,10 +1542,17 @@ function studentForm(s){
     body: `
       <label class="f"><span>الاسم الثلاثي للطالب</span><input class="in-f" name="name" value="${esc(s.name)}" required placeholder="مثال: محمد أحمد الفيتوري"></label>
       <div class="grid2">
-        <label class="f"><span>رقم هاتف ولي الأمر</span><input class="in-f" name="parentPhone" type="tel" inputmode="tel" value="${esc(s.parentPhone)}" placeholder="09XXXXXXXX"></label>
+        <label class="f"><span>رقم هاتف ولي الأمر <span class="muted">(للتواصل)</span></span><input class="in-f" name="parentPhone" type="tel" inputmode="tel" value="${esc(s.parentPhone)}" placeholder="09XXXXXXXX"></label>
         <label class="f"><span>رقم هاتف الطالب <span class="muted">(اختياري)</span></span><input class="in-f" name="studentPhone" type="tel" inputmode="tel" value="${esc(s.studentPhone)}" placeholder="09XXXXXXXX"></label>
       </div>
-      <p class="muted small" style="margin:-6px 0 12px">يدخل الطالب أو ولي الأمر إلى الملف بأحد هذين الرقمين مع اسم الطالب.</p>
+      <div class="card" style="background:var(--green-ll);box-shadow:none">
+        <h3 style="color:var(--green-d)">${IC.key.replace('<svg','<svg width="18" height="18"')} بيانات دخول الطالب وولي الأمر</h3>
+        <div class="grid2">
+          <label class="f" style="margin:0"><span>اسم المستخدم</span><input class="in-f" name="username" autocapitalize="off" value="${esc(s.username || '')}" placeholder="تلقائياً: الاسم الأول"></label>
+          <label class="f" style="margin:0"><span>كلمة المرور</span><input class="in-f" name="pass0" dir="ltr" autocapitalize="off" value="${esc(s.pass0 || '')}" placeholder="تلقائياً: رقم ولي الأمر"></label>
+        </div>
+        <p class="muted small" style="margin:8px 0 0">يستطيع ولي الأمر تغييرهما من الإعدادات داخل ملفه. إذا غيّرتهما هنا تتوقف البيانات القديمة.</p>
+      </div>
       <div class="grid2">
         <label class="f"><span>الرواية</span><select class="in-f" name="riwaya">${RIWAYAT.map(r => `<option ${r === s.riwaya ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
         <label class="f"><span>عدد الأجزاء المحفوظة</span><input class="in-f" name="juz" type="number" min="0" max="30" step="0.5" inputmode="decimal" value="${esc(s.juz || 0)}"></label>
@@ -1404,10 +1571,14 @@ function studentForm(s){
       const name = val(f, 'name');
       if(!name){ toast('اكتب اسم الطالب'); return false; }
       const schedule = sortSched([...f.querySelectorAll('.sched-row')].map(r => ({day: Number(r.querySelector('select').value), time: r.querySelector('input').value})).filter(x => x.time).filter((x, i, a) => a.findIndex(y => y.day === x.day && y.time === x.time) === i));
+      const uname = val(f, 'username'), upass = toEn(val(f, 'pass0'));
+      if(uname && normUser(uname).length < 2){ toast('اسم المستخدم قصير'); return false; }
+      if(upass && normPass(upass).length < 4){ toast('كلمة المرور يجب أن تكون 4 أحرف على الأقل'); return false; }
+      for(const x of schedule){ const o = slotOwner(x.day, x.time, null, s.id); if(o){ toast('يوم ' + DAYS[x.day] + ' الساعة ' + fmtTime(x.time) + ' محجوز لـ ' + o.name); return false; } }
       const sp = toEn(val(f, 'studentPhone')).replace(/[^\d+ ]/g,'').trim(), pp = toEn(val(f, 'parentPhone')).replace(/[^\d+ ]/g,'').trim();
       if((sp && !normPhone(sp)) || (pp && !normPhone(pp))){ toast('رقم الهاتف غير صحيح'); return false; }
       const next = {...s, id: s.id || uid(), name, studentPhone: sp, parentPhone: pp, riwaya: val(f,'riwaya'), group: val(f,'group'),
-        juz: Math.max(0, Math.min(30, Number(toEn(val(f,'juz'))) || 0)), hifzNow: val(f,'hifzNow'), nextType: (f.querySelector('input[name=ntype]:checked')||{}).value || 'tasmee', murajaa: val(f,'murajaa'),
+        juz: Math.max(0, Math.min(30, Number(toEn(val(f,'juz'))) || 0)), username: uname, pass0: upass, hifzNow: val(f,'hifzNow'), nextType: (f.querySelector('input[name=ntype]:checked')||{}).value || 'tasmee', murajaa: val(f,'murajaa'),
         publicNote: val(f,'publicNote'), privateNote: val(f,'privateNote'), schedule,
         sessions: s.sessions || [], exams: s.exams || [], createdAt: s.createdAt || Date.now()};
       if(Object.keys(next.hizbs||{}).length) next.juz = juzFromHizbs(next);
@@ -1483,6 +1654,7 @@ function sessionForm(s, se, dateISO, mkIn){
       if(a === 'tabsent' && f.elements.mkOn.checked){
         const md = val(f,'mkDate'), mt = val(f,'mkTime') || '16:00';
         if(!md){ toast('اختر تاريخ الحصة التعويضية'); return false; }
+        { const o = slotOwner(parseISO(md).getDay(), mt, md, s.id); if(o){ toast('هذا الوقت محجوز لـ ' + o.name + '، اختر وقتاً آخر'); return false; } }
         rec.makeup = {date: md, time: mt};
         makeups.push({id: uid(), created: Date.now(), sid: rec.id, date: md, time: mt, fromDate: rec.date});
       }
@@ -1522,6 +1694,8 @@ function bulkMakeupForm(){
       if(!md){ toast('اختر تاريخ التعويض'); return false; }
       const picked = [...f.querySelectorAll('input[name=bm]:checked')].map(x => pending[+x.value]);
       if(!picked.length){ toast('اختر طالباً واحداً على الأقل'); return false; }
+      if(mt && picked.length > 1){ toast('لا يمكن إعطاء أكثر من طالب نفس الوقت، اترك الوقت فارغاً ليبقى وقت كل طالب'); return false; }
+      for(const r of picked){ const tm = mt || r.time || '16:00'; const o = slotOwner(parseISO(md).getDay(), tm, md, r.s.id); if(o && !picked.some(q => q.s.id === o.id)){ toast(fmtTime(tm) + ' يوم ' + fmtDate(md) + ' محجوز لـ ' + o.name); return false; } }
       const byStu = {};
       picked.forEach(r => { (byStu[r.s.id] = byStu[r.s.id] || []).push(r); });
       for(const sid of Object.keys(byStu)){
@@ -1600,6 +1774,8 @@ function bulkForm(){
       if(!list.length){ toast('اكتب أسماء الطلبة أولاً'); return false; }
       const days = [...f.querySelectorAll('input[name=bday]:checked')].map(x => Number(x.value));
       const time = val(f, 'btime') || '16:00';
+      if(days.length && list.length > 1){ toast('لا يمكن إعطاء أكثر من طالب نفس الموعد. أضفهم بدون أيام، ثم حدّد لكل طالب وقته'); return false; }
+      if(days.length){ for(const dd of days){ const o = slotOwner(dd, time, null, null); if(o){ toast('يوم ' + DAYS[dd] + ' الساعة ' + fmtTime(time) + ' محجوز لـ ' + o.name); return false; } } }
       const existing = new Set(S.students.map(s => normAr(s.name)));
       let added = 0, skipped = 0;
       for(const x of list){
@@ -1632,7 +1808,7 @@ function ackConfirm(){
     title: 'تأكيد الاطلاع', submit: 'موافق',
     body: `<p style="margin-top:0;font-size:17px">هل تؤكد اطلاعك على آخر تحديث لحالة الطالب <b>${esc(p.name)}</b>؟</p><p class="muted small">سيصل إشعار بذلك إلى المحفّظ.</p>`,
     onSubmit: async () => {
-      const rec = {key: S.portalKey, sid: p.sid || '', tid: p.tid || '', name: p.name, role: p.role || 'parent', seen: p.updatedAt || 0, at: Date.now()};
+      const rec = {key: S.portalPid || S.portalKey, sid: p.sid || '', tid: p.tid || '', name: p.name, role: p.role || 'parent', seen: p.updatedAt || 0, at: Date.now()};
       try{ await Store.ack(rec); }catch(err){ console.error(err); toast('تعذّر إرسال التأكيد، حاول مرة أخرى'); return false; }
       const acked = LS.get('acked', {}) || {}; acked[S.portalKey] = {seen: rec.seen, at: rec.at}; LS.set('acked', acked);
       toast('تم إرسال التأكيد إلى المحفّظ ✓'); return true;
@@ -1722,25 +1898,60 @@ function reportText(s){
     `${S.settings.academy}${S.settings.teacher ? ' — ' + S.settings.teacher : ''}`
   ].filter((x, i, a) => !(x === '' && a[i-1] === '')).join('\n');
 }
-function loginText(s, phone){
+function loginText(s){
   const link = appLink();
-  return `السلام عليكم ورحمة الله\nيمكنكم متابعة ملف الطالب «${s.name}» في ${S.settings.academy} (الحفظ، المراجعة، آخر تسميع، الامتحانات، المواعيد) عبر الرابط التالي:\n${link || '(رابط التطبيق)'}\n\n📱 رقم الهاتف: ${phone}\n👤 اسم الطالب: ${firstNameDisplay(s.name)}`;
+  return `السلام عليكم ورحمة الله\nيمكنكم متابعة ملف الطالب «${s.name}» في ${S.settings.academy} عبر الرابط التالي:\n${link || '(رابط التطبيق)'}\n\n👤 اسم المستخدم: ${s.username}\n🔑 كلمة المرور: ${s.pass0}\n\nيمكنكم تغييرهما بعد الدخول من زر الإعدادات ⚙ في أعلى الصفحة.`;
 }
 function inviteText(){
   const link = appLink();
-  return `السلام عليكم ورحمة الله وبركاته\nبفضل الله أصبح لدينا تطبيق لمتابعة الطلبة في ${S.settings.academy} 🌿\nيمكنكم من خلاله الاطلاع على: المطلوب تسميعه، والمراجعة، وآخر تسميع، وآخر امتحان، ومواعيد الحصص.\n\n🔗 الرابط: ${link || '(رابط التطبيق)'}\n\nطريقة الدخول: اكتبوا رقم الهاتف المسجّل لدى المحفّظ، واسم الطالب.\n📲 على الآيفون: افتحوا الرابط من Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية» ليظهر كتطبيق.`;
+  return `السلام عليكم ورحمة الله وبركاته\nبفضل الله أصبح لدينا تطبيق لمتابعة الطلبة في ${S.settings.academy} 🌿\nيمكنكم من خلاله الاطلاع على: المطلوب تسميعه، والمراجعة، وآخر تسميع، وآخر امتحان، ومواعيد الحصص.\n\n🔗 الرابط: ${link || '(رابط التطبيق)'}\n\nطريقة الدخول: اكتبوا اسم المستخدم وكلمة المرور اللذين يرسلهما المحفّظ لكل طالب، ويمكن تغييرهما من الإعدادات داخل التطبيق.\n📲 على الآيفون: افتحوا الرابط من Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية» ليظهر كتطبيق.`;
 }
 
 /* ---------------- البوابة ---------------- */
-async function openPortal(key){
+async function openPortal(key, user){
   S.view = 'portal'; S.portal = null; S.portalKey = key; render();
+  const forget = (msg) => { LS.set('portal_profiles', LS.get('portal_profiles', []).filter(x => x.key !== key)); if(LS.get('portal_last') === key) LS.del('portal_last'); S.portalErr = msg; S.view = 'portalLogin'; render(); };
   try{
-    const p = await Store.getPortal(key);
-    if(!p){ LS.set('portal_profiles', LS.get('portal_profiles', []).filter(x => x.key !== key)); if(LS.get('portal_last') === key) LS.del('portal_last'); S.portalErr = 'هذا الملف لم يعد موجوداً، يرجى الدخول من جديد.'; S.view = 'portalLogin'; render(); return; }
+    const L = await Store.getLogin(key);
+    let p = null;
+    if(L){
+      p = await Store.getPortal(L.pid);
+      if(!p) return forget('هذا الملف لم يعد موجوداً، تواصل مع المحفّظ.');
+      if((p.credVer || 1) !== L.ver) return forget('تغيّرت بيانات الدخول، اطلب اسم المستخدم وكلمة المرور الجديدة من المحفّظ.');
+      S.portalPid = L.pid; S.portalVer = L.ver;
+    } else {
+      return forget('انتهت صلاحية بيانات الدخول، يرجى الدخول من جديد.');
+    }
     S.portal = p; LS.set('portal_last', key); LS.set('portal_academy', p.academy);
-    const profiles = LS.get('portal_profiles', []).filter(x => x.key !== key); profiles.unshift({key, name: p.name}); LS.set('portal_profiles', profiles.slice(0, 6));
+    const old = LS.get('portal_profiles', []);
+    const prev = old.find(x => x.key === key) || {};
+    const profiles = old.filter(x => x.key !== key); profiles.unshift({key, name: p.name, user: user || prev.user || ''}); LS.set('portal_profiles', profiles.slice(0, 6));
     render();
   }catch(e){ console.error(e); S.portalErr = 'حدثت مشكلة في الاتصال، تأكد من اتصالك بالإنترنت ثم أعد المحاولة. (' + (e && (e.code || e.message) || '') + ')'; S.view = 'portalLogin'; render(); }
+}
+function portalSettingsForm(){
+  const prof = LS.get('portal_profiles', []).find(x => x.key === S.portalKey) || {};
+  openModal({title: 'إعدادات الدخول', submit: 'حفظ',
+    body: `<p class="muted small" style="margin-top:0">غيّر اسم المستخدم أو كلمة المرور. سيُستخدمان للدخول من أي جهاز.</p>
+      ${prof.user ? '' : '<label class="f"><span>اسم المستخدم الحالي</span><input class="in-f" name="cu" type="text" autocapitalize="off" required></label>'}
+      <label class="f"><span>كلمة المرور الحالية</span><input class="in-f" name="cp" type="password" dir="ltr" required></label>
+      <label class="f"><span>اسم المستخدم الجديد</span><input class="in-f" name="nu" type="text" autocapitalize="off" value="${esc(prof.user || '')}" required></label>
+      <label class="f"><span>كلمة المرور الجديدة</span><input class="in-f" name="np" type="password" dir="ltr" autocomplete="new-password"><small>اتركها فارغة لتبقى كما هي — 4 أحرف أو أرقام على الأقل</small></label>
+      <label class="f"><span>تأكيد كلمة المرور الجديدة</span><input class="in-f" name="np2" type="password" dir="ltr" autocomplete="new-password"></label>`,
+    onSubmit: async (f) => {
+      const cu = prof.user || val(f, 'cu'), cp = f.elements.cp.value, nu = val(f, 'nu'), np = f.elements.np.value, np2 = f.elements.np2.value;
+      if(await loginKey(cu, cp) !== S.portalKey){ toast('كلمة المرور الحالية غير صحيحة'); return false; }
+      if(normUser(nu).length < 2){ toast('اسم المستخدم قصير'); return false; }
+      if(np && normPass(np).length < 4){ toast('كلمة المرور يجب أن تكون 4 أحرف على الأقل'); return false; }
+      if(np !== np2){ toast('كلمتا المرور غير متطابقتين'); return false; }
+      const newKey = await loginKey(nu, np || cp);
+      if(newKey === S.portalKey){ toast('لم يتغير شيء'); return true; }
+      try{ await Store.changeLogin(S.portalKey, newKey, S.portalPid, S.portalVer); }
+      catch(err){ console.error(err); toast(err && err.code === 'cred-taken' ? 'اسم المستخدم هذا مستخدم، اختر غيره' : 'تعذّر الحفظ، تأكد من الاتصال'); return false; }
+      const old = LS.get('portal_profiles', []).map(x => x.key === S.portalKey ? {...x, key: newKey, user: nu} : x);
+      LS.set('portal_profiles', old); LS.set('portal_last', newKey); S.portalKey = newKey;
+      toast('تم تغيير بيانات الدخول ✓'); return true;
+    }});
 }
 
 /* ---------------- الأحداث ---------------- */
@@ -1781,6 +1992,8 @@ document.addEventListener('click', async (e) => {
     case 'delExam': { const s = student(id); if(!s || !confirm('حذف هذا الامتحان؟')) break; save({...s, exams:(s.exams||[]).filter(x => x.id !== el.dataset.eid)}); toast('تم الحذف'); break; }
     case 'pickExtra': pickStudentForm(); break;
     case 'bulkAdd': bulkForm(); break;
+    case 'statRange': S.statRange = el.dataset.k; rerender(); break;
+    case 'statSort': S.statSort = el.dataset.k; rerender(); break;
     case 'qpick': {
       const t = el.dataset.target, panel = el.nextElementSibling;
       if(!panel) break;
@@ -1818,18 +2031,19 @@ document.addEventListener('click', async (e) => {
     case 'waReport': { const s = student(id); if(s) openWa(reportText(s), s.parentPhone || s.studentPhone); break; }
     case 'waTo': openWa('السلام عليكم ورحمة الله\n', el.dataset.phone); break;
     case 'loginInfo': {
-      const s = student(id); if(!s) break;
+      const s0 = student(id); if(!s0) break;
+      const s = await ensureCreds(s0);
       const phones = [s.parentPhone && ['ولي الأمر', s.parentPhone], s.studentPhone && ['الطالب', s.studentPhone]].filter(Boolean);
-      if(!phones.length){ toast('أضف رقم هاتف للطالب أولاً'); break; }
       openModal({title:'بيانات دخول الملف', submit:'تم',
         body: `<p class="muted" style="margin-top:0">يفتح الطالب أو ولي الأمر الرابط ثم يكتب:</p>
-          <div class="card" style="box-shadow:none"><div class="kv"><span class="k">رقم الهاتف</span><b dir="ltr" style="text-align:right">${phones.map(p => esc(p[1])).join('  أو  ')}</b></div>
-          <div class="kv" style="margin-top:8px"><span class="k">اسم الطالب</span><b>${esc(firstNameDisplay(s.name))}</b></div>
-          <div class="kv" style="margin-top:8px"><span class="k">الرابط</span><b dir="ltr" style="text-align:right;word-break:break-all">${esc(appLink() || '— حدّده من الإعدادات —')}</b></div></div>
-          ${phones.map(([w, p]) => `<button type="button" class="btn wa block" style="margin-bottom:8px" data-act="waLogin" data-id="${esc(s.id)}" data-phone="${esc(p)}">${IC.wa}إرسال لـ${w}</button>`).join('')}`,
+          <div class="card" style="box-shadow:none"><div class="kv"><span class="k">اسم المستخدم</span><b>${esc(s.username)}</b></div>
+          <div class="kv" style="margin-top:8px"><span class="k">كلمة المرور</span><b dir="ltr" style="text-align:right">${esc(s.pass0)}</b></div>
+          <div class="kv" style="margin-top:8px"><span class="k">الرابط</span><b dir="ltr" style="text-align:right;word-break:break-all">${esc(appLink() || '—')}</b></div></div>
+          <p class="muted small">إذا غيّرها ولي الأمر من إعداداته فلن تظهر هنا. لإعادة تعيينها: «تعديل بيانات الطالب» واكتب كلمة مرور جديدة.</p>
+          ${phones.map(([w, p]) => `<button type="button" class="btn wa block" style="margin-bottom:8px" data-act="waLogin" data-id="${esc(s.id)}" data-phone="${esc(p)}">${IC.wa}إرسال لـ${w}</button>`).join('') || '<p class="err">أضف رقم هاتف لإرسال البيانات على الواتساب.</p>'}`,
         onSubmit: () => true});
       break; }
-    case 'waLogin': { const s = student(id); if(s) openWa(loginText(s, el.dataset.phone), el.dataset.phone); break; }
+    case 'waLogin': { const s0 = student(id); if(s0){ const s = await ensureCreds(s0); openWa(loginText(s), el.dataset.phone); } break; }
     case 'inviteWa': openWa(inviteText()); break;
     case 'inviteCopy': copyText(inviteText()); break;
     case 'exportData': {
@@ -1851,6 +2065,8 @@ document.addEventListener('click', async (e) => {
     case 'goPortalLogin': S.view = 'portalLogin'; render(); break;
     case 'openProfile': S.portalErr = ''; openPortal(el.dataset.key); break;
     case 'portalRefresh': openPortal(S.portalKey); break;
+    case 'portalSettings': portalSettingsForm(); break;
+    case 'copyRules2': copyText(rulesText()); break;
     case 'portalOther': S.portalErr = ''; LS.del('portal_last'); S.view = 'portalLogin'; render(); break;
     case 'portalOut': {
       if(!confirm('خروج من الملف ومسحه من هذا الجهاز؟')) break;
@@ -1868,16 +2084,18 @@ document.addEventListener('submit', async (e) => {
     const ok = await S.modal.onSubmit(f);
     if(ok !== false){ closeModal(); rerender(); }
   } else if(kind === 'portalLogin'){
-    const phone = val(f, 'phone'), name = val(f, 'name');
-    if(!normPhone(phone)){ S.portalErr = 'اكتب رقم الهاتف كاملاً (مثال: 0912345678)'; render(); return; }
-    if(!firstNameKey(name)){ S.portalErr = 'اكتب اسم الطالب الأول'; render(); return; }
+    const user = val(f, 'user'), pass = f.elements.upass ? f.elements.upass.value : '';
+    if(!normUser(user)){ S.portalErr = 'اكتب اسم المستخدم'; render(); return; }
+    if(!normPass(pass)){ S.portalErr = 'اكتب كلمة المرور'; render(); return; }
     S.busy = true; S.portalErr = ''; render();
-    const key = await portalKey(phone, name);
-    let p = null;
-    try{ p = await Store.getPortal(key); }catch(err){ console.error(err); S.busy = false; S.portalErr = 'حدثت مشكلة في الاتصال، تأكد من اتصالك بالإنترنت ثم أعد المحاولة. (' + (err && (err.code || err.message) || '') + ')'; render(); return; }
+    const users = [user]; const fn = firstNameDisplay(user); if(normUser(fn) !== normUser(user)) users.push(fn);
+    let found = null, foundUser = '';
+    try{
+      for(const u of users){ const k = await loginKey(u, pass); const L = await Store.getLogin(k); if(L){ found = k; foundUser = u; break; } }
+    }catch(err){ console.error(err); S.busy = false; S.portalErr = 'حدثت مشكلة في الاتصال، تأكد من اتصالك بالإنترنت ثم أعد المحاولة. (' + (err && (err.code || err.message) || '') + ')'; render(); return; }
     S.busy = false;
-    if(!p){ S.portalErr = 'لم نعثر على ملف بهذه البيانات. تأكد من رقم الهاتف واسم الطالب، أو تواصل مع المحفّظ.'; render(); return; }
-    openPortal(key);
+    if(!found){ S.portalErr = 'اسم المستخدم أو كلمة المرور غير صحيحة. تأكد منهما، أو تواصل مع المحفّظ.'; render(); return; }
+    openPortal(found, foundUser);
   } else if(kind === 'teacherLogin'){
     S.busy = true; S.loginErr = ''; render();
     const t = (S.teachers||[]).find(x => x.id === S.pickedT);
