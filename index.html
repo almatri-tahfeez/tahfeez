@@ -1221,11 +1221,30 @@ function viewToday(){
         : (pending.length ? pending.map(r => slot(r.s, r.time, r.mk)).join('') : `<div class="empty" style="padding:18px 6px;color:var(--green-d)">${IC.check}<div><b>تم تسجيل جميع الطلبة لهذا اليوم</b></div></div>`)}
       ${pending.length && date <= today ? `<div style="text-align:center;border-top:1px solid var(--line);padding-top:6px"><button class="linkbtn" style="color:#7a5c17" data-act="bulkMakeup">غياب المعلم؟ تعويض الحصص المتبقية</button></div>` : ''}
     </div>
-    ${doneRows.length ? `<details class="donebox"><summary><span>تم تسجيلهم (${doneRows.length})</span><span class="small">عرض</span></summary><div class="inner">${doneRows.map(r => slot(r.s, r.time, r.mk)).join('')}</div></details>` : ''}
+    ${doneRows.length ? `<details class="donebox"><summary><span>تم تسجيلهم (${doneRows.length})</span><span class="small">عرض</span></summary><div class="inner">${doneRows.map(r => slot(r.s, r.time, r.mk)).join('')}</div></details>
+    <div style="margin:-4px 0 12px"><button class="btn wa block" data-act="waDayReport">${IC.wa}إرسال تقرير اليوم (${doneRows.length + extra.length})</button></div>` : ''}
     ${extra.length ? `<div class="card"><h3>تسميع خارج الجدول</h3>${extra.map(s => slot(s, '', null, true)).join('')}</div>` : ''}
     ${S.students.length ? `<div style="text-align:center"><button class="linkbtn" data-act="pickExtra">+ تسجيل تسميع لطالب خارج الجدول</button></div>` : ''}`;
 }
 
+function dayReportText(){
+  const date = S.date, rows = studentsOn(date);
+  const ids = new Set(rows.map(r => r.s.id));
+  const items = rows.map(r => ({s: r.s, time: r.time, se: rowSession(r.s, date, r.mk)}))
+    .concat(S.students.filter(s => !ids.has(s.id) && sessionOn(s, date)).map(s => ({s, time: '', se: sessionOn(s, date)})))
+    .filter(x => x.se);
+  let pres = 0, abs = 0;
+  const lines = items.map(({s, se}) => {
+    if(se.att === 'absent'){ abs++; return `❌ ${s.name} — غاب`; }
+    if(se.att === 'excused'){ abs++; return `⚠️ ${s.name} — اعتذر`; }
+    if(se.att === 'tabsent') return `⏸ ${s.name} — لم تُعقد الحصة` + (se.makeup ? ` (تعويض ${fmtDate(se.makeup.date)})` : '');
+    pres++;
+    const g = se.kind === 'exam' ? 'امتحان ' + (se.score || '') + (se.hifzGrade ? ' (' + se.hifzGrade + ')' : '') : (se.hifzGrade || 'حضر');
+    return [`✅ ${s.name} — ${g}`, se.hifz ? `   📖 ${se.hifz}` : '', s.hifzNow ? `   ⏭ القادم (${nextKindLabel(s)}): ${s.hifzNow}` : ''].filter(Boolean).join('\n');
+  });
+  const left = rows.length - rows.filter(r => rowSession(r.s, date, r.mk)).length;
+  return `🕌 ${S.settings.academy}\n📋 تقرير التسميع — يوم ${fmtDate(date)}\n\n${lines.join('\n\n')}\n\n— حضر ${pres} · غاب ${abs}${left ? ' · لم يُسجَّل ' + left : ''}\n${S.settings.teacher ? 'المحفّظ: ' + S.settings.teacher + '\n' : ''}بارك الله فيكم 🤲`;
+}
 function dayText(){
   const rows = studentsOn(S.date);
   const lines = rows.map(r => `⏰ ${fmtTime(r.time)} — ${r.s.name}${r.mk ? ' (حصة تعويضية)' : ''}`);
@@ -1377,7 +1396,8 @@ function viewStudentFile(s){
       <div class="juz"><span>المحفوظ: ${esc(juzLabel(s.juz))}</span><span>${esc(schedSummary(s.schedule))}</span></div>
     </div>
     ${lastAckFor(s.id) ? `<div style="margin:-2px 0 10px">${seenBadge(s)}</div>` : ''}
-    <button class="btn pri block" style="min-height:52px;font-size:17px;margin-bottom:12px" data-act="addSession" data-id="${esc(s.id)}" data-today="1">${IC.mic}تسجيل تسميع اليوم</button>
+    <button class="btn pri block" style="min-height:52px;font-size:17px;margin-bottom:${sessionOn(s, isoLocal()) ? 8 : 12}px" data-act="addSession" data-id="${esc(s.id)}" data-today="1">${IC.mic}تسجيل تسميع اليوم</button>
+    ${sessionOn(s, isoLocal()) ? `<button class="btn wa block" style="margin-bottom:12px" data-act="waStuReport" data-id="${esc(s.id)}">${IC.wa}إرسال تقرير اليوم لولي الأمر</button>` : ''}
     <div class="ftabs">${ft('sum','ملخص')}${ft('log','السجل')}${ft('exams','الامتحانات')}${ft('hizb','الأحزاب')}</div>
     ${body}`;
 }
@@ -2059,6 +2079,9 @@ document.addEventListener('click', async (e) => {
     case 'rmSched': el.closest('.sched-row').remove(); break;
     case 'shareDay': shareText(dayText()); break;
     case 'waDay': openWa(dayText()); break;
+    case 'waDayReport': openWa(dayReportText()); break;
+    case 'waStuReport': { const st = S.students.find(x => x.id === el.dataset.id), se = st && sessionOn(st, isoLocal());
+      if(se) openWa(sessionMsg(st, se) + (appLink() ? '\n\nلمتابعة الملف: ' + appLink() : ''), st.parentPhone || st.studentPhone); break; }
     case 'waReport': { const s = student(id); if(s) openWa(reportText(s), s.parentPhone || s.studentPhone); break; }
     case 'waTo': openWa('السلام عليكم ورحمة الله\n', el.dataset.phone); break;
     case 'loginInfo': {
