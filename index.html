@@ -705,11 +705,26 @@ const FbStore = {
         b.set(this.db.collection('logins').doc(key), {pid: s.pid, ver: credVer, at: Date.now()});
       }
     }
-    (s.portalKeys||[]).forEach(k => b.delete(this.db.collection('portal').doc(k)));
+    const legacy = (s.portalKeys||[]).slice();
     const saved = clean({...s, credVer, loginKey: key, portalKeys: [], updatedAt: Date.now()});
     b.set(this.db.collection('students').doc(s.id), saved);
     b.set(this.db.collection('portal').doc(s.pid), buildPortal(saved, st));
-    await b.commit();
+    try{ await b.commit(); }
+    catch(e){
+      // محاولة ثانية خطوة خطوة لمعرفة الجزء المرفوض (الطالب يُكتب آخراً)
+      let step = 'portal';
+      try{
+        await this.db.collection('portal').doc(s.pid).set(buildPortal(saved, st));
+        step = 'login';
+        if(key !== s.loginKey){
+          const ex = await this.db.collection('logins').doc(key).get();
+          if(!ex.exists) await this.db.collection('logins').doc(key).set({pid: s.pid, ver: credVer, at: Date.now()});
+        }
+        step = 'student';
+        await this.db.collection('students').doc(s.id).set(saved);
+      }catch(e2){ e2.step = step; throw e2; }
+    }
+    for(const k of legacy){ try{ await this.db.collection('portal').doc(k).delete(); }catch(e){ console.warn('legacy delete', k, e); } }
     return saved;
   },
   async deleteStudent(s){
@@ -843,7 +858,7 @@ function student(id){ return S.students.find(x => x.id === id); }
 function save(s){
   // حفظ بدون ما نعطلوا الواجهة (يشتغل حتى بدون إنترنت ويتزامن بعدين)
   if(S.me) s = {...s, tid: S.me.id};
-  return Store.saveStudent(s, S.settings).catch(err => { console.error(err); toast(err && err.code === 'cred-taken' ? 'اسم المستخدم وكلمة المرور مستخدمان لطالب آخر، غيّر أحدهما' : (err && err.code === 'permission-denied' ? 'تعذّر الحفظ: حدّث قواعد الحماية في Firebase' : 'تعذّر الحفظ: ' + (err.code || err.message || ''))); });
+  return Store.saveStudent(s, S.settings).then(r => { S.saveFails = 0; return r; }).catch(err => { console.error(err); S.saveFails = (S.saveFails||0) + 1; toast(err && err.code === 'cred-taken' ? 'اسم المستخدم وكلمة المرور مستخدمان لطالب آخر، غيّر أحدهما' : 'تعذّر الحفظ (' + (err.code || '') + (err.step ? ' / ' + err.step : '') + ') — ' + (s.name || '')); });
 }
 
 /* ---------------- الإقلاع ---------------- */
@@ -1590,6 +1605,13 @@ function studentForm(s){
 }
 
 function pctGrade(p){ p = Number(p); if(isNaN(p)) return ''; return p >= 90 ? 'ممتاز' : p >= 80 ? 'جيد جداً' : p >= 65 ? 'جيد' : p >= 50 ? 'مقبول' : 'يُعاد'; }
+function sameText(a, b){ const n = x => toEn(normAr(x)).replace(/[\s:،,.\-–—()]/g, '').replace(/آيه|ايه|آية|اية/g, 'اية'); return n(a) !== '' && n(a) === n(b); }
+function nextProblem(f){
+  const k = (f.querySelector('input[name=kind]:checked')||{}).value || 'tasmee';
+  const g = k === 'exam' ? pctGrade(toEn(f.elements.score.value)) : f.elements.hifzGrade.value;
+  if(g === 'يُعاد') return '';
+  return sameText(f.elements.nextHifz.value, f.elements.hifz.value) ? 'سمّع هذا المقرر اليوم! اكتب المقرر الجديد، أو اختر التقدير «يُعاد» إذا سيعيده' : '';
+}
 function nextKindLabel(s){ return s.nextType === 'exam' ? 'امتحان' : 'تسميع'; }
 function sessionForm(s, se, dateISO, mkIn){
   const isNew = !se;
@@ -1622,7 +1644,7 @@ function sessionForm(s, se, dateISO, mkIn){
         <div class="card" style="background:var(--green-ll);box-shadow:none">
           <h3 style="color:var(--green-d)">الحصة القادمة</h3>
           <div class="seg" style="margin-bottom:10px">${kd('nkind','tasmee','تسميع',s.nextType === 'exam' ? 'exam' : 'tasmee')}${kd('nkind','exam','امتحان',s.nextType === 'exam' ? 'exam' : 'tasmee')}</div>
-          <label class="f" style="margin-bottom:6px"><textarea class="in-f" name="nextHifz" rows="2" placeholder="المقرر القادم — اتركه فارغاً إذا لم يتغير"></textarea><small>الحالي: ${esc(s.hifzNow ? nextKindLabel(s) + ' — ' + s.hifzNow : '—')}</small></label>${qpick('nextHifz')}
+          <label class="f" style="margin-bottom:6px"><span>المقرر القادم <b style="color:var(--red)">*</b></span><textarea class="in-f" name="nextHifz" rows="2" placeholder="إجباري: ماذا سيسمّع في الحصة القادمة؟">${isNew ? '' : esc(s.hifzNow || '')}</textarea><small id="nextErr" style="color:var(--red);font-weight:700"></small></label>${qpick('nextHifz')}
         </div>
       </div>
       <label class="f"><span>ملاحظة <span class="muted">(تظهر لولي الأمر)</span></span><textarea class="in-f" name="note" rows="2">${esc(se.note)}</textarea></label>`,
@@ -1633,9 +1655,14 @@ function sessionForm(s, se, dateISO, mkIn){
         $('#gradeBox').classList.toggle('hide', k === 'exam'); $('#scoreBox').classList.toggle('hide', k !== 'exam');
         $('#hifzLbl').textContent = k === 'exam' ? 'مقرر الامتحان' : 'ما سمّعه';
         const g = pctGrade(toEn(f.elements.score.value)); $('#scoreHint').textContent = f.elements.score.value ? 'التقدير: ' + g : '';
+        const err = nextProblem(f); $('#nextErr').textContent = err && f.elements.nextHifz.value.trim() ? err : '';
+        f.elements.nextHifz.style.borderColor = $('#nextErr').textContent ? 'var(--red)' : '';
       };
       f.querySelectorAll('input[name=att],input[name=kind]').forEach(r => r.addEventListener('change', upd));
-      f.elements.mkOn.addEventListener('change', upd); f.elements.score.addEventListener('input', upd); upd();
+      f.elements.mkOn.addEventListener('change', upd); f.elements.score.addEventListener('input', upd);
+      f.elements.nextHifz.addEventListener('input', upd); f.elements.hifz.addEventListener('input', upd);
+      f.elements.hifzGrade.addEventListener('change', () => { if(f.elements.hifzGrade.value === 'يُعاد' && !f.elements.nextHifz.value.trim()) f.elements.nextHifz.value = f.elements.hifz.value; upd(); });
+      upd();
     },
     onSubmit: (f) => {
       const a = (f.querySelector('input[name=att]:checked')||{}).value || 'present';
@@ -1643,6 +1670,10 @@ function sessionForm(s, se, dateISO, mkIn){
       const pct = toEn(val(f,'score')).replace(/[^\d.]/g, '');
       if(a === 'present' && k === 'exam' && pct === ''){ toast('اكتب نسبة الامتحان'); return false; }
       if(pct !== '' && (+pct < 0 || +pct > 100)){ toast('النسبة بين 0 و 100'); return false; }
+      if(a === 'present'){
+        if(!val(f,'nextHifz')){ $('#nextErr').textContent = 'اكتب المقرر القادم، هذا الحقل إجباري'; f.elements.nextHifz.style.borderColor = 'var(--red)'; f.elements.nextHifz.focus(); toast('اكتب المقرر القادم'); return false; }
+        const pr = nextProblem(f); if(pr){ $('#nextErr').textContent = pr; f.elements.nextHifz.style.borderColor = 'var(--red)'; f.elements.nextHifz.focus(); toast(pr); return false; }
+      }
       const rec = {id: se.id || uid(), ts: se.ts || Date.now(), date: val(f,'date') || isoLocal(), att: a, kind: a === 'present' ? k : '',
         hifz: a === 'present' ? val(f,'hifz') : '',
         hifzGrade: a === 'present' ? (k === 'exam' ? pctGrade(pct) : val(f,'hifzGrade')) : '',
@@ -2050,7 +2081,7 @@ document.addEventListener('click', async (e) => {
       const data = JSON.stringify({app:'imam-malik-tahfeez', v:1, exportedAt: new Date().toISOString(), settings:S.settings, students:S.students}, null, 2);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:'application/json'})); a.download = 'نسخة-التحفيظ-' + isoLocal() + '.json'; document.body.appendChild(a); a.click(); a.remove();
       break; }
-    case 'refreshPortals': { let n = 0; for(const s of S.students){ await save(s); n++; } toast('تم تحديث ' + n + ' ملف ✓'); break; }
+    case 'refreshPortals': { let n = 0, bad = 0; for(const s of S.students){ const before = S.saveFails||0; await save(s); if((S.saveFails||0) > before) bad++; else n++; } if(!bad) toast('تم تحديث ' + n + ' ملف ✓'); else setTimeout(() => toast('تم ' + n + ' — تعذّر ' + bad + '. صوّر الرسالة السابقة'), 2700); break; }
     case 'resetDemo': if(confirm('مسح كل البيانات التجريبية؟')){ await DemoStore.reset(); location.reload(); } break;
     case 'logout': if(confirm('تسجيل الخروج من حساب المحفّظ؟')){ await Store.signOut(); goTeacherLogin(); } break;
     case 'goTeacherLogin': goTeacherLogin(); break;
